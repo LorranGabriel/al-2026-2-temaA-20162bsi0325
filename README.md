@@ -4,14 +4,14 @@
 Trabalho Prático – Tema A – Álgebra Linear – Bacharelado em Sistemas de
 Informação – IFES Campus Serra – 2026/2.
 
-- Repositório: `<URL do repositório>`
+- Repositório: <https://github.com/LorranGabriel/al-2026-2-temaA-20162bsi0325>
 - Tag de entrega: `entrega-final`
 
 ## Integrantes
 
 | Nome | Matrícula |
 |---|---|
-| Lorran Gabriel Araujo | `<PREENCHER>` |
+| Lorran Gabriel Araujo | `20162bsi0325` |
 
 ## Objetivo
 
@@ -30,7 +30,7 @@ prevê óbitos e não estabelece causas.
 | Escolhido | Vitória | 3205309 |
 | Agregado estadual | soma das matrizes de contagens dos 78 municípios | — |
 
-Justificativa da escolha de Vitória: `<PREENCHER>`.
+Justificativa da escolha de Vitória: Capital linda e maravilhosa.
 Elegibilidade (≥ 5 semanas em cada nível e ≥ 400 transições válidas):
 [RESULTADO: results/e1_auditoria.csv].
 
