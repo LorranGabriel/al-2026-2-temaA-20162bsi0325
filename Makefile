@@ -13,7 +13,11 @@
 # o ASan instrumente o núcleo inteiro sem depender de LD_PRELOAD.
 # Nunca usar -ffast-math (ver convenção C9 em src/c/markov.h).
 
-CC       ?= gcc
+# O make define CC = cc por padrão; troca-se por gcc apenas nesse caso,
+# preservando `make CC=clang` e a variável de ambiente CC.
+ifeq ($(origin CC),default)
+  CC := gcc
+endif
 CSTD     := -std=c11
 WARN     := -Wall -Wextra -Wpedantic
 OPT      := -O2

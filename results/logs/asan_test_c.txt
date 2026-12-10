@@ -1,0 +1,5 @@
+# make asan - 2026-12-10T21:26:08Z
+# gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+# flags: -std=c11 -Wall -Wextra -Wpedantic -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all
+test_markov: 175 verificações, 0 falhas
+# status de saida: 0

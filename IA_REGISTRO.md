@@ -200,4 +200,42 @@ Comece pelo item 0.
   `gcc -std=c11 -Wall -Wextra -Wpedantic -fsyntax-only` sem avisos;
   `pip check` sem conflitos; `run_all.py` executado sem dados, abortando de
   forma controlada (manifesto ausente).
+
+---
+
+## Registro 2 — 2026-12-10 — Item 1: `markov.c`, `cbind.py`, `markov.py` e testes da Tabela 1
+
+- **Etapa/seção:** núcleo numérico (todas as etapas); testes (critério R3).
+- **Finalidade:** código, testes, depuração.
+- **Prompt (texto integral):** `próxima` (avanço para o item 1 do plano do Registro 1:
+  "Implementação de markov.c e cbind.py, com os testes da Tabela 1 passando
+  em C nativo e em pytest. Explique cada função antes de mostrar o código.").
+- **Resumo da resposta:** implementação das 26 funções de `markov.h`
+  (eliminação gaussiana com pivotamento parcial sobre a matriz aumentada,
+  método das potências, quadrados sucessivos, potências booleanas para o
+  índice de primitividade, sistemas de primeiro passo, cadeia absorvente,
+  soma de Neumann); ponte ctypes `src/cbind.py`; caminho independente em
+  numpy `src/markov.py` (autovetor de Pᵀ, V Λⁿ V⁻¹, matriz fundamental Z,
+  `inv`/`solve` do LAPACK); testes em C nativo e em pytest; explicação de
+  cada função e custo em flops.
+- **O que foi produzido:** `src/c/markov.c`, `src/cbind.py`, `src/markov.py`,
+  `tests/c/test_markov.c`, `tests/conftest.py`, `tests/test_markov.py`,
+  `results/logs/asan_test_c.txt`; alterados `Makefile` (força `gcc` quando
+  `CC` é o padrão `cc` do make) e `run_all.py` (compilação delegada a
+  `cbind.compilar_biblioteca`, sem duplicar o caminho da biblioteca).
+- **Aceito / modificado / rejeitado:** rejeitada uma verificação proposta
+  pela própria IA no teste em C (meia-vida calculada a partir do λ₂
+  arredondado da Tabela 1): o arredondamento de 5·10⁻⁷ em λ₂ é ampliado
+  cerca de 41 vezes (dn½/dλ = −ln(1/2)/(λ ln²λ)), o que viola a tolerância
+  de 10⁻⁶; a meia-vida passou a ser testada no pytest com λ₂ do numpy.
+- **Verificação:**
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `make asan` (AddressSanitizer + UBSan + LeakSanitizer): 175 verificações,
+    0 falhas, status 0. Programa de controle com vazamento proposital
+    confirmou que o LeakSanitizer está ativo no ambiente;
+  - `pytest`: 30 testes aprovados (Tabela 1 via ctypes, C × numpy,
+    propriedades);
+  - `gcc -Wshadow -Wconversion -Wcast-qual -fanalyzer`: nenhum aviso;
+  - clone limpo simulado (`make clean` seguido de `pytest`): a biblioteca é
+    compilada automaticamente.
 <!-- [/IA] -->

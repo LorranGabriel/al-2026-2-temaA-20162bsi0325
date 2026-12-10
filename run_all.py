@@ -38,7 +38,6 @@ import hashlib
 import importlib
 import platform
 import socket
-import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -56,17 +55,6 @@ ETAPAS: list[str] = []
 
 class RedeBloqueada(RuntimeError):
     """Erro levantado quando o código tenta acessar a rede durante run_all."""
-
-
-def caminho_biblioteca() -> Path:
-    """Caminho esperado da biblioteca compartilhada gerada pelo Makefile."""
-    if sys.platform.startswith("win"):
-        ext = "dll"
-    elif sys.platform == "darwin":
-        ext = "dylib"
-    else:
-        ext = "so"
-    return RAIZ / "build" / f"libmarkov.{ext}"
 
 
 def conferir_python() -> None:
@@ -192,24 +180,22 @@ def conferir_dados() -> int:
 def garantir_biblioteca() -> Path:
     """Compila ``libmarkov`` com ``make lib`` se a biblioteca não existir.
 
+    Delegado a :func:`src.cbind.compilar_biblioteca`, a mesma rotina usada
+    pelo pytest, e carrega a biblioteca para conferir a versão de ABI.
+
     Raises:
-        SystemExit: código 4 se ``make`` não existe ou a compilação falha.
+        SystemExit: código 4 se ``make`` não existe, a compilação falha ou a
+        ABI da biblioteca não confere.
     """
-    lib = caminho_biblioteca()
-    if lib.is_file():
-        return lib
-    print(f"[run_all] {lib.relative_to(RAIZ)} ausente; executando 'make lib'.")
+    from src import cbind
+
+    if not cbind.caminho_biblioteca().is_file():
+        print("[run_all] build/libmarkov ausente; executando 'make lib'.")
     try:
-        subprocess.run(["make", "lib"], cwd=RAIZ, check=True)
-    except FileNotFoundError:
-        print("[run_all] 'make' não encontrado. Instale gcc e make (Ubuntu: sudo apt install build-essential).",
-              file=sys.stderr)
-        sys.exit(4)
-    except subprocess.CalledProcessError as exc:
-        print(f"[run_all] 'make lib' falhou (código {exc.returncode}).", file=sys.stderr)
-        sys.exit(4)
-    if not lib.is_file():
-        print(f"[run_all] 'make lib' terminou, mas {lib.relative_to(RAIZ)} não foi gerada.", file=sys.stderr)
+        lib = cbind.compilar_biblioteca(somente_se_ausente=True)
+        cbind.biblioteca()
+    except RuntimeError as exc:
+        print(f"[run_all] {exc}", file=sys.stderr)
         sys.exit(4)
     return lib
 
@@ -254,9 +240,9 @@ def main() -> None:
     bloquear_rede()
     n_arquivos = conferir_dados()
     print(f"[run_all] {n_arquivos} arquivos conferem com data/MANIFEST.txt.")
-    garantir_biblioteca()
     if str(RAIZ) not in sys.path:
         sys.path.insert(0, str(RAIZ))
+    garantir_biblioteca()
     tempos = executar_etapas()
     total = time.perf_counter() - t0
     destino = registrar_tempo(tempos, total, n_arquivos)
