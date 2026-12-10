@@ -1,0 +1,20 @@
+# [IA] Claude Code (claude-opus-5-5) – 2026-12-10 – arquivos não versionados
+# data/ e results/ SÃO versionados (dados congelados e resultados gerados).
+
+# Ambiente e compilação
+.venv/
+build/
+*.o
+*.so
+*.dylib
+*.dll
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editores
+.vscode/
+*.swp
+# [/IA]
