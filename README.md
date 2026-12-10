@@ -4,7 +4,7 @@
 Trabalho Prático – Tema A – Álgebra Linear – Bacharelado em Sistemas de
 Informação – IFES Campus Serra – 2026/2.
 
-- Repositório: `[<URL do repositório>](https://github.com/LorranGabriel/al-2026-2-temaA-20162bsi0325)`
+- Repositório: <https://github.com/LorranGabriel/al-2026-2-temaA-20162bsi0325>
 - Tag de entrega: `entrega-final`
 
 ## Integrantes
