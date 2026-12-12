@@ -8,7 +8,10 @@ Conteúdo:
 * caminhos do repositório e período do estudo;
 * calendário epidemiológico (semanas epidemiológicas, SE, no formato AAAASS);
 * leitura estrita do CSV da API ``alertcity`` do InfoDengue;
-* normalização de nomes de municípios para comparação.
+* normalização de nomes de municípios para comparação;
+* carga das séries congeladas a partir do manifesto, com o critério de
+  duplicatas (decisão A7) e o ordinal semanal (Etapa 1 em diante);
+* população do Censo 2022 congelada (Etapa 8).
 
 Calendário epidemiológico
 -------------------------
@@ -25,15 +28,28 @@ InfoDengue nos testes (``tests/test_download.py``).
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
+import re
 import unicodedata
+from collections import defaultdict
+from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Mapping, Sequence
+
+import numpy as np
+import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_DATA = RAIZ / "data"
 DIR_RAW = DIR_DATA / "raw"
 MANIFESTO = DIR_DATA / "MANIFEST.txt"
+DIR_CONFERENCIA = DIR_DATA / "conferencia"   # registros manuais dos Canais 2 e 3
+DIR_RESULTS = RAIZ / "results"
+
+SEMENTE = 2026  # toda aleatoriedade: numpy.random.default_rng(SEMENTE)
 
 ANO_INICIO = 2015
 ANO_FIM = 2025
@@ -128,4 +144,174 @@ def normalizar_nome(nome: str) -> str:
     """Nome sem acentos, em minúsculas e com espaços simples (para comparar fontes)."""
     sem_acento = "".join(c for c in unicodedata.normalize("NFKD", nome) if not unicodedata.combining(c))
     return " ".join(sem_acento.casefold().split())
+
+
+# ------------------------------------------------ manifesto e dados congelados
+
+def ler_tsv(caminho: Path) -> list[dict[str, str]]:
+    """Lê um TSV com linhas de comentário ``# ...`` e cabeçalho (manifesto, auditorias)."""
+    linhas = [x for x in caminho.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
+    cabecalho = linhas[0].split("\t")
+    return [dict(zip(cabecalho, x.split("\t"))) for x in linhas[1:]]
+
+
+def registros_manifesto(fonte: str, manifesto: Path = MANIFESTO) -> list[dict[str, str]]:
+    """Registros do manifesto de uma fonte (ex.: ``infodengue_alertcity``), em ordem de geocódigo.
+
+    As etapas leem os dados **somente** pelos caminhos do manifesto.
+    """
+    regs = [r for r in ler_tsv(manifesto) if r["fonte"] == fonte]
+    if not regs:
+        raise FileNotFoundError(f"nenhum registro da fonte {fonte!r} em {manifesto}")
+    return sorted(regs, key=lambda r: r["geocode"])
+
+
+def ler_bytes_conferidos(registro: Mapping[str, str], raiz: Path = RAIZ) -> bytes:
+    """Bytes de um arquivo do manifesto, conferindo o SHA-256.
+
+    Raises:
+        ValueError: se o hash do arquivo difere do manifesto.
+    """
+    conteudo = (raiz / registro["arquivo"]).read_bytes()
+    obtido = hashlib.sha256(conteudo).hexdigest()
+    if obtido != registro["sha256"]:
+        raise ValueError(f"SHA-256 de {registro['arquivo']} difere do manifesto")
+    return conteudo
+
+
+def populacao_censo2022(manifesto: Path = MANIFESTO, raiz: Path = RAIZ) -> dict[int, int]:
+    """População residente do Censo 2022 por município (agregado 4709, variável 93)."""
+    (reg,) = [r for r in ler_tsv(manifesto) if r["fonte"].startswith("ibge_censo2022")]
+    dados = json.loads(ler_bytes_conferidos(reg, raiz).decode("utf-8"))
+    return {int(s["localidade"]["id"]): int(s["serie"]["2022"]) for s in dados[0]["resultados"][0]["series"]}
+
+
+# ------------------------------------------------ duplicatas e série semanal
+
+class DuplicataIndecidivel(ValueError):
+    """SE repetida cujas linhas divergem e empatam na versão do modelo mais recente."""
+
+
+_VERSAO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def deduplicar(linhas: Sequence[Mapping[str, str]]) -> tuple[list[Mapping[str, str]], list[dict[str, str]]]:
+    """Aplica o critério de duplicatas (decisão A7) a um município.
+
+    Critério, por SE com mais de uma linha:
+
+    1. linhas idênticas campo a campo: mantém-se uma (nenhuma informação se perde);
+    2. linhas divergentes: mantém-se a de ``versao_modelo`` mais recente, porque o
+       InfoDengue recalcula semanas passadas e a versão mais recente é a que o
+       sistema publica; as demais são descartadas e registradas;
+    3. divergentes empatadas na versão mais recente: erro
+       (:class:`DuplicataIndecidivel`), a investigar manualmente.
+
+    Returns:
+        (linhas mantidas, na ordem original de primeira ocorrência;
+        registro das linhas descartadas com SE, versão e critério).
+
+    Raises:
+        ValueError: ``versao_modelo`` fora do formato AAAA-MM-DD (a comparação
+            de versões depende desse formato).
+        DuplicataIndecidivel: caso 3.
+    """
+    por_se: dict[str, list[Mapping[str, str]]] = defaultdict(list)
+    for linha in linhas:
+        if not _VERSAO.match(linha["versao_modelo"]):
+            raise ValueError(f"versao_modelo fora do formato AAAA-MM-DD: {linha['versao_modelo']!r}")
+        por_se[linha["SE"]].append(linha)
+    mantidas, descartadas = [], []
+    for se, grupo in por_se.items():
+        distintas: list[Mapping[str, str]] = []
+        for g in grupo:
+            if g not in distintas:
+                distintas.append(g)
+        if len(distintas) == 1:
+            mantidas.append(grupo[0])
+            descartadas += [{"SE": se, "versao_modelo": g["versao_modelo"], "criterio": "identica"}
+                            for g in grupo[1:]]
+            continue
+        recente = max(g["versao_modelo"] for g in distintas)
+        candidatas = [g for g in distintas if g["versao_modelo"] == recente]
+        if len(candidatas) != 1:
+            raise DuplicataIndecidivel(f"SE {se}: {len(candidatas)} linhas diferentes com versao_modelo {recente}")
+        mantidas.append(candidatas[0])
+        descartadas += [{"SE": se, "versao_modelo": g["versao_modelo"], "criterio": "versao_mais_antiga"
+                         if g["versao_modelo"] != recente else "identica"}
+                        for g in grupo if g is not candidatas[0]]
+    return mantidas, descartadas
+
+
+def ordinal_por_se(ano_inicio: int = ANO_INICIO, ano_fim: int = ANO_FIM) -> dict[int, int]:
+    """Ordinal semanal (decisão A7): posição da SE no calendário, 0, 1, 2, …
+
+    Duas semanas são consecutivas sse seus ordinais diferem de 1, inclusive na
+    virada de um ano com SE 53 (202053 → 202101).
+    """
+    return {se: k for k, se in enumerate(calendario_se(ano_inicio, ano_fim))}
+
+
+def nivel_inteiro(texto: str) -> int:
+    """Nível 1..4; qualquer outro valor (vazio, fora da escala) vira 0 = "sem nível"."""
+    return int(texto) if texto in {str(k) for k in NIVEIS} else 0
+
+
+@dataclass(frozen=True)
+class Serie:
+    """Série semanal de um município, deduplicada e em ordem crescente de SE.
+
+    Attributes:
+        geocode, municipio: código IBGE e nome (do IBGE, via manifesto).
+        dados: DataFrame com ``SE``, ``ordinal``, ``data_iniSE``, ``nivel``
+            (0 = sem nível), ``versao_modelo``, ``casos``, ``casprov``
+            (NaN se vazio), ``receptivo``, ``transmissao``, ``nivel_inc``.
+        linhas_recebidas: linhas no arquivo bruto, antes da deduplicação.
+        descartadas: linhas descartadas pelo critério de duplicatas.
+    """
+
+    geocode: int
+    municipio: str
+    dados: pd.DataFrame
+    linhas_recebidas: int
+    descartadas: tuple[dict[str, str], ...]
+
+
+def montar_serie(linhas: Sequence[Mapping[str, str]], geocode: int, municipio: str,
+                 ordinal: Mapping[int, int] | None = None) -> Serie:
+    """Deduplica, ordena e tipa as linhas de um município.
+
+    Raises:
+        ValueError: SE fora do calendário do período.
+    """
+    ordinal = ordinal if ordinal is not None else ordinal_por_se()
+    mantidas, descartadas = deduplicar(linhas)
+    fora = sorted({int(x["SE"]) for x in mantidas} - set(ordinal))
+    if fora:
+        raise ValueError(f"{geocode}: SE fora do calendário: {fora[:5]}")
+    df = pd.DataFrame({
+        "SE": [int(x["SE"]) for x in mantidas],
+        "data_iniSE": [x["data_iniSE"] for x in mantidas],
+        "nivel": [nivel_inteiro(x["nivel"]) for x in mantidas],
+        "versao_modelo": [x["versao_modelo"] for x in mantidas],
+        "casos": pd.to_numeric([x["casos"] for x in mantidas], errors="coerce"),
+        "casprov": pd.to_numeric([x.get("casprov", "") for x in mantidas], errors="coerce"),
+        "receptivo": [x.get("receptivo", "") for x in mantidas],
+        "transmissao": [x.get("transmissao", "") for x in mantidas],
+        "nivel_inc": [x.get("nivel_inc", "") for x in mantidas],
+    })
+    df.insert(1, "ordinal", df["SE"].map(ordinal).astype(np.int64))
+    df = df.sort_values("SE", kind="mergesort").reset_index(drop=True)
+    return Serie(geocode, municipio, df, len(linhas), tuple(descartadas))
+
+
+def carregar_series(manifesto: Path = MANIFESTO, raiz: Path = RAIZ) -> dict[int, Serie]:
+    """Todas as séries do InfoDengue congeladas, conferindo o SHA-256 de cada arquivo."""
+    ordinal = ordinal_por_se()
+    series = {}
+    for reg in registros_manifesto("infodengue_alertcity", manifesto):
+        _, linhas = ler_csv_alertcity(ler_bytes_conferidos(reg, raiz))
+        geo = int(reg["geocode"])
+        series[geo] = montar_serie(linhas, geo, reg["municipio"], ordinal)
+    return series
 # [/IA]

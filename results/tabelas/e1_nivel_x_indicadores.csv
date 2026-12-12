@@ -1,0 +1,8 @@
+indicador,valor,sem_nivel,nivel_1,nivel_2,nivel_3,nivel_4,total
+receptivo,0,0,30633,0,119,2685,33437
+receptivo,1,0,4036,4369,339,2591,11335
+transmissao,0,0,34077,3906,130,4036,42149
+transmissao,1,0,592,463,328,1240,2623
+nivel_inc,0,0,30439,2333,19,52,32843
+nivel_inc,1,0,3724,1651,251,464,6090
+nivel_inc,2,0,506,385,188,4760,5839

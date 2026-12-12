@@ -1,0 +1,11 @@
+geocode,municipio,papel,criterio,valor,limiar_minimo,atende
+3205002,Serra,comum,semanas no nível 1 verde,308,5,sim
+3205002,Serra,comum,semanas no nível 2 amarelo,129,5,sim
+3205002,Serra,comum,semanas no nível 3 laranja,39,5,sim
+3205002,Serra,comum,semanas no nível 4 vermelho,98,5,sim
+3205002,Serra,comum,transições válidas,573,400,sim
+3205309,Vitória,escolhido,semanas no nível 1 verde,294,5,sim
+3205309,Vitória,escolhido,semanas no nível 2 amarelo,139,5,sim
+3205309,Vitória,escolhido,semanas no nível 3 laranja,48,5,sim
+3205309,Vitória,escolhido,semanas no nível 4 vermelho,93,5,sim
+3205309,Vitória,escolhido,transições válidas,573,400,sim

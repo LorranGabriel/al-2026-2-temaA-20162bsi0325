@@ -537,4 +537,69 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
     `data/raw/`, recusa com código 3 apontando os dois problemas;
   - segunda execução de `src/download.py`: recusada antes de qualquer
     requisição (código 1), sem alterar `data/`.
+
+---
+
+## Registro 5 — 2026-12-12 — Item 3: Etapa 1 ("Os dados contam a história que pensamos?")
+
+- **Etapa/seção:** Etapa 1 (Seção 8); aquisição e conferência (Seção 5); testes (R3).
+- **Finalidade:** código, testes, figuras, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 3 do plano do
+  Registro 1: Etapa 1, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Antes de codificar: inspeção da página `alerta/3205002/dengue` do
+     InfoDengue (Canal 2). O gráfico da página cobre 2010–2026, com uma série
+     por cor de alerta e eixo na data de início da semana, o que permite
+     sortear no período congelado. Leitura do dicionário de dados da página
+     da API (`receptivo`, `transmissao`, `nivel_inc`, `p_rt1`, `casos`,
+     `versao_modelo`) e tabulação exploratória fora de `results/`.
+  2. `src/comum.py` ampliado: leitura dos dados somente pelo manifesto, com
+     conferência do SHA-256; critério de duplicatas (README, A7); ordinal
+     semanal pelo calendário; série tipada por município; população do Censo.
+  3. `src/etapa1.py`: auditoria por município; transições válidas por três
+     caminhos (C `mk_count_transitions`, numpy `contar_transicoes` e
+     identidade "semanas com nível − nº de trechos"); elegibilidade;
+     sorteio do Canal 2 com `default_rng(2026)` e conferência às cegas;
+     totais anuais de Serra para o Canal 3; fração de semanas com nível ≥ 3
+     por município e ano; versões do modelo; nível × indicadores; duas
+     figuras em escala de cinza; `verificacao_e1.csv`. Incluída em
+     `run_all.py`.
+  4. Modelos de registro manual dos Canais 2 e 3 criados em
+     `data/conferencia/`.
+  5. README: elegibilidade de Vitória preenchida com valores de
+     `results/`, decisões A7 (critério concreto) e A12–A14, instruções de
+     conferência, rastreabilidade da Etapa 1.
+- **O que foi produzido:** `src/etapa1.py`, `tests/test_etapa1.py`,
+  `data/conferencia/canal2_infodengue.csv`, `data/conferencia/canal3_sesa.csv`
+  (modelos vazios), `results/e1_auditoria.csv`, 9 tabelas
+  `results/tabelas/e1_*.csv` e `verificacao_e1.csv`, figuras
+  `results/figuras/e1_serra_niveis.{pdf,png}` e
+  `e1_mapa_calor_nivel_ge3.{pdf,png}`, `results/logs/run_all_tempo.txt`;
+  alterados `src/comum.py`, `run_all.py` (`ETAPAS`), `README.md` e este
+  arquivo.
+- **Aceito / modificado / rejeitado:**
+  - erro da própria IA detectado pelo teste `test_canal3`: o leitor de
+    `total_boletim` removia todos os pontos, de modo que "1600.5" virava
+    16005. Corrigido para aceitar só inteiro puro ou ponto de milhar bem
+    formado (`21.345`);
+  - descartada a extração automática dos níveis da página do InfoDengue: o
+    enunciado pede conferência visual pelo autor, e o modelo de registro
+    serve a ela;
+  - divergências entre a documentação da API e os dados, registradas para a
+    interpretação: `receptivo` e `transmissao` são descritos com valores 0–3,
+    mas só assumem 0 e 1 nos dados congelados; `notif_accum_year` é descrito
+    como acumulado no ano, mas é a soma no intervalo consultado (A11).
+- **Verificação:**
+  - `results/tabelas/verificacao_e1.csv`: 624 verificações (8 por
+    município), todas aprovadas, discrepância máxima 0;
+  - `pytest`: 85 aprovados (66 anteriores e 19 de `test_etapa1.py`,
+    inclusive a série com lacuna construída à mão e duas execuções da etapa
+    com saídas idênticas byte a byte, PDF e PNG incluídos);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: 80 arquivos conferidos e Etapa 1 em 1,8 s; 0
+    verificações reprovadas; Canal 2 e Canal 3 pendentes de registro do
+    autor;
+  - figuras inspecionadas após a renderização (legibilidade em cinza,
+    rótulos sem sobreposição).
 <!-- [/IA] -->

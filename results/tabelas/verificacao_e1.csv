@@ -1,0 +1,625 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+SHA-256 do arquivo = manifesto,3200102,manifesto,arquivo,74a11622a8c32b854ed6383bf3cd00078e180f22086c58f917b06fc5c09c27d5,74a11622a8c32b854ed6383bf3cd00078e180f22086c58f917b06fc5c09c27d5,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200102,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200102,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200102,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200102,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200102,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200102,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200102,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200136,manifesto,arquivo,28053d14ec21a0e7a7a499dc62622b03681481798d306fd3a944deef37aaa593,28053d14ec21a0e7a7a499dc62622b03681481798d306fd3a944deef37aaa593,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200136,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200136,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200136,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200136,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200136,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200136,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200136,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200169,manifesto,arquivo,d8255dc5fffffa787f059782db8ae66de0e60445e6f14c3cf0efc1c2ce929143,d8255dc5fffffa787f059782db8ae66de0e60445e6f14c3cf0efc1c2ce929143,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200169,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200169,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200169,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200169,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200169,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200169,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200169,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200201,manifesto,arquivo,5595042e58a23d98cb63b9059809d635037d1940fe77d1d5885e0e4cdc1ca698,5595042e58a23d98cb63b9059809d635037d1940fe77d1d5885e0e4cdc1ca698,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200201,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200201,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200201,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200201,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200201,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200201,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200201,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200300,manifesto,arquivo,8107623bac9770f19fb423b8272e46ada7533f1770e83ae75f4c59b712da648f,8107623bac9770f19fb423b8272e46ada7533f1770e83ae75f4c59b712da648f,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200300,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200300,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200300,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200300,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200300,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200300,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200300,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200359,manifesto,arquivo,476a06be6fa0b3e2c6d64554207627889849007459c8fa6f9d325b5ddc633d28,476a06be6fa0b3e2c6d64554207627889849007459c8fa6f9d325b5ddc633d28,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200359,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200359,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200359,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200359,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200359,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200359,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200359,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200409,manifesto,arquivo,fc030911039fc79abfc993c4e3c54c6322a2b2173020899b99123993b41de9e1,fc030911039fc79abfc993c4e3c54c6322a2b2173020899b99123993b41de9e1,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200409,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200409,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200409,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200409,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200409,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200409,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200409,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200508,manifesto,arquivo,3e1822084932eac6e6f0c7f92505be50b09a725e35ac204fe1bfccb6a91a2870,3e1822084932eac6e6f0c7f92505be50b09a725e35ac204fe1bfccb6a91a2870,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200508,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200508,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200508,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200508,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200508,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200508,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200508,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200607,manifesto,arquivo,82191049a156ffd6c1a7a949beee400a65376d6df4ab5282e99374a6c6157c6c,82191049a156ffd6c1a7a949beee400a65376d6df4ab5282e99374a6c6157c6c,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200607,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200607,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200607,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200607,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200607,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200607,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200607,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200706,manifesto,arquivo,ee5c02f030b50b76d058fc3db0efb60e6c6664da9aa90150d03ce555c676813d,ee5c02f030b50b76d058fc3db0efb60e6c6664da9aa90150d03ce555c676813d,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200706,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200706,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200706,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200706,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200706,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200706,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200706,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200805,manifesto,arquivo,8efbd043401464569e32ff495ea1c5fdfd11a0ef30cb01d63c68aec8afc2aa2e,8efbd043401464569e32ff495ea1c5fdfd11a0ef30cb01d63c68aec8afc2aa2e,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200805,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200805,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200805,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200805,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200805,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200805,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200805,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3200904,manifesto,arquivo,b68dc649d7a8d37a4c4f60d697acd9ef6069713c341d57c8e61fb7544ebc1af6,b68dc649d7a8d37a4c4f60d697acd9ef6069713c341d57c8e61fb7544ebc1af6,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3200904,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3200904,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3200904,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3200904,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3200904,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3200904,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3200904,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201001,manifesto,arquivo,6927e4eeb82ee9d30d49a22ad32301e30ff3ec9d5b69d192973611f85a76c075,6927e4eeb82ee9d30d49a22ad32301e30ff3ec9d5b69d192973611f85a76c075,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201001,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201001,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201001,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201001,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201001,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201001,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201001,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201100,manifesto,arquivo,0db0ce8b44db762b00b3fbc0a2572f71aea91135b476e6da671ad53dfb00c086,0db0ce8b44db762b00b3fbc0a2572f71aea91135b476e6da671ad53dfb00c086,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201100,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201100,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201100,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201100,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201100,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201100,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201100,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201159,manifesto,arquivo,a9b25f20e9d46d216d082244fca104bd39b62e47235777478f18af55f6cd6bfe,a9b25f20e9d46d216d082244fca104bd39b62e47235777478f18af55f6cd6bfe,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201159,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201159,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201159,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201159,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201159,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201159,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201159,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201209,manifesto,arquivo,bb6d81bd9e3ae2e7676f403cea6315137c5e565df059454a9490aed4ed4708ca,bb6d81bd9e3ae2e7676f403cea6315137c5e565df059454a9490aed4ed4708ca,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201209,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201209,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201209,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201209,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201209,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201209,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201209,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201308,manifesto,arquivo,0d6d5acf7c3e0db89617f60ebda656307818218d505ec72a5f1f74852382ca16,0d6d5acf7c3e0db89617f60ebda656307818218d505ec72a5f1f74852382ca16,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201308,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201308,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201308,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201308,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201308,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201308,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201308,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201407,manifesto,arquivo,50b643d974d72e65819628c7ec8a912f83f8f40d19abe3226fc4d17fab433abb,50b643d974d72e65819628c7ec8a912f83f8f40d19abe3226fc4d17fab433abb,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201407,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201407,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201407,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201407,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201407,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201407,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201407,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201506,manifesto,arquivo,f2317c01e1f13712fd5119eb676380a03ffd5dbacdebb00c9887e800c68c9f90,f2317c01e1f13712fd5119eb676380a03ffd5dbacdebb00c9887e800c68c9f90,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201506,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201506,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201506,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201506,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201506,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201506,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201506,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201605,manifesto,arquivo,cc24205b2e53f6d9d7e673a72e375cfb6f5be02577b15781a2f3a560e9c42dc0,cc24205b2e53f6d9d7e673a72e375cfb6f5be02577b15781a2f3a560e9c42dc0,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201605,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201605,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201605,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201605,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201605,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201605,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201605,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201704,manifesto,arquivo,bea3b789ad00e11c0e17dbf42e3f64ec6035f97750ad343bd0f3c3f86f99ea20,bea3b789ad00e11c0e17dbf42e3f64ec6035f97750ad343bd0f3c3f86f99ea20,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201704,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201704,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201704,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201704,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201704,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201704,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201704,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201803,manifesto,arquivo,db3f6ccf159a6274a4f3870d0615916ee318f4c98f99677e2dbc552e22924e8d,db3f6ccf159a6274a4f3870d0615916ee318f4c98f99677e2dbc552e22924e8d,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201803,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201803,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201803,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201803,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201803,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201803,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201803,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3201902,manifesto,arquivo,bf9dcf0bab0afd36dfa98acc9f2647e550cd1157e9bb14f1cbd46b5d7826b56f,bf9dcf0bab0afd36dfa98acc9f2647e550cd1157e9bb14f1cbd46b5d7826b56f,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3201902,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3201902,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3201902,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3201902,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3201902,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3201902,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3201902,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202009,manifesto,arquivo,6e8fea7f58c7d3842256f3639ea5ba2005199602d8e3e1e464c19d6bcb7fd24a,6e8fea7f58c7d3842256f3639ea5ba2005199602d8e3e1e464c19d6bcb7fd24a,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202009,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202009,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202009,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202009,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202009,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202009,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202009,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202108,manifesto,arquivo,90e9dd23c934915d4d6d26b34b068418f7583d7190274b30af0fa102e3c261ea,90e9dd23c934915d4d6d26b34b068418f7583d7190274b30af0fa102e3c261ea,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202108,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202108,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202108,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202108,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202108,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202108,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202108,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202207,manifesto,arquivo,9205db2ae7bc4e5a5ff6ceabef2ce17ee09751942bc5053d1c5e3f47122f88bc,9205db2ae7bc4e5a5ff6ceabef2ce17ee09751942bc5053d1c5e3f47122f88bc,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202207,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202207,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202207,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202207,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202207,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202207,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202207,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202256,manifesto,arquivo,4cce7ecdc42c9230939da799c7fd188ed013c4a625fd975a8156e89f21b704f1,4cce7ecdc42c9230939da799c7fd188ed013c4a625fd975a8156e89f21b704f1,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202256,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202256,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202256,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202256,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202256,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202256,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202256,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202306,manifesto,arquivo,76556194db42f1847a0e7f480a913ed40c3c9ace314150a7604b740083842453,76556194db42f1847a0e7f480a913ed40c3c9ace314150a7604b740083842453,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202306,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202306,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202306,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202306,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202306,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202306,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202306,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202405,manifesto,arquivo,06b2b17c2fe0fa91b2fefdabbf725ae62b15570f98e25f7acb6364712042f084,06b2b17c2fe0fa91b2fefdabbf725ae62b15570f98e25f7acb6364712042f084,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202405,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202405,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202405,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202405,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202405,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202405,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202405,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202454,manifesto,arquivo,0aae2aaeb28a402b66505877a67041ef295bbdccba5773b7b5192ed955727e4c,0aae2aaeb28a402b66505877a67041ef295bbdccba5773b7b5192ed955727e4c,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202454,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202454,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202454,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202454,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202454,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202454,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202454,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202504,manifesto,arquivo,747d5ebf17bf0fdd5cf7f8bc8a3c80fdd1f691f81f10cbfff6990c5312598139,747d5ebf17bf0fdd5cf7f8bc8a3c80fdd1f691f81f10cbfff6990c5312598139,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202504,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202504,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202504,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202504,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202504,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202504,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202504,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202553,manifesto,arquivo,a6de0dd57ac5b58f782f88fa922b8506388e6ae56476b965f334ba2aa80aa5d7,a6de0dd57ac5b58f782f88fa922b8506388e6ae56476b965f334ba2aa80aa5d7,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202553,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202553,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202553,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202553,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202553,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202553,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202553,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202603,manifesto,arquivo,d2fd468da9e73cca15dcd0a68e616790738f8f3def9e05888aa948d8770ba145,d2fd468da9e73cca15dcd0a68e616790738f8f3def9e05888aa948d8770ba145,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202603,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202603,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202603,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202603,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202603,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202603,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202603,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202652,manifesto,arquivo,bfe66b51fb955af15c546962e73d21aa7dd51e6f9e1d9136938a9577c8c425f4,bfe66b51fb955af15c546962e73d21aa7dd51e6f9e1d9136938a9577c8c425f4,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202652,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202652,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202652,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202652,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202652,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202652,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202652,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202702,manifesto,arquivo,8e85fe1d073da20bb431c5df9fb009a9adda9ba058a264deea249f5a715358fb,8e85fe1d073da20bb431c5df9fb009a9adda9ba058a264deea249f5a715358fb,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202702,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202702,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202702,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202702,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202702,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202702,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202702,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202801,manifesto,arquivo,3f6ecf866d4cb660abdccccd2601d960d732b2c39b64ec7ce0695fcb3393fdfb,3f6ecf866d4cb660abdccccd2601d960d732b2c39b64ec7ce0695fcb3393fdfb,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202801,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202801,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202801,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202801,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202801,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202801,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202801,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3202900,manifesto,arquivo,dfb55e9f1289ef705029014a4bedbda39b81e0b60056a1c333ce46753d8bc2a0,dfb55e9f1289ef705029014a4bedbda39b81e0b60056a1c333ce46753d8bc2a0,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3202900,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3202900,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3202900,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3202900,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3202900,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3202900,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3202900,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203007,manifesto,arquivo,c388ef0886a3d8eed069c70e97f7bd8c061f4164459d941294c5535793eadf2d,c388ef0886a3d8eed069c70e97f7bd8c061f4164459d941294c5535793eadf2d,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203007,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203007,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203007,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203007,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203007,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203007,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203007,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203056,manifesto,arquivo,c983fcc7e037682a9f523516e14a56f447b356c5fe5b0a338f68858f2b499180,c983fcc7e037682a9f523516e14a56f447b356c5fe5b0a338f68858f2b499180,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203056,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203056,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203056,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203056,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203056,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203056,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203056,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203106,manifesto,arquivo,daf0531dda8f63e504fa61422dd5be4c8f3de6de23b6f10d5258b7586231f94f,daf0531dda8f63e504fa61422dd5be4c8f3de6de23b6f10d5258b7586231f94f,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203106,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203106,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203106,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203106,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203106,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203106,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203106,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203130,manifesto,arquivo,3eed9badfc44702a02b730e639d07260cc4469465d6a5a9b55c6b3e43679b2b8,3eed9badfc44702a02b730e639d07260cc4469465d6a5a9b55c6b3e43679b2b8,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203130,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203130,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203130,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203130,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203130,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203130,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203130,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203163,manifesto,arquivo,9668303e8337de2d657cf7ac2b61c167d9d8a749e23e97c6fb805f3c249497e6,9668303e8337de2d657cf7ac2b61c167d9d8a749e23e97c6fb805f3c249497e6,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203163,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203163,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203163,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203163,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203163,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203163,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203163,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203205,manifesto,arquivo,67274c02aeff96aaf13b1adbe7cd8d5328decc06352c696e5efc1cc9fa854bda,67274c02aeff96aaf13b1adbe7cd8d5328decc06352c696e5efc1cc9fa854bda,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203205,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203205,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203205,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203205,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203205,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203205,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203205,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203304,manifesto,arquivo,c3cff1e0e37292c5a8fcb89aad8f21c9b5b15e958448f98cc4c26da3ee19466b,c3cff1e0e37292c5a8fcb89aad8f21c9b5b15e958448f98cc4c26da3ee19466b,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203304,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203304,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203304,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203304,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203304,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203304,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203304,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203320,manifesto,arquivo,50273f515b9a266ce29f05f1ae99a69ed79b875935d6f29cc19d2826ad4d7615,50273f515b9a266ce29f05f1ae99a69ed79b875935d6f29cc19d2826ad4d7615,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203320,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203320,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203320,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203320,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203320,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203320,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203320,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203346,manifesto,arquivo,0dadf4e8c5e2fa9bc8f0d6427e1162c875b995372303490af08f986a42ba7800,0dadf4e8c5e2fa9bc8f0d6427e1162c875b995372303490af08f986a42ba7800,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203346,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203346,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203346,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203346,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203346,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203346,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203346,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203353,manifesto,arquivo,1db0101d77f53a386739f5d5587ead179cb96bf68debf38187bc14439f32bed5,1db0101d77f53a386739f5d5587ead179cb96bf68debf38187bc14439f32bed5,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203353,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203353,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203353,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203353,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203353,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203353,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203353,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203403,manifesto,arquivo,82224860f7e2265f1629b6bbc3c184fd694d2269fcfae1f374d15191c666cb59,82224860f7e2265f1629b6bbc3c184fd694d2269fcfae1f374d15191c666cb59,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203403,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203403,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203403,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203403,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203403,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203403,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203403,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203502,manifesto,arquivo,bec5c6263d4a9d369e68606ad951118fbe1bfa1a6112a734a4f0b5b46e306f27,bec5c6263d4a9d369e68606ad951118fbe1bfa1a6112a734a4f0b5b46e306f27,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203502,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203502,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203502,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203502,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203502,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203502,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203502,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203601,manifesto,arquivo,38707508b505e5974b73146f26b19ce93bb4347915c3314f3fb6ca8bfacb18ae,38707508b505e5974b73146f26b19ce93bb4347915c3314f3fb6ca8bfacb18ae,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203601,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203601,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203601,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203601,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203601,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203601,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203601,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203700,manifesto,arquivo,04cfeeee383865bd0acba28a4d30e504c7d78fbc5edbe0e6eb005340aeef289a,04cfeeee383865bd0acba28a4d30e504c7d78fbc5edbe0e6eb005340aeef289a,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203700,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203700,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203700,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203700,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203700,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203700,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203700,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203809,manifesto,arquivo,2e241dc264f22742d0025977ad5084ad4cd1154a36d8ae3bde053253995500fc,2e241dc264f22742d0025977ad5084ad4cd1154a36d8ae3bde053253995500fc,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203809,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203809,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203809,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203809,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203809,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203809,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203809,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3203908,manifesto,arquivo,64fda1065275b3398ddfe0df07cb48180372c8037eaddff0cd6a43492a965c71,64fda1065275b3398ddfe0df07cb48180372c8037eaddff0cd6a43492a965c71,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3203908,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3203908,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3203908,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3203908,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3203908,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3203908,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3203908,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204005,manifesto,arquivo,066ca7fdd942e1f6c53bf9f3d438b533895151a58d37b5a676ca168a7356a4a7,066ca7fdd942e1f6c53bf9f3d438b533895151a58d37b5a676ca168a7356a4a7,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204005,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204005,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204005,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204005,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204005,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204005,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204005,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204054,manifesto,arquivo,811651d798e606a14c93461e317c8141cde2b5fa92c3129d393de4a0ac34403a,811651d798e606a14c93461e317c8141cde2b5fa92c3129d393de4a0ac34403a,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204054,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204054,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204054,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204054,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204054,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204054,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204054,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204104,manifesto,arquivo,573d702a4b539685482efe6efbc6a3f68879b318863b8e9e4418d0922f310f3f,573d702a4b539685482efe6efbc6a3f68879b318863b8e9e4418d0922f310f3f,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204104,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204104,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204104,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204104,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204104,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204104,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204104,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204203,manifesto,arquivo,778c02153234f85a0ac948f1eb533cda27dea2c0e5d6dcabd9f981a10f000863,778c02153234f85a0ac948f1eb533cda27dea2c0e5d6dcabd9f981a10f000863,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204203,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204203,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204203,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204203,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204203,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204203,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204203,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204252,manifesto,arquivo,dea010fd22cc52c1b9f0959c98419e1c4b7744bab105010f64beb28ed2850fa4,dea010fd22cc52c1b9f0959c98419e1c4b7744bab105010f64beb28ed2850fa4,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204252,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204252,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204252,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204252,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204252,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204252,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204252,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204302,manifesto,arquivo,371ab07cedfede39a42574c48f443966f0a6419badde256e17710e9cb01dbf99,371ab07cedfede39a42574c48f443966f0a6419badde256e17710e9cb01dbf99,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204302,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204302,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204302,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204302,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204302,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204302,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204302,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204351,manifesto,arquivo,2b050037bcb7e530a4bdfd863d1abeba243be2e265d7680760a522289d1663a3,2b050037bcb7e530a4bdfd863d1abeba243be2e265d7680760a522289d1663a3,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204351,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204351,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204351,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204351,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204351,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204351,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204351,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204401,manifesto,arquivo,ef2db6d6ac3c871e020dbe868ac9aebb0277c27c6148e4fd3dbc0decfd8e65a6,ef2db6d6ac3c871e020dbe868ac9aebb0277c27c6148e4fd3dbc0decfd8e65a6,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204401,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204401,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204401,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204401,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204401,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204401,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204401,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204500,manifesto,arquivo,1741700a97b8b2fef929d1140634b2bb25c699e7645a4b16beae160fa7f3fbe1,1741700a97b8b2fef929d1140634b2bb25c699e7645a4b16beae160fa7f3fbe1,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204500,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204500,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204500,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204500,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204500,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204500,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204500,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204559,manifesto,arquivo,f310c30f993220b171787f481d29b7b31f3665e126d095161da4dfd2d7186ff2,f310c30f993220b171787f481d29b7b31f3665e126d095161da4dfd2d7186ff2,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204559,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204559,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204559,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204559,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204559,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204559,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204559,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204609,manifesto,arquivo,1d1df490428c93fc8ae34ff9dee576307637a7d044556748dfa690b0640c9822,1d1df490428c93fc8ae34ff9dee576307637a7d044556748dfa690b0640c9822,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204609,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204609,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204609,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204609,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204609,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204609,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204609,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204658,manifesto,arquivo,af6e19379e7c1522701ec6deab0c034b813ac5e4ad0c69ad51f1983d0b288cc8,af6e19379e7c1522701ec6deab0c034b813ac5e4ad0c69ad51f1983d0b288cc8,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204658,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204658,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204658,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204658,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204658,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204658,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204658,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204708,manifesto,arquivo,b27712363d315f14815623d98d1898a374e63f37b4e79a246c9abc8970899707,b27712363d315f14815623d98d1898a374e63f37b4e79a246c9abc8970899707,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204708,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204708,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204708,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204708,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204708,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204708,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204708,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204807,manifesto,arquivo,72504a117ef2406c34f5c712b517808f202c33c10f1af11427cea8850dd219f6,72504a117ef2406c34f5c712b517808f202c33c10f1af11427cea8850dd219f6,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204807,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204807,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204807,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204807,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204807,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204807,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204807,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204906,manifesto,arquivo,a0939656cd8f71c3acb20982c82362229d8b5f8651aa023196dfae31736f95a6,a0939656cd8f71c3acb20982c82362229d8b5f8651aa023196dfae31736f95a6,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204906,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204906,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204906,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204906,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204906,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204906,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204906,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3204955,manifesto,arquivo,f32ca567b7630c881cccfc0abdeabf9f7e87f574a953ef26956a5c9457cc6353,f32ca567b7630c881cccfc0abdeabf9f7e87f574a953ef26956a5c9457cc6353,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3204955,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3204955,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3204955,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3204955,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3204955,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3204955,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3204955,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205002,manifesto,arquivo,efe2bd6fe233ea01263d593c585d5fafe3f3ccd165f9a45debfd7679735ee15e,efe2bd6fe233ea01263d593c585d5fafe3f3ccd165f9a45debfd7679735ee15e,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205002,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205002,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205002,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205002,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205002,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205002,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205002,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205010,manifesto,arquivo,1c79d25e7564bca9e85d4d1366e22f457511050e7adb15c7ab15dc950c57db16,1c79d25e7564bca9e85d4d1366e22f457511050e7adb15c7ab15dc950c57db16,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205010,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205010,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205010,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205010,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205010,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205010,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205010,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205036,manifesto,arquivo,a4a17d36cfaf5916157e7babaeaf45c660750d9b1e75fb1e5a20d2464b2dbf7e,a4a17d36cfaf5916157e7babaeaf45c660750d9b1e75fb1e5a20d2464b2dbf7e,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205036,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205036,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205036,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205036,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205036,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205036,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205036,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205069,manifesto,arquivo,b79af20f04751f1e3cca114059be6c416e502972125f8e3cf0dc7e506414b081,b79af20f04751f1e3cca114059be6c416e502972125f8e3cf0dc7e506414b081,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205069,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205069,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205069,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205069,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205069,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205069,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205069,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205101,manifesto,arquivo,25c2f1f6d2e35a040741f0d2e45532fcc3e90fae992d95486c45d5b9549876ae,25c2f1f6d2e35a040741f0d2e45532fcc3e90fae992d95486c45d5b9549876ae,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205101,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205101,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205101,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205101,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205101,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205101,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205101,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205150,manifesto,arquivo,488de9b1e5e15c94923411c0b915c57ddcfd41891e1a24e327bcc1ab700db803,488de9b1e5e15c94923411c0b915c57ddcfd41891e1a24e327bcc1ab700db803,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205150,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205150,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205150,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205150,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205150,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205150,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205150,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205176,manifesto,arquivo,c5be6557b277e50060f7d57b3f73bfeff52b28c479d7fdd4321e20b70854798c,c5be6557b277e50060f7d57b3f73bfeff52b28c479d7fdd4321e20b70854798c,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205176,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205176,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205176,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205176,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205176,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205176,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205176,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205200,manifesto,arquivo,c935a0b347e3412b4da918e34766fc436f78eec96fc8535f01405f861406b866,c935a0b347e3412b4da918e34766fc436f78eec96fc8535f01405f861406b866,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205200,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205200,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205200,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205200,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205200,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205200,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205200,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim
+SHA-256 do arquivo = manifesto,3205309,manifesto,arquivo,82b27f9122510f310eb90071315b0313315bc288fc0237f9ae80a74dbd107b71,82b27f9122510f310eb90071315b0313315bc288fc0237f9ae80a74dbd107b71,0.000000,0.000000,sim
+soma das semanas por nível (1-4 e sem nível) = semanas observadas,3205309,soma dos níveis,semanas observadas,574,574,0.000000,0.000000,sim
+transições válidas,3205309,C mk_count_transitions,numpy markov.contar_transicoes,573,573,0.000000,0.000000,sim
+transições válidas,3205309,C mk_count_transitions,semanas com nível - nº de trechos (E1.5),573,573,0.000000,0.000000,sim
+matriz de contagens: max |C_C - C_numpy|,3205309,C mk_count_transitions,numpy markov.contar_transicoes,0.0,0.0,0.000000,0.000000,sim
+soma de C = transições válidas,3205309,soma de C (C),transições válidas (C),573.0,573,0.000000,0.000000,sim
+pares adjacentes: válidos + lacuna + sem nível = observadas - 1,3205309,classificação dos pares,semanas observadas - 1,573,573,0.000000,0.000000,sim
+nenhuma transição atravessa lacuna: contadas = pares consecutivos com nível,3205309,C mk_count_transitions,pares consecutivos com nível,573,573,0.000000,0.000000,sim

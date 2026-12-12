@@ -32,7 +32,10 @@ prevê óbitos e não estabelece causas.
 
 Justificativa da escolha de Vitória: Capital linda e maravilhosa.
 Elegibilidade (≥ 5 semanas em cada nível e ≥ 400 transições válidas):
-[RESULTADO: results/e1_auditoria.csv].
+Vitória tem 294, 139, 48 e 93 semanas nos níveis 1 a 4 e 573 transições
+válidas, logo é elegível (`results/tabelas/e1_escolha_municipio.csv`; a
+coluna `elegivel` de `results/e1_auditoria.csv` traz o critério para os 78
+municípios).
 
 ## Arquitetura
 
@@ -127,6 +130,29 @@ Tempo aproximado de `run_all.py`: [RESULTADO: results/logs/run_all_tempo.txt].
   município tem 151 valores distintos de `versao_modelo`, de 2023-08-20 a
   2026-12-09. Os dados brutos não foram alterados; o tratamento é da Etapa 1.
 
+### Conferência com os Canais 2 e 3 (registro manual do autor)
+
+Os registros ficam em `data/conferencia/` (entradas do trabalho;
+`run_all.py` só os lê). Os modelos foram criados uma vez com
+`python -m src.etapa1 --criar-modelos-conferencia`, que nunca sobrescreve.
+
+- **Canal 2** (`data/conferencia/canal2_infodengue.csv`): 10 semanas por
+  município sorteadas com `default_rng(2026)`. Para cada linha, abrir
+  `https://info.dengue.mat.br/alerta/<geocode>/dengue`, localizar no gráfico
+  a semana que começa em `data_iniSE` e anotar a cor do alerta como
+  `nivel_pagina` (1 verde, 2 amarelo, 3 laranja, 4 vermelho), com
+  `data_consulta` e `observacao`. O modelo não mostra o nível congelado
+  (conferência às cegas); a comparação sai em
+  `results/tabelas/e1_canal2_conferencia.csv`.
+- **Canal 3** (`data/conferencia/canal3_sesa.csv`): escolher um ano,
+  localizar o boletim de fechamento da Sesa e anotar o total de Serra
+  (`total_boletim`, inteiro), a definição usada (notificados, prováveis,
+  confirmados), documento, URL, página ou tabela e data de consulta. A
+  comparação com os totais da API sai em
+  `results/tabelas/e1_canal3_conferencia.csv`.
+
+Enquanto não preenchidas, as tabelas de conferência saem com `pendente`.
+
 ## Estrutura de pastas
 
 ```
@@ -135,6 +161,7 @@ data/raw/            dados brutos congelados (nunca editados): ibge/ e infodengu
 data/MANIFEST.txt    data/hora, URL, nº de linhas e SHA-256 de cada arquivo
 data/AUDITORIA_DOWNLOAD.tsv, data/DUPLICATAS_DOWNLOAD.tsv, data/DOWNLOAD_LOG.txt
                      auditoria e log do download (gerados uma vez por src/download.py)
+data/conferencia/    registros manuais da conferência com os Canais 2 e 3
 src/c/               núcleo numérico em C (markov.h, markov.c)
 src/                 cbind.py, markov.py, comum.py, download.py, etapa1.py … etapa8.py
 tests/               test_markov.py (pytest) e c/test_markov.c (C nativo)
@@ -154,6 +181,14 @@ Preenchida a cada etapa implementada.
 |---|---|---|
 | Dados e método: fontes, congelamento, manifesto | `data/raw/`, `data/MANIFEST.txt`, `data/DOWNLOAD_LOG.txt` | `src/download.py` (executado uma vez, 12/12/2026) |
 | Dados e método: auditoria da aquisição | `data/AUDITORIA_DOWNLOAD.tsv`, `data/DUPLICATAS_DOWNLOAD.tsv` | `src/download.py` |
+| E1: auditoria por município (semanas, lacunas, duplicatas, transições, níveis, versões, elegibilidade) | `results/e1_auditoria.csv` | `src/etapa1.py` |
+| E1: escolha e elegibilidade do segundo município | `results/tabelas/e1_escolha_municipio.csv` | `src/etapa1.py` |
+| E1: sequência de níveis de Serra (figura) | `results/figuras/e1_serra_niveis.pdf` | `src/etapa1.py` |
+| E1: mapa de calor município × ano, fração de semanas com nível ≥ 3 (figura e dados) | `results/figuras/e1_mapa_calor_nivel_ge3.pdf`, `results/tabelas/e1_fracao_nivel_ge3.csv` | `src/etapa1.py` |
+| E1: conferência com o Canal 2 (10 semanas sorteadas) | `results/tabelas/e1_canal2_sorteio.csv`, `results/tabelas/e1_canal2_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal2_infodengue.csv` |
+| E1: conferência com o Canal 3 (boletim da Sesa) | `results/tabelas/e1_canal3_serra_anual.csv`, `results/tabelas/e1_canal3_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal3_sesa.csv` |
+| E1: versões do modelo e nível × indicadores (interpretação) | `results/tabelas/e1_versoes_modelo.csv`, `results/tabelas/e1_nivel_x_indicadores.csv` | `src/etapa1.py` |
+| E1: verificações obrigatórias | `results/tabelas/verificacao_e1.csv`, `results/tabelas/e1_duplicatas_descartadas.csv` | `src/etapa1.py` |
 
 ## Decisões documentadas
 
@@ -165,11 +200,14 @@ Preenchida a cada etapa implementada.
 | A4 | "Suavização de Laplace" com α = 0,5 (Laplace clássico usa α = 1; α = 0,5 é a média a posteriori sob priori de Jeffreys). | Usa-se α = 0,5, como pedido, com denominador n_i + n·α (= n_i + 4α). |
 | A5 | A Etapa 8(c) usa a população do Censo 2022, fonte não listada na Seção 5. | Baixada uma única vez, congelada em `data/raw/` e registrada no manifesto: API de agregados do IBGE, tabela 4709 (Censo Demográfico 2022), variável 93 (população residente), nível município no ES (`data/raw/ibge/censo2022_populacao_es.json`). |
 | A6 | Ordem dos estados em B = NR. | Transientes e absorventes em ordem crescente de nível. |
-| A7 | Lacunas e anos com SE 53. | Cada SE recebe um ordinal que cresce 1 por semana; só há transição entre ordinais consecutivos com ambos os níveis registrados. Duplicatas são removidas antes, com critério documentado na Etapa 1. |
+| A7 | Lacunas, anos com SE 53 e duplicatas. | Cada SE recebe como ordinal sua posição no calendário epidemiológico de 2015–2025 (`src/comum.py`), de modo que 202053 → 202101 são consecutivas; só há transição entre ordinais consecutivos com ambos os níveis em 1–4. Duplicatas (mesma SE no mesmo município): linhas idênticas → mantém-se uma; linhas divergentes → mantém-se a de `versao_modelo` mais recente (o InfoDengue recalcula semanas passadas e publica a versão mais nova); divergentes empatadas na versão mais recente → erro, a investigar. Nos dados congelados não há duplicatas (`results/tabelas/e1_duplicatas_descartadas.csv` vazio). |
 | A8 | O enunciado pede uma consulta por ano "se a API limitar o tamanho da resposta". | Uma consulta por município para 2015–2025. Em 12/12/2026 a consulta do período chegou completa (574 SE, o máximo possível) e com níveis idênticos aos da consulta anual de 2024; 78 requisições em cerca de 2 min dão um retrato mais coerente no tempo de dados revisados continuamente. O manifesto registra `ey_start` e `ey_end`. |
 | A9 | O esboço do enunciado regrava o CSV com pandas (`read_csv` → `to_csv`). | Os bytes são gravados exatamente como recebidos, para que o SHA-256 identifique a resposta do servidor, sem efeito de re-serialização (formato de números, aspas, índice). |
 | A10 | A API `alertcity` responde HTTP 200 com CSV só de cabeçalho quando o geocódigo não existe ou falta um parâmetro (a mensagem `[EE]` da documentação não aparece). | O status HTTP não basta: resposta sem linhas, sem as colunas exigidas, com SE fora do período ou com mais de um nome de município é inválida; gera nova tentativa e, esgotadas as tentativas, o download é abortado sem congelar nada. |
 | A11 | `notif_accum_year` é a soma de `casos` no intervalo consultado, não no ano (Serra: 88179 em todas as linhas do arquivo de 2015–2025; a soma de `casos` de 2024 é 21345). | O campo não é usado; totais anuais (conferência com os boletins da Sesa) são calculados somando `casos` por ano. |
+| A12 | Canal 2: "10 semanas sorteadas (semente 2026)" não fixa o universo nem a ordem do sorteio. | Universo: semanas com nível de 2015–2025 nos dados congelados (o gráfico da página do InfoDengue cobre 2010–2026). Um único `default_rng(2026)`, usado para Serra e depois para Vitória, sem reposição. O modelo de registro omite o nível congelado (conferência às cegas) e `src/etapa1.py` recusa um registro cujas semanas difiram das sorteadas. |
+| A13 | Canal 3: ano civil × ano epidemiológico; casos notificados × prováveis. | O total da API é a soma por ano epidemiológico (SE AAAA01 a AAAA52/53) de `casos` (notificados) e de `casprov` (prováveis); o registro anota a definição usada pelo boletim. O objetivo é ordem de grandeza, sem forçar coincidência. |
+| A14 | Mapa de calor: denominador e ano. | f(m, a) = semanas do ano epidemiológico a com nível ≥ 3 / semanas de a com nível registrado; célula sem semanas com nível seria marcada com ×, não pintada como 0. Municípios em ordem alfabética; Serra e Vitória em negrito. |
 
 ## Uso de inteligência artificial
 
