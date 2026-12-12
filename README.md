@@ -164,13 +164,14 @@ data/AUDITORIA_DOWNLOAD.tsv, data/DUPLICATAS_DOWNLOAD.tsv, data/DOWNLOAD_LOG.txt
 data/conferencia/    registros manuais da conferência com os Canais 2 e 3
 src/c/               núcleo numérico em C (markov.h, markov.c)
 src/                 cbind.py, markov.py, comum.py, graficos.py, download.py, etapa1.py … etapa8.py
-tests/               test_*.py (pytest: markov, download, etapa1, etapa2, …) e c/test_markov.c (C nativo)
+tests/               test_*.py (pytest: markov, download, etapa1, etapa2, …, fundamentacao) e c/test_markov.c (C nativo)
 build/               biblioteca e binários de teste (não versionado)
 results/e1_auditoria.csv   auditoria da Etapa 1 (caminho nomeado no enunciado)
 results/tabelas/     demais tabelas CSV, inclusive verificacao_<etapa>.csv
 results/figuras/     figuras em PDF e PNG
 results/logs/        saídas do ASan e tempo do run_all
 relatorio/           fonte LaTeX (classe ifes8) e PDF
+relatorio/secoes/    capítulos do relatório em LaTeX (fragmentos incluídos por \input)
 ```
 
 ## Rastreabilidade: relatório → arquivo → script
@@ -230,6 +231,7 @@ Preenchida a cada etapa implementada.
 | E8 (c): π₄, \|λ₂\|, m₁₄, IC de π₄ e do posto (bootstrap) dos municípios elegíveis; dez maiores π₄ | `results/tabelas/e8_municipios.csv`, `results/tabelas/e8_top10_pi4.csv` | `src/etapa8.py` |
 | E8 (c): π₄ × população do Censo 2022, Serra e Vitória destacados | `results/figuras/e8_pi4_populacao.pdf` | `src/etapa8.py` |
 | E8: verificações obrigatórias (16 estados, gl, G² por scipy) e Tabela 1 | `results/tabelas/verificacao_e8.csv` | `src/etapa8.py` |
+| Cap. 2: Proposições 1–5, Lemas 1–3, Corolários 1–2, tabela de flops e tabela de métodos das bibliotecas | `relatorio/secoes/fundamentacao.tex` | redação (item 11 do plano); conferência numérica em `tests/test_fundamentacao.py` |
 
 ## Decisões documentadas
 
@@ -278,6 +280,11 @@ Preenchida a cada etapa implementada.
 | A41 | Teste de ordem além de Serra. | O ES agregado entra como complemento (44.616 triplas) para dar poder ao teste. Ressalva: juntar municípios com dinâmicas diferentes também cria dependência aparente de ordem maior, de modo que a rejeição no ES não separa memória de heterogeneidade. As marginais de π16 são comparadas com π de 1ª ordem estimada com todas as transições (Etapas 2–3). |
 | A42 | Etapa 8c: "municípios elegíveis" e "instabilidade das estimativas". | Elegível pelo critério da Seção 5 aplicado na Etapa 1 (>= 5 semanas em cada nível e >= 400 transições válidas), recalculado e conferido com `e1_auditoria.csv`: 26 municípios. π₄ (C × numpy), \|λ₂\| (eigvals × Faddeev–LeVerrier) e m14 (C × Z), com α = 0. Instabilidade: bootstrap paramétrico com 500 séries por município simuladas de P̂, com a mesma estrutura de trechos e o mesmo nível inicial (`etapa5.simular_trechos`), um `default_rng(2026)` e municípios em ordem de geocódigo. Cada réplica é reestimada; réplicas com linha sem transições (P̂ indefinida) são descartadas e contadas (até 73 de 500). Daí saem o IC de π₄, o IC do posto (posto entre as réplicas válidas) e a probabilidade de estar entre os dez maiores. Por supor que P̂ é a cadeia verdadeira (sem sazonalidade nem erro de modelo), esse bootstrap tende a subestimar a incerteza. |
 | A43 | Figuras da Etapa 8. | `e8_pi4_populacao`: população em escala log, IC do bootstrap em cinza, Serra (quadrado) e Vitória (triângulo) rotulados. `e8_sazonalidade` (não pedida, apoio a (a)): fração das semanas-município no nível 4 por SE do ano, observada × cadeia periódica de duas estações × π₄ homogênea. |
+| A44 | Proposição 5: o enunciado pede a equação (2) "a partir da condição sobre o primeiro passo", sem fixar hipóteses nem a definição do tempo. | T_j = min{t >= 1 : X_t = j}, o que cobre m_jj como tempo de retorno. Hipótese: P irredutível, necessária para a finitude, que é provada pelo Lema 3 (alcance) com a Proposição 4. A fórmula de Kac sai como corolário, na forma matricial πD = 1ᵀ. |
+| A45 | Proposição 3: o enunciado escreve c_k λ_k^t v_kᵀ sem dizer o que são v_k e c_k. | v_kᵀ é a k-ésima linha de V⁻¹ (autovetor à esquerda) e c_k = π(0)u_k, com u_k a k-ésima coluna de V. Prova-se que o termo k = 1 é π pela biortogonalidade. Conferido em `tests/test_fundamentacao.py`, inclusive com autovalores complexos. |
+| A46 | Fontes do Capítulo 2 (enunciado, Seção 10, item 5). | Só referências da lista do enunciado ([11]–[17]), citadas no nível do livro. Nenhum capítulo, teorema ou página foi indicado sem consulta: há 8 marcadores `\conferir{}`, visíveis no PDF, a resolver ou remover antes da entrega (checklist do item 14). As afirmações sobre numpy e scipy foram verificadas nas docstrings e no código-fonte das versões instaladas, e nos símbolos LAPACK do módulo compilado do numpy (`dgesv`, `dgetrf`, `dgeev`; sem `dgetri`). |
+| A47 | Custo dos algoritmos em C. | Flop = +, −, × ou ÷ em ponto flutuante (comparações, valores absolutos e trocas de linhas não contam). As contagens são exatas para os laços de `markov.c`, conferidas por transcrição dos laços (n <= 29) em teste, e o nº de produtos de `mk_matpow` foi conferido no próprio C para k <= 4096. `mk_first_passage` custa ≈ (2/3)n⁴; é aceitável para n = 4 e fica registrado que o caminho por Z é O(n³). |
+| A48 | Extensão do Capítulo 2 (enunciado: 4–5 páginas). | O rascunho tem ≈ 1.700 palavras de texto, 11 equações destacadas e 2 tabelas. A estimativa, ainda não medida, passa de 5 páginas. Medir na primeira compilação (item 12). Corte proposto: levar as linhas de scipy e do gerador da tabela de bibliotecas para o Capítulo 3 (ferramentas), mantendo no Capítulo 2 os métodos de álgebra linear. |
 
 ## Uso de inteligência artificial
 

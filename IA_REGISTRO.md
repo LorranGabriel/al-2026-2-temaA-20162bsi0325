@@ -1061,4 +1061,92 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `python run_all.py`: Etapas 1–8 em 12,3 s; 0 verificações reprovadas;
     saídas das Etapas 1–7 idênticas às anteriores (SHA-256);
   - figuras inspecionadas após a renderização.
+
+## Registro 13 — 2026-12-12 — Item 11: Fundamentação teórica (Capítulo 2)
+
+- **Etapa/seção:** relatório, Capítulo 2 (Fundamentação teórica; critério T1);
+  testes (R3).
+- **Finalidade:** redação (rascunho integral do capítulo), estudo e testes.
+- **Prompt (texto integral):** `proxima` (avanço para o item 11 do plano do
+  Registro 1: demonstrações das 5 proposições da Seção 6, fontes citáveis e
+  descrição dos algoritmos em C com custo em flops).
+- **Resumo da resposta:**
+  1. `relatorio/secoes/fundamentacao.tex` (novo, fragmento LaTeX fora da
+     cópia do template, que não foi alterada). Contém:
+     - definições, com a derivação do estimador de máxima verossimilhança
+       por multiplicadores de Lagrange;
+     - Lema 1 (normas); Proposições 1–5 com demonstração; Lema 2 (a matriz
+       da estacionária, com a última equação trocada pela normalização, é
+       invertível); Lema 3 (alcance, ‖Q^{n'}‖∞ < 1);
+     - Corolário 1 (N, t, Var, B e B1 = 1 por primeiro passo) e Corolário 2
+       (Kac, na forma matricial πD = 1ᵀ);
+     - métodos numéricos: eliminação com pivotamento parcial, método das
+       potências e quadrados sucessivos, com tabela de flops e tabela das
+       funções de biblioteca.
+     Decisões A44–A48 no README.
+  2. `tests/test_fundamentacao.py` (novo, 13 testes): cada afirmação
+     demonstrada conferida numericamente, sempre que possível por um caminho
+     diferente do usado na prova.
+  3. Mudanças no README: estrutura de pastas (`relatorio/secoes/`), uma linha
+     de rastreabilidade do Capítulo 2 e as decisões A44–A48.
+- **Fontes:**
+  - Só referências da lista do enunciado ([11]–[17]), citadas no nível do
+    livro. Nenhuma referência nova, URL, capítulo, teorema ou página.
+  - Onde a indicação seria necessária há 8 marcadores
+    `\conferir{...}`, visíveis no PDF.
+  - As afirmações sobre bibliotecas foram verificadas nas versões instaladas:
+    - docstrings de `numpy.linalg.solve` (`_gesv`), `det` (`getrf`),
+      `eig`/`eigvals` (`_geev`), `numpy.roots` (matriz companheira) e
+      `default_rng` (PCG64);
+    - código-fonte de `numpy.linalg.matrix_power` (decomposição binária),
+      `scipy.stats.chi2._sf`/`_ppf` (`chdtrc`, `gammaincinv`), `beta` e
+      `binomtest` (p-valor bilateral pela soma das probabilidades <= a do
+      observado, com tolerância 1 + 10⁻⁷);
+    - `proportion_ci(method="exact")`: Clopper–Pearson;
+    - símbolos LAPACK do módulo compilado `_umath_linalg` (`dgesv`,
+      `dgetrf`, `dgeev`; sem `dgetri`), daí `inv` = `dgesv` com B = I;
+    - backend: scipy-openblas 0.3.34 (`numpy.show_config()`).
+  - Os passos internos de `dgeev` (balanceamento, Householder, QR com
+    deslocamentos, Schur real) NÃO constam da documentação do numpy e ficaram
+    com `\conferir{documentação da rotina dgeev do LAPACK}`.
+- **O que foi alterado pelo autor / decisões da IA submetidas ao autor:**
+  - hipóteses e notação das Proposições 3 e 5 (A44, A45);
+  - política de fontes (A46);
+  - convenção de flops (A47);
+  - extensão provavelmente acima de 4–5 páginas, a medir no item 12 (A48).
+- **Erros da própria IA corrigidos antes da entrega:**
+  1. O teste da Proposição 4 supunha ‖Q‖∞ < 1 para P_ref com o nível 4
+     absorvente. Na verdade, ‖Q‖∞ = 1, porque p_14 = 0 e a linha do nível 1
+     de Q soma 1; o menor m é 2. O teste foi corrigido, e o fato entrou no
+     texto como segundo exemplo, ao lado de Vitória.
+  2. Na Proposição 3, a dimensão 1 do autoespaço de λ = 1 era atribuída à
+     diagonalizabilidade. Decorre de λ₁ ser simples (multiplicidade
+     geométrica <= algébrica); o texto foi corrigido.
+  3. No Corolário 1, faltava justificar a finitude do segundo momento;
+     incluída (cauda geométrica).
+  4. Na linha A47 do README, "|·|" quebraria a tabela Markdown; trocado por
+     "valores absolutos".
+- **Verificação:**
+  - `pytest tests/test_fundamentacao.py`: 13 aprovados. Os testes conferem:
+    - Proposição 3 com c_k = π(0)u_k em P_ref e numa 6×6 aleatória, para
+      t ∈ {0, 1, 5, 20, 52}, com erro <= 10⁻¹⁰;
+    - nº de iterações do método das potências em P_ref: 183, 189 e 180,
+      contra 187,8, 194,4 e 180,8 previstas;
+    - Var por Σ(2s+1)Pr(T>s), com erro relativo <= 10⁻¹⁰;
+    - B por P^4096 com os absorventes fixados, com erro <= 10⁻¹²;
+    - M = E + P(M − D) e πD = 1ᵀ;
+    - matriz trocada singular para P redutível com duas classes fechadas
+      (hipótese do Lema 2 necessária);
+    - fórmulas de flops = transcrição dos laços de `markov.c` para n <= 29,
+      e nº de produtos de `mk_matpow` no C = ⌊log₂k⌋ + popcount(k) − 1 para
+      k <= 4096.
+  - `pytest` completo: 207 aprovados (194 anteriores + 13).
+  - `make test-c`: 175 verificações, 0 falhas.
+  - O LaTeX NÃO foi compilado: não há TeX instalado neste ambiente
+    (`pdflatex`, `lualatex` e `latexmk` ausentes). Foi feita só uma
+    verificação estrutural, sem problemas: chaves, pares begin/end, `$`,
+    `\[ \]`, 18 referências para 24 rótulos e 6 chaves de citação.
+    A compilação fica para o item 12.
+  - `run_all.py` não foi reexecutado: nenhum arquivo de `src/` mudou.
+
 <!-- [/IA] -->

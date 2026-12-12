@@ -1,0 +1,461 @@
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-12 – rascunho do Capítulo 2 (Fundamentação teórica): definições, as cinco proposições da Seção 6 do enunciado com demonstração, derivação das fórmulas da cadeia absorvente e descrição dos métodos numéricos (C e bibliotecas). Texto inteiro produzido por IA: revisar, conferir cada \conferir{} no original e declarar no Apêndice A.
+%
+% Fragmento a ser incluído por \input{secoes/fundamentacao} no documento principal (item 12 do plano).
+% Requisitos de preâmbulo (a acrescentar no item 12; a classe ifes8 já carrega amsmath):
+%   \usepackage{amsthm,amssymb,booktabs}
+%   \newtheorem{proposicao}{Proposição}   % numeração 1–5 igual à da Seção 6 do enunciado
+%   \newtheorem{lema}{Lema}
+%   \newtheorem{corolario}{Corolário}
+%   \renewcommand{\proofname}{Demonstração}
+%   \newcommand{\conferir}[1]{\textbf{[CONFERIR NO ORIGINAL: #1]}}
+% Chaves bibliográficas esperadas no .bib (lista de referências do enunciado, [11]–[17]):
+%   anderson1957, kemeny1960, grinstead1997, levin2017, anton2012, strang2023.
+% Regra: nenhum capítulo, teorema ou página de livro foi indicado sem consulta; onde a indicação
+% é necessária há um \conferir{}, visível no PDF, que deve ser resolvido (ou o trecho removido)
+% antes da entrega. Contagens de flops conferidas em tests/test_fundamentacao.py.
+
+\chapter{Fundamentação teórica}
+\label{cap:fundamentacao}
+
+Este capítulo fixa as definições usadas no trabalho, demonstra as cinco proposições
+exigidas, deriva as fórmulas da cadeia absorvente e descreve os algoritmos implementados
+no núcleo em C e os métodos das funções de biblioteca empregadas como segundo caminho de
+verificação.
+
+\section{Definições}
+\label{sec:definicoes}
+
+Seja $X_t \in S = \{1,2,3,4\}$ o nível de alerta na semana $t$. Uma \emph{cadeia de Markov
+homogênea de primeira ordem} é um processo estocástico em que
+\begin{equation}
+  \label{eq:markov}
+  \Pr(X_{t+1}=j \mid X_t=i,\, X_{t-1},\dots,X_0) = \Pr(X_{t+1}=j \mid X_t=i) = p_{ij},
+\end{equation}
+com $P=(p_{ij})$ independente de $t$. Uma matriz $P \in \mathbb{R}^{n\times n}$ é
+\emph{estocástica} (por linhas) se $p_{ij}\ge 0$ e $P\mathbf{1}=\mathbf{1}$, em que
+$\mathbf{1}$ é o vetor-coluna de uns; é \emph{subestocástica} se $p_{ij}\ge 0$ e
+$P\mathbf{1}\le\mathbf{1}$. Uma \emph{distribuição} é um vetor-linha $\pi \ge 0$ com
+$\pi\mathbf{1}=1$. Pela lei da probabilidade total, a distribuição de $X_t$ evolui por
+\begin{equation}
+  \label{eq:evolucao}
+  \pi^{(t+1)} = \pi^{(t)} P, \qquad \pi^{(t)} = \pi^{(0)} P^{t}.
+\end{equation}
+
+\paragraph{Estimação.} Sejam $n_{ij}$ o número de transições observadas de $i$ para $j$ e
+$n_i=\sum_j n_{ij}$. Condicionada ao primeiro estado, a log-verossimilhança é
+$\ell(P)=\sum_{i,j} n_{ij}\ln p_{ij}$. Com multiplicadores de Lagrange $\mu_i$ para as
+restrições $\sum_j p_{ij}=1$, a condição de estacionariedade é $n_{ij}/p_{ij}=\mu_i$;
+somando em $j$, $\mu_i = n_i$. O estimador de máxima verossimilhança e seu erro-padrão
+aproximado, obtido da distribuição binomial de $n_{ij}$ dado $n_i$ \cite{anderson1957}, são
+\begin{equation}
+  \label{eq:emv}
+  \hat p_{ij} = \frac{n_{ij}}{n_i},
+  \qquad
+  \operatorname{EP}(\hat p_{ij}) \approx \sqrt{\hat p_{ij}\,(1-\hat p_{ij})/n_i}.
+\end{equation}
+
+\paragraph{Normas.} Para $A\in\mathbb{C}^{m\times p}$ e $x\in\mathbb{C}^{p}$, usam-se
+$\|x\|_\infty=\max_i |x_i|$, $\|x\|_1=\sum_i |x_i|$,
+$\|A\|_\infty=\max_i \sum_j |a_{ij}|$ (máxima soma absoluta de linha) e
+$\|A\|_1=\max_j \sum_i |a_{ij}|$. A distância entre distribuições é medida em
+$\|\cdot\|_1$. O raio espectral é $\rho(A)=\max\{|\lambda| : \lambda \text{ autovalor de } A\}$.
+
+\paragraph{Distribuição estacionária, irredutibilidade e primitividade.} Uma distribuição
+$\pi$ é \emph{estacionária} se $\pi P=\pi$; equivalentemente, $(P^\top - I)\pi^\top = 0$
+com $\pi\mathbf{1}=1$. A matriz $P$ é \emph{irredutível} se, para todo par $(i,j)$, existe
+$t\ge 1$ com $(P^t)_{ij}>0$, e \emph{primitiva} se existe $k$ com $P^k>0$ entrada a entrada.
+Pelo teorema de Perron--Frobenius, se $P$ é primitiva, $\lambda_1=1$ é autovalor simples,
+os demais autovalores satisfazem $|\lambda|<1$, $\pi$ é única e positiva e
+$\pi^{(0)}P^t\to\pi$ para toda distribuição inicial \cite{levin2017}
+\conferir{localizar o enunciado do teorema em Levin, Peres e Wilmer (2017)}.
+Se $P$ é primitiva de ordem $n$, então $P^{(n-1)^2+1}>0$ (limite de Wielandt), o que
+fornece um teto para a busca do menor $k$ com $P^k>0$
+\conferir{fonte do limite de Wielandt; não consta da lista de referências do enunciado}.
+
+\paragraph{Cadeia absorvente.} Um estado $a$ é \emph{absorvente} se $p_{aa}=1$. Com os $n_t$
+estados transientes ordenados primeiro,
+\begin{equation}
+  \label{eq:canonica}
+  P = \begin{pmatrix} Q & R \\ 0 & I \end{pmatrix},
+  \qquad
+  N = (I-Q)^{-1},\quad t = N\mathbf{1},\quad
+  \operatorname{Var} = (2N-I)\,t - t\circ t,\quad B = NR,
+\end{equation}
+em que $N$ é a \emph{matriz fundamental}, $t$ o vetor dos tempos médios até a absorção,
+$\operatorname{Var}$ suas variâncias ($\circ$ é o produto entrada a entrada) e $B$ as
+probabilidades de absorção em cada estado absorvente \cite{kemeny1960,grinstead1997}.
+O Corolário~\ref{cor:absorvente} justifica cada uma dessas fórmulas.
+
+\section{Proposições}
+\label{sec:proposicoes}
+
+As demonstrações seguem argumentos clássicos da teoria de cadeias de Markov finitas
+\cite{kemeny1960,grinstead1997,levin2017} e de matrizes de Markov
+\cite{anton2012,strang2023}, reescritos aqui de forma autocontida
+\conferir{indicar capítulo/seção de cada livro efetivamente consultado}. O primeiro lema
+reúne as duas desigualdades de norma usadas adiante.
+
+\begin{lema}
+  \label{lem:normas}
+  Para $A\in\mathbb{C}^{m\times p}$, $B\in\mathbb{C}^{p\times q}$ e $x\in\mathbb{C}^{p}$,
+  $\|Ax\|_\infty \le \|A\|_\infty\|x\|_\infty$ e $\|AB\|_\infty \le \|A\|_\infty\|B\|_\infty$.
+\end{lema}
+\begin{proof}
+  Para cada linha $i$,
+  $|(Ax)_i| \le \sum_j |a_{ij}|\,|x_j| \le \|x\|_\infty \sum_j |a_{ij}| \le \|A\|_\infty\|x\|_\infty$
+  e
+  $\sum_j |(AB)_{ij}| \le \sum_k |a_{ik}| \sum_j |b_{kj}| \le \|B\|_\infty \sum_k |a_{ik}|
+  \le \|A\|_\infty\|B\|_\infty$. Basta tomar o máximo em $i$.
+\end{proof}
+
+\begin{proposicao}
+  \label{prop:produto}
+  Se $P$ e $Q$ são estocásticas, $PQ$ é estocástica; portanto $P^n$ é estocástica para
+  todo $n\ge 0$.
+\end{proposicao}
+\begin{proof}
+  Cada entrada $(PQ)_{ij}=\sum_k p_{ik}q_{kj}$ é soma de produtos de números não negativos,
+  logo $(PQ)_{ij}\ge 0$. Pela associatividade,
+  $(PQ)\mathbf{1}=P(Q\mathbf{1})=P\mathbf{1}=\mathbf{1}$. Para as potências, $P^0=I$ é
+  estocástica e, se $P^n$ é estocástica, $P^{n+1}=P^nP$ é produto de estocásticas; a
+  conclusão segue por indução.
+\end{proof}
+
+A Proposição~\ref{prop:produto} garante que a iteração~\eqref{eq:evolucao} preserva, em
+aritmética exata, $\pi^{(t)}\ge 0$ e $\pi^{(t)}\mathbf{1}=\pi^{(0)}P^t\mathbf{1}=1$; por isso o
+método das potências da Seção~\ref{sec:metodos} dispensa renormalização.
+
+\begin{proposicao}
+  \label{prop:espectro}
+  Se $P$ é estocástica, $1$ é autovalor de $P$ e todo autovalor $\lambda$ satisfaz
+  $|\lambda|\le 1$.
+\end{proposicao}
+\begin{proof}
+  De $P\mathbf{1}=\mathbf{1}$, o vetor $\mathbf{1}\neq 0$ é autovetor à direita associado a
+  $\lambda=1$. Como $p_{ij}\ge 0$, $\|P\|_\infty=\max_i\sum_j p_{ij}=1$. Se $Px=\lambda x$ com
+  $x\in\mathbb{C}^n\setminus\{0\}$, o Lema~\ref{lem:normas} dá
+  $|\lambda|\,\|x\|_\infty=\|Px\|_\infty\le\|P\|_\infty\|x\|_\infty=\|x\|_\infty$; dividindo
+  por $\|x\|_\infty>0$, $|\lambda|\le 1$. Como $\det(P^\top-\lambda I)=\det(P-\lambda I)$, os
+  autovalores à esquerda ($\pi P=\lambda\pi$) são os mesmos, e $\rho(P)=1$.
+\end{proof}
+
+\begin{proposicao}
+  \label{prop:decomposicao}
+  Seja $P$ estocástica com $P=V\Lambda V^{-1}$, $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$
+  e $\lambda_1=1$ autovalor simples, e seja $\pi$ uma distribuição com $\pi P=\pi$. Sejam
+  $u_k$ a $k$-ésima coluna de $V$ e $v_k^\top$ a $k$-ésima linha de $V^{-1}$. Para toda
+  distribuição inicial $\pi^{(0)}$ e todo $t\ge 0$,
+  \begin{equation}
+    \label{eq:decomposicao}
+    \pi^{(0)}P^t - \pi = \sum_{k\ge 2} c_k\,\lambda_k^t\, v_k^\top,
+    \qquad c_k = \pi^{(0)}u_k .
+  \end{equation}
+\end{proposicao}
+\begin{proof}
+  De $V^{-1}V=I$ vem $v_k^\top u_m=\delta_{km}$; de $PV=V\Lambda$ e $V^{-1}P=\Lambda V^{-1}$,
+  $Pu_k=\lambda_k u_k$ e $v_k^\top P=\lambda_k v_k^\top$. Por indução,
+  $P^t=V\Lambda^tV^{-1}$, pois $P^{t+1}=V\Lambda^tV^{-1}V\Lambda V^{-1}=V\Lambda^{t+1}V^{-1}$.
+  Logo
+  \[
+    \pi^{(0)}P^t=(\pi^{(0)}V)\,\Lambda^t\,V^{-1}=\sum_{k=1}^{n} c_k\,\lambda_k^t\,v_k^\top,
+    \qquad c_k=\pi^{(0)}u_k .
+  \]
+  Resta mostrar que o termo $k=1$ é $\pi$. Como $\lambda_1=1$ é simples e a multiplicidade
+  geométrica não excede a algébrica, o autoespaço de $1$ tem dimensão $1$, tanto à direita
+  quanto à esquerda ($\dim\ker(P^\top-I)=\dim\ker(P-I)$, porque as duas matrizes têm o mesmo
+  posto); e $u_1$ e $v_1^\top$ pertencem a esses autoespaços porque $\lambda_k\neq1$ para
+  $k\ge2$. Como
+  $P\mathbf{1}=\mathbf{1}$ e $\pi P=\pi$, existem escalares $\alpha,\beta$ com
+  $u_1=\beta\mathbf{1}$ e $v_1^\top=\alpha\pi$. Da biortogonalidade,
+  $1=v_1^\top u_1=\alpha\beta\,\pi\mathbf{1}=\alpha\beta$. Então
+  $c_1v_1^\top=(\beta\,\pi^{(0)}\mathbf{1})\,\alpha\pi=\alpha\beta\,\pi=\pi$, e
+  \eqref{eq:decomposicao} segue de $\lambda_1^t=1$.
+\end{proof}
+
+Três consequências são usadas nas Etapas 3 e 4. (i) Se
+$|\lambda_2|=\max_{k\ge2}|\lambda_k|<1$, então
+$\|\pi^{(0)}P^t-\pi\|_1\le\bigl(\sum_{k\ge2}|c_k|\,\|v_k\|_1\bigr)|\lambda_2|^t=O(|\lambda_2|^t)$,
+e a \emph{meia-vida} $h=\ln(1/2)/\ln|\lambda_2|$ é o tempo em que o fator $|\lambda_2|^t$ cai
+à metade. (ii) Se $\lambda_2=|\lambda_2|e^{\mathrm{i}\theta}$ não é real, seu conjugado também
+é autovalor e os dois termos se combinam numa componente real que oscila com período
+$2\pi/\theta$ e amplitude decrescente. (iii) As diferenças sucessivas do método das potências
+são $\pi^{(k+1)}-\pi^{(k)}=\sum_{j\ge2}c_j\lambda_j^{k}(\lambda_j-1)v_j^\top$; com
+$d_1=\|\pi^{(1)}-\pi^{(0)}\|_1$, o número de iterações até $\|\pi^{(k+1)}-\pi^{(k)}\|_1<\varepsilon$
+é aproximadamente $1+\ln(\varepsilon/d_1)/\ln|\lambda_2|$.
+
+\begin{lema}
+  \label{lem:estacionaria}
+  Seja $P$ estocástica em que o autovalor $1$ tem autoespaço de dimensão $1$ (o que vale se
+  $P$ é irredutível \cite{levin2017}\conferir{localizar o resultado}). Seja $\tilde A$ a
+  matriz obtida de $A=P^\top-I$ trocando a última linha por $\mathbf{1}^\top$. Então $\tilde A$
+  é invertível, e $\pi^\top=\tilde A^{-1}e_n$ é a única distribuição estacionária.
+\end{lema}
+\begin{proof}
+  As linhas de $A$ somam o vetor nulo, pois $\sum_i a_{ij}=\sum_i p_{ji}-1=0$; logo a última
+  linha de $A$ é menos a soma das demais. Se $\tilde Ax=0$, as $n-1$ primeiras equações dão
+  $(Ax)_i=0$ para $i<n$, e a última linha de $A$ dá $(Ax)_n=-\sum_{i<n}(Ax)_i=0$. Assim
+  $x\in\ker(P^\top-I)=\operatorname{span}\{\pi^\top\}$, isto é, $x=\alpha\pi^\top$, e a última
+  equação de $\tilde Ax=0$ fornece $0=\mathbf{1}^\top x=\alpha$. Portanto $x=0$ e $\tilde A$ é
+  invertível. A distribuição estacionária satisfaz $\tilde A\pi^\top=e_n$, logo é única.
+\end{proof}
+
+\begin{proposicao}
+  \label{prop:neumann}
+  Se $\|Q^m\|_\infty<1$ para algum $m\ge 1$, então $I-Q$ é invertível e
+  $(I-Q)^{-1}=\sum_{k\ge0}Q^k$. Além disso, com $S_K=\sum_{k=0}^{K}Q^k$,
+  \begin{equation}
+    \label{eq:erro_neumann}
+    (I-Q)^{-1}-S_K = Q^{K+1}(I-Q)^{-1},
+    \qquad
+    \|(I-Q)^{-1}-S_K\|_\infty \le \|Q^{K+1}\|_\infty\,\|(I-Q)^{-1}\|_\infty .
+  \end{equation}
+\end{proposicao}
+\begin{proof}
+  Sejam $q=\|Q^m\|_\infty<1$ e $c=\max_{0\le r<m}\|Q^r\|_\infty\ (\ge 1)$. Escrevendo
+  $k=am+r$ com $0\le r<m$, o Lema~\ref{lem:normas} dá
+  $\|Q^k\|_\infty\le\|Q^m\|_\infty^{a}\,\|Q^r\|_\infty\le c\,q^{\lfloor k/m\rfloor}$. Como
+  $|(Q^k)_{ij}|\le\|Q^k\|_\infty$ e $\sum_{k\ge0}c\,q^{\lfloor k/m\rfloor}=cm/(1-q)<\infty$,
+  cada entrada de $S_K$ converge absolutamente; seja $S=\lim_{K\to\infty}S_K$. A soma
+  telescópica dá
+  \[
+    (I-Q)\,S_K = S_K\,(I-Q) = I - Q^{K+1},
+  \]
+  e $\|Q^{K+1}\|_\infty\le c\,q^{\lfloor (K+1)/m\rfloor}\to 0$. Passando ao limite,
+  $(I-Q)S=S(I-Q)=I$: $I-Q$ é invertível e $(I-Q)^{-1}=S$. Por fim,
+  $S-S_K=\sum_{k>K}Q^k=Q^{K+1}\sum_{k\ge0}Q^k=Q^{K+1}S$, e a cota
+  em~\eqref{eq:erro_neumann} vem do Lema~\ref{lem:normas}.
+\end{proof}
+
+A hipótese é sobre $Q^m$, e não sobre $Q$, porque um estado transiente que só leva a outros
+transientes dá a $Q$ uma linha de soma $1$ e, portanto, $\|Q\|_\infty=1$. É o que ocorre na
+matriz de referência $P_{\mathrm{ref}}$ com o nível $4$ absorvente, pois $p_{14}=0$, e na
+Etapa 6 para Vitória; nos dois casos o menor $m$ é $2$ (coluna
+\texttt{menor\_m\_norma\_Qm\_menor\_1} de \texttt{results/tabelas/e6\_resumo.csv} e
+\texttt{tests/test\_fundamentacao.py}).
+O lema seguinte fornece o $m$ em geral.
+
+\begin{lema}
+  \label{lem:alcance}
+  Seja $A\subset S$ não vazio e $Q$ a submatriz de $P$ com linhas e colunas em $S\setminus A$,
+  de ordem $n'$. Para $i\notin A$ e $s\ge0$,
+  $(Q^s\mathbf{1})_i=\Pr(X_1\notin A,\dots,X_s\notin A\mid X_0=i)$. Se de todo $i\notin A$ algum
+  estado de $A$ é alcançável, então $\|Q^{n'}\|_\infty<1$.
+\end{lema}
+\begin{proof}
+  $(Q^s)_{il}$ é a soma, sobre os caminhos $i=x_0,x_1,\dots,x_s=l$ que não tocam $A$, dos
+  produtos $p_{x_0x_1}\cdots p_{x_{s-1}x_s}$, isto é,
+  $\Pr(X_1,\dots,X_s\notin A,\ X_s=l\mid X_0=i)$; somar em $l$ dá a primeira afirmação. Um
+  caminho mais curto de $i$ até $A$ não repete estados fora de $A$, logo tem comprimento
+  $r\le n'$ e probabilidade positiva. Então
+  $(Q^{n'}\mathbf{1})_i\le(Q^{r}\mathbf{1})_i<1$ para todo $i\notin A$, pois as probabilidades
+  de não ter tocado $A$ não crescem com $s$. Como $Q^{n'}\ge0$, sua norma $\infty$ é a maior
+  dessas somas de linha.
+\end{proof}
+
+\begin{corolario}
+  \label{cor:absorvente}
+  Na forma~\eqref{eq:canonica}, se de todo transiente algum absorvente é alcançável, então
+  $N=(I-Q)^{-1}=\sum_{k\ge0}Q^k$ existe; $N_{ij}$ é o número esperado de visitas a $j$
+  (contando o instante $0$) partindo de $i$; e valem $t=N\mathbf{1}$,
+  $\operatorname{Var}=(2N-I)t-t\circ t$, $B=NR$ e $B\mathbf{1}=\mathbf{1}$.
+\end{corolario}
+\begin{proof}
+  Pelo Lema~\ref{lem:alcance} com $A$ o conjunto dos absorventes, $\|Q^{n_t}\|_\infty<1$, e a
+  Proposição~\ref{prop:neumann} dá a existência de $N$ e a série. Como o bloco inferior
+  esquerdo de $P$ é nulo, o bloco superior esquerdo de $P^k$ é $Q^k$, e
+  $(Q^k)_{ij}=\Pr(X_k=j\mid X_0=i)$; somando em $k$, $N_{ij}$ é o número esperado de visitas
+  a $j$. Condicionando no primeiro passo, o tempo de absorção $T$ satisfaz $T=1$ se $X_1$ é
+  absorvente e $T=1+T'$ caso contrário, com $T'$ distribuído como $T$ a partir de $X_1$.
+  Daí $t=\mathbf{1}+Qt$, ou seja, $(I-Q)t=\mathbf{1}$ e $t=N\mathbf{1}$. Para o segundo momento
+  $s_i=\mathbb{E}[T^2\mid X_0=i]$, finito porque $\Pr(T>s\mid X_0=i)=(Q^s\mathbf{1})_i$ decai
+  geometricamente (Lema~\ref{lem:alcance} e demonstração da Proposição~\ref{prop:neumann}),
+  $s=\mathbf{1}+2Qt+Qs$, logo $s=N\mathbf{1}+2NQt$; de $N(I-Q)=I$ vem $NQ=N-I$, e
+  $s=t+2(N-I)t=(2N-I)t$, donde $\operatorname{Var}=s-t\circ t$. A probabilidade $b_{ia}$ de
+  absorção em $a$ satisfaz $b_{ia}=r_{ia}+\sum_k q_{ik}b_{ka}$, isto é, $(I-Q)B=R$ e $B=NR$.
+  Por fim, as linhas de $(Q\ R)$ somam $1$, logo $R\mathbf{1}=(I-Q)\mathbf{1}$ e
+  $B\mathbf{1}=N(I-Q)\mathbf{1}=\mathbf{1}$.
+\end{proof}
+
+Para a primeira passagem, define-se $T_j=\min\{t\ge1: X_t=j\}$ e
+$m_{ij}=\mathbb{E}[T_j\mid X_0=i]$; para $i=j$, $m_{jj}$ é o tempo médio de retorno. Seja
+$P_{(j)}$ a matriz $P$ sem a linha e a coluna $j$.
+
+\begin{proposicao}
+  \label{prop:passagem}
+  Se $P$ é irredutível, todos os $m_{ij}$ são finitos e
+  \begin{equation}
+    \label{eq:passagem}
+    m_{ij} = 1 + \sum_{k\neq j} p_{ik}\,m_{kj}\qquad\text{para todos } i,j\in S;
+  \end{equation}
+  para cada $j$, o vetor $(m_{kj})_{k\neq j}$ é a única solução de
+  $(I-P_{(j)})\,x=\mathbf{1}$.
+\end{proposicao}
+\begin{proof}
+  \emph{Finitude.} Pelo Lema~\ref{lem:alcance} com $A=\{j\}$ (alcançável a partir de todo
+  estado, por irredutibilidade), $\|P_{(j)}^{\,n-1}\|_\infty<1$, e pela
+  Proposição~\ref{prop:neumann} $I-P_{(j)}$ é invertível. Para $k\neq j$, o mesmo lema dá
+  $\Pr(T_j>s\mid X_0=k)=(P_{(j)}^{\,s}\mathbf{1})_k$, e, como $T_j$ assume valores inteiros
+  positivos, $m_{kj}=\sum_{s\ge0}\Pr(T_j>s\mid X_0=k)=\bigl((I-P_{(j)})^{-1}\mathbf{1}\bigr)_k<\infty$.
+
+  \emph{Primeiro passo.} Condiciona-se em $X_1$, que vale $k$ com probabilidade $p_{ik}$. Se
+  $k=j$, então $T_j=1$. Se $k\neq j$, então $T_j=1+\min\{s\ge1: X_{1+s}=j\}$; pela propriedade
+  de Markov e pela homogeneidade, dado $X_1=k$ o processo $(X_{1+s})_{s\ge0}$ é uma cadeia com
+  matriz $P$ que parte de $k$, independentemente de $X_0$, e a esperança condicional de $T_j$
+  é $1+m_{kj}$. Pela lei da esperança total e por $\sum_k p_{ik}=1$,
+  \[
+    m_{ij}=p_{ij}\cdot 1+\sum_{k\neq j}p_{ik}\,(1+m_{kj})=1+\sum_{k\neq j}p_{ik}\,m_{kj},
+  \]
+  o que vale também para $i=j$ e fornece $m_{jj}$ finito. Para $i\neq j$, as equações
+  formam o sistema $(I-P_{(j)})x=\mathbf{1}$, de solução única.
+\end{proof}
+
+\begin{corolario}[fórmula de Kac]
+  \label{cor:kac}
+  Se $P$ é irredutível e $\pi$ é estacionária, então $m_{jj}=1/\pi_j$ para todo $j$.
+\end{corolario}
+\begin{proof}
+  Sejam $M=(m_{ij})$, $D=\operatorname{diag}(m_{11},\dots,m_{nn})$ e
+  $E=\mathbf{1}\mathbf{1}^\top$. Como $\bigl(P(M-D)\bigr)_{ij}=\sum_{k\neq j}p_{ik}m_{kj}$, a
+  equação~\eqref{eq:passagem} se escreve $M=E+P(M-D)$. Multiplicando à esquerda por $\pi$ e
+  usando $\pi E=\mathbf{1}^\top$ e $\pi P=\pi$, obtém-se
+  $\pi M=\mathbf{1}^\top+\pi M-\pi D$. Como $M$ é finita, $\pi D=\mathbf{1}^\top$, isto é,
+  $\pi_j m_{jj}=1$.
+\end{proof}
+
+O núcleo em C resolve exatamente os sistemas da Proposição~\ref{prop:passagem} e completa
+$m_{jj}$ por~\eqref{eq:passagem}; o segundo caminho (em numpy) usa a matriz fundamental da
+cadeia ergódica, $Z=(I-P+\mathbf{1}\pi)^{-1}$, com $m_{ij}=(z_{jj}-z_{ij})/\pi_j$ para
+$i\neq j$ \cite{kemeny1960}\conferir{localizar a fórmula de $M$ via $Z$}, e a fórmula de
+Kac serve de conferência.
+
+\section{Métodos numéricos}
+\label{sec:metodos}
+
+Conta-se como \emph{flop} uma adição, subtração, multiplicação ou divisão em ponto
+flutuante; comparações, valores absolutos e trocas de linhas não entram. As contagens da
+Tabela~\ref{tab:flops} são exatas para os laços de \texttt{src/c/markov.c} e foram
+conferidas, para $n\le 29$, por uma transcrição desses laços em
+\texttt{tests/test\_fundamentacao.py}. Todas as matrizes são armazenadas por linhas
+(\emph{row-major}) em \texttt{double}.
+
+\paragraph{Eliminação gaussiana com pivotamento parcial.} Para resolver $AX=B$
+($A$ de ordem $n$, $B$ com $r$ colunas), a rotina \texttt{eliminar} percorre as colunas
+$k=1,\dots,n$: escolhe como pivô a linha $p\ge k$ de maior $|a_{pk}|$; declara o sistema
+singular (\texttt{MK\_ERR\_SINGULAR}) se $|a_{pk}|\le 10^{-13}\|A\|_\infty$, limiar relativo
+que não depende da escala de $A$; troca as linhas $k$ e $p$ de $A$ e de $B$; e, para
+$i>k$, calcula $\ell_{ik}=a_{ik}/a_{kk}$ e subtrai $\ell_{ik}$ vezes a linha $k$ da linha
+$i$, em $A$ e em $B$. Ao final, $A$ virou a triangular superior $U$ da fatoração $PA=LU$
+($|\ell_{ik}|\le1$ pela escolha do pivô) e $B$ virou $L^{-1}PB$; a substituição regressiva
+$x_i=(y_i-\sum_{j>i}u_{ij}x_j)/u_{ii}$ completa a solução \cite{strang2023}. O custo é
+\begin{equation}
+  \label{eq:flops_lu}
+  \tfrac{n(n-1)}{2}+\tfrac{n(n-1)(2n-1)}{3}+r\,(2n^2-n)\;\approx\;\tfrac{2}{3}n^3+2rn^2 .
+\end{equation}
+A mesma rotina serve a \texttt{mk\_solve}; a \texttt{mk\_inverse} e \texttt{mk\_fundamental}
+($B=I$, $r=n$, $\approx\frac{8}{3}n^3$); a \texttt{mk\_det}
+($\det A=(-1)^{s}\prod_k u_{kk}$, com $s$ trocas de linhas); a \texttt{mk\_stationary\_solve},
+que resolve $\tilde A\pi^\top=e_n$ do Lema~\ref{lem:estacionaria}; e a
+\texttt{mk\_first\_passage}, que resolve $n$ sistemas de ordem $n-1$ com $r=1$
+(Proposição~\ref{prop:passagem}), ao custo de ordem $\frac{2}{3}n^4$. Para $n=4$ o custo é
+irrelevante; para $n$ grande, o caminho por $Z$, de ordem $n^3$, seria preferível.
+
+\paragraph{Método das potências.} A rotina \texttt{mk\_power\_method} itera
+$\pi^{(k+1)}=\pi^{(k)}P$ com dois vetores alternados e para quando
+$\|\pi^{(k+1)}-\pi^{(k)}\|_1<\varepsilon$ ($\varepsilon=10^{-12}$ na Etapa 3) ou ao atingir o
+número máximo de iterações (\texttt{MK\_ERR\_NO\_CONVERGENCE}). Trata-se do método das
+potências aplicado ao autovetor à esquerda do autovalor dominante $\lambda_1=1$
+(Proposição~\ref{prop:espectro}); como $\pi^{(k)}\mathbf{1}=1$ se preserva
+(Proposição~\ref{prop:produto}), não há normalização. Cada iteração custa $2n^2$ flops do
+produto vetor--matriz mais $2n$ da distância, e o número de iterações é previsto pela
+consequência (iii) da Proposição~\ref{prop:decomposicao}.
+
+\paragraph{Quadrados sucessivos.} Para $P^k$, a rotina \texttt{mk\_matpow} escreve
+$k=\sum_i b_i2^i$ em binário, percorre $P,P^2,P^4,\dots$ por quadrados e acumula os fatores
+com $b_i=1$; o primeiro fator é copiado e o último quadrado é omitido, o que dá
+$\lfloor\log_2k\rfloor+\operatorname{popcount}(k)-1$ produtos de $2n^3$ flops, em que
+$\operatorname{popcount}(k)$ é o número de bits $1$ de $k$. Para $k=52=110100_2$, são
+$5+3-1=7$ produtos, contra $51$ do produto repetido (\texttt{mk\_matpow\_repeated}). A função
+\texttt{numpy.linalg.matrix\_power} usa a mesma decomposição binária (verificado no
+código-fonte do numpy 2.5.5); por isso o caminho independente para $P^k$ é a diagonalização
+$V\Lambda^kV^{-1}$ da Proposição~\ref{prop:decomposicao}.
+
+\paragraph{Demais rotinas.} O menor $k$ com $P^k>0$ (\texttt{mk\_primitivity\_index}) é obtido
+por potências booleanas do padrão de zeros, pois $(P^k)_{ij}>0$ se e somente se existe
+caminho de comprimento $k$ de $i$ a $j$; a busca para no limite de Wielandt. A soma parcial
+$S_K$ (\texttt{mk\_neumann\_partial}) acumula $T\leftarrow TQ$ e $S\leftarrow S+T$, ao custo de
+$K(2n_t^3+n_t^2)$ flops, e~\eqref{eq:erro_neumann} relaciona $K$ ao erro: se $Q$ é
+diagonalizável, o argumento da Proposição~\ref{prop:decomposicao} dá
+$\|Q^{K}\|_\infty=O(\rho(Q)^K)$. Por fim, $t$, $\operatorname{Var}$ e $B=NR$
+(\texttt{mk\_absorption\_time} e \texttt{mk\_absorption\_prob}) custam $O(n_t^2)$ e
+$2n_t^2n_a$ flops a partir de $N$.
+
+\begin{table}[htbp]
+  \caption{Custo, em flops, das rotinas do núcleo em C ($n$: ordem da matriz; $r$: número de lados direitos; $n_t$, $n_a$: números de transientes e de absorventes).}
+  \label{tab:flops}
+  \centering
+  \small
+  \begin{tabular}{p{4.3cm}p{6.6cm}r}
+    \toprule
+    Rotina & Flops & $n=4$ \\
+    \midrule
+    \texttt{mk\_solve}, \texttt{mk\_stationary\_solve} & Equação~\eqref{eq:flops_lu}; $\approx\frac{2}{3}n^3+2rn^2$ & 62 ($r=1$) \\
+    \texttt{mk\_inverse}, \texttt{mk\_fundamental} & Equação~\eqref{eq:flops_lu} com $r=n$; $\approx\frac{8}{3}n^3$ & 146 \\
+    \texttt{mk\_det} & $\frac{n(n-1)}{2}+\frac{n(n-1)(2n-1)}{3}+n$ & 38 \\
+    \texttt{mk\_first\_passage} & $n\,[F(n-1)+2(n-1)]\approx\frac{2}{3}n^4$, com $F(m)$ dado por~\eqref{eq:flops_lu} com $r=1$ & 136 \\
+    \texttt{mk\_matmul} ($n\times n$) & $2n^3$ & 128 \\
+    \texttt{mk\_power\_method} (por iteração) & $2n^2+2n$ & 40 \\
+    \texttt{mk\_matpow} & $(\lfloor\log_2k\rfloor+\operatorname{popcount}(k)-1)\,2n^3$ & 896 ($k=52$) \\
+    \texttt{mk\_matpow\_repeated} & $(k-1)\,2n^3$ & 6528 ($k=52$) \\
+    \texttt{mk\_neumann\_partial} & $K\,(2n_t^3+n_t^2)$ & -- \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Elaborada pelos autores a partir de \texttt{src/c/markov.c}.}
+\end{table}
+
+\paragraph{Métodos das bibliotecas.} A Tabela~\ref{tab:bibliotecas} descreve as funções de
+biblioteca que produzem resultados centrais, todas usadas como segundo caminho ou como
+cálculo de apoio, com as versões fixadas em \texttt{requirements.txt} (numpy 2.5.5 e scipy
+1.18.1). As rotinas LAPACK do numpy vêm da biblioteca OpenBLAS embutida no pacote; suas
+implementações e a ordem das operações em ponto flutuante diferem das do código em C, de
+modo que a concordância entre os dois caminhos não é trivial. Para os autovalores, o
+procedimento \texttt{dgeev} aplica um balanceamento ($D^{-1}AD$, com $D$ diagonal), reduz a
+matriz à forma de Hessenberg superior $H=U^\top AU$ por reflexões de Householder e itera
+$H_k-\mu_kI=Q_kR_k$, $H_{k+1}=R_kQ_k+\mu_kI=Q_k^\top H_kQ_k$ (algoritmo QR com deslocamentos
+$\mu_k$) até a forma de Schur real, cujos blocos diagonais $1\times1$ e $2\times2$ fornecem os
+autovalores; os autovetores saem por substituição regressiva nessa forma
+\conferir{documentação da rotina dgeev do LAPACK}. Como cada passo é uma semelhança, o
+espectro é preservado. Os autovetores devolvidos têm norma euclidiana $1$; por isso $\pi$
+obtida como autovetor de $P^\top$ é renormalizada para $\pi\mathbf{1}=1$. O segundo caminho
+para o espectro calcula o polinômio característico pela recorrência de Faddeev--LeVerrier
+($M_0=0$, $M_k=PM_{k-1}+c_{n-k+1}I$, $c_{n-k}=-\operatorname{tr}(PM_k)/k$)
+\conferir{fonte da recorrência de Faddeev--LeVerrier} e suas raízes por
+\texttt{numpy.roots}, que calcula os autovalores da matriz companheira; a independência
+está na matriz e no caminho, não no algoritmo de autovalores, que é o mesmo.
+
+\begin{table}[htbp]
+  \caption{Funções de biblioteca que produzem resultados centrais: o que calculam e por qual método.}
+  \label{tab:bibliotecas}
+  \centering
+  \footnotesize
+  \begin{tabular}{p{3.6cm}p{6.4cm}p{4.6cm}}
+    \toprule
+    Função & Grandeza e método & Uso \\
+    \midrule
+    \texttt{numpy.linalg.solve} & $X$ com $AX=B$; LAPACK \texttt{dgesv}: $PA=LU$ com pivotamento parcial e duas substituições triangulares & $\pi$ (Lema~\ref{lem:estacionaria}), $t$, $B$, bootstrap de $\pi_4$ \\
+    \texttt{numpy.linalg.inv} & $A^{-1}$ resolvendo $AX=I$ por \texttt{dgesv} (o módulo compilado do numpy não referencia \texttt{dgetri}) & $N$, $V^{-1}$, $Z$ \\
+    \texttt{numpy.linalg.det} & $\det A$ pela fatoração LU (\texttt{dgetrf}) & conferência de \texttt{mk\_det} \\
+    \texttt{numpy.linalg.eig}, \texttt{eigvals} & Autovalores e autovetores à direita; LAPACK \texttt{dgeev} (Hessenberg e QR) & espectro, $\pi$ como autovetor de $P^\top$, $V\Lambda^kV^{-1}$ \\
+    \texttt{numpy.roots} & Raízes de polinômio como autovalores da matriz companheira & espectro por Faddeev--LeVerrier \\
+    \texttt{numpy.linalg.matrix\_power} & $A^k$ por decomposição binária de $k$ & conferência de \texttt{mk\_matpow} \\
+    \texttt{numpy.linalg.cond(V, 1)} & $\kappa_1(V)=\|V\|_1\|V^{-1}\|_1$, com $V^{-1}$ por \texttt{inv} & sensibilidade da diagonalização \\
+    \texttt{scipy.stats.chi2} (\texttt{sf}, \texttt{ppf}) & Cauda $\Pr(\chi^2_\nu>x)=Q(\nu/2,x/2)$, gama incompleta regularizada complementar (\texttt{chdtrc}); quantil $2P^{-1}(\nu/2,p)$, inversa da gama incompleta regularizada (\texttt{gammaincinv}) & p-valores de $X^2$ e $G^2$ \\
+    \texttt{scipy.stats.chi2\_contingency} (\texttt{correction=False}, \texttt{lambda\_="log-likelihood"}) & $G^2=2\sum O\ln(O/E)$ com $E$ = produto dos totais marginais sobre o total; gl $=(l-1)(c-1)$ & segundo caminho de $G^2$ (Etapa 8) \\
+    \texttt{scipy.stats.binomtest} & p-valor binomial exato bilateral (soma das probabilidades dos resultados com probabilidade $\le$ a do observado); \texttt{proportion\_ci(method="exact")}: Clopper--Pearson & Etapa 6 \\
+    \texttt{scipy.stats.beta.ppf} & Quantis da beta; limites de Clopper--Pearson $\mathrm{Beta}^{-1}(a/2;x,n-x+1)$ e $\mathrm{Beta}^{-1}(1-a/2;x+1,n-x)$ & segundo caminho do intervalo \\
+    \texttt{scipy.special.xlogy} & $x\ln y$ com $0\ln0=0$ & log-verossimilhanças (Etapa 8) \\
+    \texttt{numpy.random.default\_rng(2026)} & Gerador \texttt{Generator} com o \texttt{BitGenerator} PCG64 & sorteios e bootstrap \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Elaborada pelos autores a partir da documentação e do código-fonte das versões instaladas \conferir{incluir nas referências a documentação do numpy 2.5.5 e da scipy 1.18.1, com URL e data de acesso efetivamente consultados}.}
+\end{table}
+% [/IA]
