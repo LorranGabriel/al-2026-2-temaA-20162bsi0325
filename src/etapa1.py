@@ -47,19 +47,15 @@ import sys
 from pathlib import Path
 from typing import Iterable, Mapping
 
-import matplotlib
-
-matplotlib.use("Agg")  # sem janela: run_all roda sem display
-
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import numpy as np
+import pandas as pd
 
 if __package__ in (None, ""):  # execução como script: python src/etapa1.py
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import cbind, comum  # noqa: E402
 from src import markov as ref  # noqa: E402
+from src.graficos import ESTILO, formatador_virgula, plt, salvar_figura  # noqa: E402
 
 MIN_SEMANAS_NIVEL = 5     # elegibilidade: >= 5 semanas em cada nível
 MIN_TRANSICOES = 400      # elegibilidade: >= 400 transições válidas
@@ -116,15 +112,7 @@ def contabilidade_pares(ordinal: np.ndarray, nivel: np.ndarray) -> dict[str, int
 
 # ------------------------------------------------------------ auditoria
 
-def _verificacao(verificacao: str, escopo: object, caminho_1: str, caminho_2: str, valor_1: object,
-                 valor_2: object, tolerancia: float = 0.0) -> dict[str, object]:
-    if isinstance(valor_1, (int, float, np.integer, np.floating)) and isinstance(valor_2, (int, float, np.integer, np.floating)):
-        disc = abs(float(valor_1) - float(valor_2))
-    else:
-        disc = 0.0 if valor_1 == valor_2 else 1.0
-    return {"verificacao": verificacao, "escopo": escopo, "caminho_1": caminho_1, "caminho_2": caminho_2,
-            "valor_1": valor_1, "valor_2": valor_2, "discrepancia": disc, "tolerancia": tolerancia,
-            "aprovado": "sim" if disc <= tolerancia else "nao"}
+_verificacao = comum.linha_verificacao
 
 
 def auditar_serie(serie: comum.Serie, n_calendario: int, populacao: int | None,
@@ -347,23 +335,6 @@ def nivel_x_indicadores(series: Mapping[int, comum.Serie]) -> pd.DataFrame:
 
 # ------------------------------------------------------------ figuras
 
-ESTILO = {
-    "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-    "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5,
-    "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
-}
-
-
-def salvar_figura(fig: plt.Figure, base: Path) -> list[Path]:
-    """Grava ``base.pdf`` e ``base.png`` (300 dpi) sem data de criação (arquivos reprodutíveis)."""
-    base.parent.mkdir(parents=True, exist_ok=True)
-    pdf, png = base.with_suffix(".pdf"), base.with_suffix(".png")
-    fig.savefig(pdf, bbox_inches="tight", metadata={"CreationDate": None})
-    fig.savefig(png, dpi=300, bbox_inches="tight", metadata={"Software": None})
-    plt.close(fig)
-    return [pdf, png]
-
-
 def _inicios_de_ano() -> tuple[list[pd.Timestamp], list[str]]:
     anos = range(comum.ANO_INICIO, comum.ANO_FIM + 2)
     return [pd.Timestamp(comum.inicio_ano_epidemiologico(a)) for a in anos], [str(a) for a in anos]
@@ -425,6 +396,7 @@ def figura_mapa_calor(fracoes: pd.DataFrame, destaque: Iterable[int], base: Path
             lado.set_visible(False)
         cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, aspect=40)
         cb.set_label("Fração de semanas com nível ≥ 3 (laranja ou vermelho)")
+        cb.ax.yaxis.set_major_formatter(formatador_virgula(1))
         cb.outline.set_linewidth(0.4)
         return salvar_figura(fig, base)
 

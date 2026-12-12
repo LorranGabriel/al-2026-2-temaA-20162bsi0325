@@ -305,6 +305,30 @@ def montar_serie(linhas: Sequence[Mapping[str, str]], geocode: int, municipio: s
     return Serie(geocode, municipio, df, len(linhas), tuple(descartadas))
 
 
+COLUNAS_VERIFICACAO = ("verificacao", "escopo", "caminho_1", "caminho_2", "valor_1", "valor_2",
+                       "discrepancia", "tolerancia", "aprovado")
+
+
+def linha_verificacao(verificacao: str, escopo: object, caminho_1: str, caminho_2: str, valor_1: object,
+                      valor_2: object, tolerancia: float = 0.0, discrepancia: float | None = None) -> dict[str, object]:
+    """Uma linha de ``results/tabelas/verificacao_<etapa>.csv`` (colunas :data:`COLUNAS_VERIFICACAO`).
+
+    Discrepância: a informada; senão ``|valor_1 − valor_2|`` para números e
+    0/1 (igual/diferente) para textos. Aprovado se discrepância <= tolerância.
+    Para verificações de desigualdade (ex.: P >= 0), quem chama informa a
+    violação como discrepância.
+    """
+    if discrepancia is None:
+        numeros = (int, float, np.integer, np.floating)
+        if isinstance(valor_1, numeros) and isinstance(valor_2, numeros):
+            discrepancia = abs(float(valor_1) - float(valor_2))
+        else:
+            discrepancia = 0.0 if valor_1 == valor_2 else 1.0
+    return {"verificacao": verificacao, "escopo": escopo, "caminho_1": caminho_1, "caminho_2": caminho_2,
+            "valor_1": valor_1, "valor_2": valor_2, "discrepancia": float(discrepancia), "tolerancia": tolerancia,
+            "aprovado": "sim" if discrepancia <= tolerancia else "nao"}
+
+
 def carregar_series(manifesto: Path = MANIFESTO, raiz: Path = RAIZ) -> dict[int, Serie]:
     """Todas as séries do InfoDengue congeladas, conferindo o SHA-256 de cada arquivo."""
     ordinal = ordinal_por_se()
