@@ -204,6 +204,11 @@ Preenchida a cada etapa implementada.
 | E4: \|λ₂\|, meia-vida, período de oscilação, horizontes n₀,₁ e n₀,₀₁, κ₁(V), P̂⁵² por quatro caminhos, memória após 52 semanas | `results/tabelas/e4_resumo.csv`, `results/tabelas/e4_P52.csv` | `src/etapa4.py` |
 | E4: ‖e_i P̂ⁿ − π‖₁ com a cota C\|λ₂\|ⁿ (figura e dados) | `results/figuras/e4_distancia_pi.pdf`, `results/tabelas/e4_distancia_pi.csv` | `src/etapa4.py` |
 | E4: verificações obrigatórias (inclusive Tabela 1) | `results/tabelas/verificacao_e4.csv` | `src/etapa4.py` |
+| E5: permanência 1/(1 − p̂ᵢᵢ) × corridas observadas (média, dp, fração de 1 semana, faixa simulada) | `results/tabelas/e5_permanencia.csv` | `src/etapa5.py` |
+| E5: histograma das durações no nível 4 × geométrica e teste qui-quadrado (figura e dados) | `results/figuras/e5_duracoes_nivel4.pdf`, `results/tabelas/e5_duracoes_nivel4.csv`, `results/tabelas/e5_qui_quadrado_nivel4.csv` | `src/etapa5.py` |
+| E5: matriz M (sistemas 3×3 e matriz fundamental Z), Kac e constante de Kemeny | `results/tabelas/e5_M.csv`, `results/tabelas/e5_kemeny.csv` | `src/etapa5.py` |
+| E5: primeira passagem empírica 1 → 4 e 4 → 1 × m₁₄, m₄₁ e faixa simulada | `results/tabelas/e5_primeira_passagem.csv` | `src/etapa5.py` |
+| E5: verificações obrigatórias (inclusive Tabela 1) | `results/tabelas/verificacao_e5.csv` | `src/etapa5.py` |
 
 ## Decisões documentadas
 
@@ -235,6 +240,10 @@ Preenchida a cada etapa implementada.
 | A24 | "‖·‖₁ da diferença" de matrizes e κ₁(V). | ‖A‖₁ é a norma induzida, máximo das somas absolutas das colunas, a mesma de κ₁(V) = ‖V‖₁‖V⁻¹‖₁. κ₁ depende da escala das colunas de V; usa-se a de `numpy.linalg.eig` (‖v_k‖₂ = 1). |
 | A25 | Constante C da reta de referência C\|λ₂\|ⁿ. | C = max_i C_i, com C_i = Σ_{k≥2} \|V_ik\|·‖w_k‖₁ (w_k = linha k de V⁻¹): pela Proposição 3, ‖e_iP̂ⁿ − π‖₁ ≤ C_i\|λ₂\|ⁿ para todo n, o que é verificado para n ≤ 156. Não é ajustada aos dados. |
 | A26 | "Memória epidemiológica em semanas" a partir da meia-vida. | Além de n₁/₂ = ln(1/2)/ln\|λ₂\|, reportam-se os horizontes n_ε = menor n com max_i ‖e_iP̂ⁿ − π‖₁ < ε, para ε = 0,1 e 0,01: a meia-vida mede a taxa; o horizonte inclui a constante C_i. |
+| A27 | "Corridas censuradas pelo início, pelo fim ou por lacunas". | Corridas são contadas dentro de trechos de semanas consecutivas com nível; a que toca o início ou o fim de um trecho (início/fim da série, lacuna, semana sem nível) é censurada e excluída. Nos dados congelados não há lacunas nem semanas sem nível, e as censuradas são a primeira e a última corrida de cada série. |
+| A28 | Comparar a permanência média com a média das corridas. | Sem corridas censuradas, a média observada é igual a 1/(1 − p̂ᵢᵢ) por identidade algébrica (EMV da geométrica), e a comparação de médias nada testa. A comparação informativa é a da forma: fração de corridas de 1 semana, desvio-padrão contra a faixa de 95% de séries simuladas e, no nível 4, qui-quadrado com classes de esperado ≥ 5 (g.l. = classes − 2; p-valor assintótico e de Monte Carlo com p₄₄ reestimado em cada réplica). Com menos de 3 classes (Serra, 8 corridas; Vitória, 7) o teste não se aplica. |
+| A29 | "Tempos empíricos de primeira passagem" (definição e comparação). | Tempo de cada semana no nível de partida até a primeira semana posterior no nível de chegada, no mesmo trecho; partidas sem chegada são censuradas. Como a censura encurta a média e as partidas de uma excursão são dependentes, a média empírica é comparada com m_ij e com a faixa de 95% da mesma estatística em 500 séries simuladas de P̂ com a mesma estrutura de trechos (um `default_rng(2026)`, ordem Serra, Vitória, ES). |
+| A30 | Verificação de M além das pedidas. | Constante de Kemeny: Σ_{j≠i} π_j m_ij não depende de i e vale Σ_{k≥2} 1/(1 − λ_k) (Kemeny e Snell [12]); liga M (sistemas lineares) ao espectro (Etapa 4). Também o resíduo da equação (2) em todas as entradas. |
 
 ## Uso de inteligência artificial
 

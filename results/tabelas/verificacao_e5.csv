@@ -1,0 +1,57 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+Kac: max_j |m_jj − 1/π_j|,serra,C mk_first_passage,1/π_j (C mk_stationary_solve),1.4210854715202004e-14,0.0,1.42108547152e-14,1e-10,sim
+"M: sistemas 3×3 (C) × matriz fundamental Z (numpy), i ≠ j",serra,C mk_first_passage,numpy (z_jj − z_ij)/π_j,7.105427357601002e-14,0.0,7.1054273576e-14,1e-10,sim
+M satisfaz m_ij = 1 + Σ_{k≠j} p_ik m_kj (resíduo máximo),serra,M (C),equação (2),4.440892098500626e-16,0.0,4.4408920985e-16,1e-10,sim
+Kemeny: Σ_{j≠i} π_j m_ij igual para todo i e = Σ_{k>=2} 1/(1 − λ_k),serra,M (C) e π,espectro (numpy eig),18.818746301747428; 18.818746301747439; 18.818746301747439; 18.818746301747442,18.818746301747407,3.5527136788e-14,1e-10,sim
+nível 1: Σ das durações de todas as corridas = semanas no nível,serra,corridas (série),ocupação (série),308,308,0,0,sim
+nível 1: corridas sem censura no fim = saídas Σ_{j≠1} n_1j,serra,corridas (série),C (contagens),17,17.0,0,0,sim
+nível 1 sem corridas censuradas: média observada = 1/(1 − p̂_11),serra,média das corridas,EMV geométrica,18.11764705882353,18.117647058823515,1.42108547152e-14,1e-09,sim
+nível 2: Σ das durações de todas as corridas = semanas no nível,serra,corridas (série),ocupação (série),129,129,0,0,sim
+nível 2: corridas sem censura no fim = saídas Σ_{j≠2} n_2j,serra,corridas (série),C (contagens),19,19.0,0,0,sim
+nível 3: Σ das durações de todas as corridas = semanas no nível,serra,corridas (série),ocupação (série),39,39,0,0,sim
+nível 3: corridas sem censura no fim = saídas Σ_{j≠3} n_3j,serra,corridas (série),C (contagens),12,12.0,0,0,sim
+nível 3 sem corridas censuradas: média observada = 1/(1 − p̂_33),serra,média das corridas,EMV geométrica,3.25,3.25,0,1e-09,sim
+nível 4: Σ das durações de todas as corridas = semanas no nível,serra,corridas (série),ocupação (série),98,98,0,0,sim
+nível 4: corridas sem censura no fim = saídas Σ_{j≠4} n_4j,serra,corridas (série),C (contagens),8,8.0,0,0,sim
+nível 4 sem corridas censuradas: média observada = 1/(1 − p̂_44),serra,média das corridas,EMV geométrica,12.25,12.250000000000004,3.5527136788e-15,1e-09,sim
+histograma do nível 4: Σ observados = corridas completas,serra,histograma,corridas,8,8,0,0,sim
+histograma do nível 4: Σ esperados (com classe aberta) = corridas completas,serra,geométrica,corridas,7.999999999999999,8.0,8.881784197e-16,1e-09,sim
+Kac: max_j |m_jj − 1/π_j|,vitoria,C mk_first_passage,1/π_j (C mk_stationary_solve),5.329070518200751e-15,0.0,5.3290705182e-15,1e-10,sim
+"M: sistemas 3×3 (C) × matriz fundamental Z (numpy), i ≠ j",vitoria,C mk_first_passage,numpy (z_jj − z_ij)/π_j,4.973799150320701e-14,0.0,4.97379915032e-14,1e-10,sim
+M satisfaz m_ij = 1 + Σ_{k≠j} p_ik m_kj (resíduo máximo),vitoria,M (C),equação (2),7.105427357601002e-15,0.0,7.1054273576e-15,1e-10,sim
+Kemeny: Σ_{j≠i} π_j m_ij igual para todo i e = Σ_{k>=2} 1/(1 − λ_k),vitoria,M (C) e π,espectro (numpy eig),20.010507689220496; 20.010507689220489; 20.010507689220489; 20.010507689220493,20.01050768922046,3.5527136788e-14,1e-10,sim
+nível 1: Σ das durações de todas as corridas = semanas no nível,vitoria,corridas (série),ocupação (série),294,294,0,0,sim
+nível 1: corridas sem censura no fim = saídas Σ_{j≠1} n_1j,vitoria,corridas (série),C (contagens),19,19.0,0,0,sim
+nível 1 sem corridas censuradas: média observada = 1/(1 − p̂_11),vitoria,média das corridas,EMV geométrica,15.473684210526315,15.473684210526326,1.06581410364e-14,1e-09,sim
+nível 2: Σ das durações de todas as corridas = semanas no nível,vitoria,corridas (série),ocupação (série),139,139,0,0,sim
+nível 2: corridas sem censura no fim = saídas Σ_{j≠2} n_2j,vitoria,corridas (série),C (contagens),21,21.0,0,0,sim
+nível 3: Σ das durações de todas as corridas = semanas no nível,vitoria,corridas (série),ocupação (série),48,48,0,0,sim
+nível 3: corridas sem censura no fim = saídas Σ_{j≠3} n_3j,vitoria,corridas (série),C (contagens),16,16.0,0,0,sim
+nível 3 sem corridas censuradas: média observada = 1/(1 − p̂_33),vitoria,média das corridas,EMV geométrica,3.0,2.9999999999999996,4.4408920985e-16,1e-09,sim
+nível 4: Σ das durações de todas as corridas = semanas no nível,vitoria,corridas (série),ocupação (série),93,93,0,0,sim
+nível 4: corridas sem censura no fim = saídas Σ_{j≠4} n_4j,vitoria,corridas (série),C (contagens),7,7.0,0,0,sim
+nível 4 sem corridas censuradas: média observada = 1/(1 − p̂_44),vitoria,média das corridas,EMV geométrica,13.285714285714286,13.285714285714278,8.881784197e-15,1e-09,sim
+histograma do nível 4: Σ observados = corridas completas,vitoria,histograma,corridas,7,7,0,0,sim
+histograma do nível 4: Σ esperados (com classe aberta) = corridas completas,vitoria,geométrica,corridas,7.0,7.0,0,1e-09,sim
+Kac: max_j |m_jj − 1/π_j|,es,C mk_first_passage,1/π_j (C mk_stationary_solve),2.842170943040401e-14,0.0,2.84217094304e-14,1e-10,sim
+"M: sistemas 3×3 (C) × matriz fundamental Z (numpy), i ≠ j",es,C mk_first_passage,numpy (z_jj − z_ij)/π_j,1.9895196601282805e-13,0.0,1.98951966013e-13,1e-10,sim
+M satisfaz m_ij = 1 + Σ_{k≠j} p_ik m_kj (resíduo máximo),es,M (C),equação (2),1.4210854715202004e-14,0.0,1.42108547152e-14,1e-10,sim
+Kemeny: Σ_{j≠i} π_j m_ij igual para todo i e = Σ_{k>=2} 1/(1 − λ_k),es,M (C) e π,espectro (numpy eig),15.251123563860965; 15.251123563860968; 15.251123563860968; 15.251123563860972,15.251123563861,3.5527136788e-14,1e-10,sim
+nível 1: Σ das durações de todas as corridas = semanas no nível,es,corridas (série),ocupação (série),34669,34669,0,0,sim
+nível 1: corridas sem censura no fim = saídas Σ_{j≠1} n_1j,es,corridas (série),C (contagens),1129,1129.0,0,0,sim
+nível 2: Σ das durações de todas as corridas = semanas no nível,es,corridas (série),ocupação (série),4369,4369,0,0,sim
+nível 2: corridas sem censura no fim = saídas Σ_{j≠2} n_2j,es,corridas (série),C (contagens),997,997.0,0,0,sim
+nível 3: Σ das durações de todas as corridas = semanas no nível,es,corridas (série),ocupação (série),458,458,0,0,sim
+nível 3: corridas sem censura no fim = saídas Σ_{j≠3} n_3j,es,corridas (série),C (contagens),189,189.0,0,0,sim
+nível 3 sem corridas censuradas: média observada = 1/(1 − p̂_33),es,média das corridas,EMV geométrica,2.4232804232804233,2.4232804232804233,0,1e-09,sim
+nível 4: Σ das durações de todas as corridas = semanas no nível,es,corridas (série),ocupação (série),5276,5276,0,0,sim
+nível 4: corridas sem censura no fim = saídas Σ_{j≠4} n_4j,es,corridas (série),C (contagens),566,566.0,0,0,sim
+nível 4 sem corridas censuradas: média observada = 1/(1 − p̂_44),es,média das corridas,EMV geométrica,9.321554770318022,9.321554770318025,3.5527136788e-15,1e-09,sim
+histograma do nível 4: Σ observados = corridas completas,es,histograma,corridas,566,566,0,0,sim
+histograma do nível 4: Σ esperados (com classe aberta) = corridas completas,es,geométrica,corridas,566.0,566.0,0,1e-09,sim
+"Tabela 1: m14 (sistemas, C)",pref,C mk_first_passage,Tabela 1,46.87306501547992,46.873065,1.54799266738e-08,1e-06,sim
+Tabela 1: m14 (matriz fundamental Z),pref,numpy Z,Tabela 1,46.87306501548011,46.873065,1.54801114149e-08,1e-06,sim
+"Tabela 1: m41 (sistemas, C)",pref,C mk_first_passage,Tabela 1,17.035647279549725,17.035647,2.79549723814e-07,1e-06,sim
+Tabela 1: m41 (matriz fundamental Z),pref,numpy Z,Tabela 1,17.035647279549686,17.035647,2.79549684734e-07,1e-06,sim
+Tabela 1: m_jj = 1/π_j,pref,C mk_first_passage,Tabela 1,2.0041275797373364; 4.8554545454545464; 5.7430107526881748; 8.2678018575851482,2.0041280000000001; 4.8554550000000001; 5.7430110000000001; 8.2678019999999997,4.54545453721e-07,1e-06,sim
+Tabela 1: Kac,pref,C mk_kac_check,0,2.6645352591003757e-15,0.0,2.6645352591e-15,1e-10,sim

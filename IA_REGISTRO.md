@@ -810,4 +810,62 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `python run_all.py`: Etapas 1–4 em 5,6 s; 0 verificações reprovadas;
     saídas das Etapas 1–3 idênticas às anteriores (SHA-256);
   - figura inspecionada após a renderização.
+
+## Registro 9 — 2026-12-12 — Item 7: Etapa 5 ("Quanto tempo se fica e quanto se demora a chegar?")
+
+- **Etapa/seção:** Etapa 5 (Seção 8); primeira passagem, fórmula de Kac e
+  Proposição 5 (Seção 6); testes (R3).
+- **Finalidade:** código, testes, figura, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 7 do plano do
+  Registro 1: Etapa 5, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C: `mk_first_passage` (quatro sistemas 3×3),
+     `mk_kac_check`, `mk_stationary_solve` e `mk_estimate_P` (item 1).
+  2. `src/etapa5.py`: corridas por nível dentro dos trechos, com censura
+     (A27); permanência geométrica × corridas, com a identidade que torna a
+     comparação de médias tautológica sem censura e as comparações de forma
+     (A28); histograma do nível 4 × geométrica e qui-quadrado (assintótico
+     com `scipy.stats.chi2.sf` e Monte Carlo); M por sistemas (C) e pela
+     matriz fundamental Z (numpy); Kac; constante de Kemeny × espectro
+     (A30); primeira passagem empírica 1 → 4 e 4 → 1 × m14, m41 e faixa de
+     500 séries simuladas (A29).
+  3. Figura `e5_duracoes_nivel4.{pdf,png}`.
+- **O que foi produzido:** criados `src/etapa5.py`, `tests/test_etapa5.py`
+  (14 testes), `results/tabelas/e5_*.csv` (6 tabelas) e `verificacao_e5.csv`,
+  `results/figuras/e5_duracoes_nivel4.{pdf,png}`; alterados `run_all.py`
+  (`ETAPAS`), `results/logs/run_all_tempo.txt`, `README.md`
+  (rastreabilidade E5, decisões A27–A30) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - resultados registrados como observados: no ES, a geometria das durações
+    no nível 4 é rejeitada (X² = 173,9 com 27 g.l.; p-valor de Monte Carlo
+    0,002, o mínimo com 500 réplicas), com 23 corridas de 1 semana contra
+    60,7 esperadas e 133 de 2 semanas contra 54,2; no nível 3 do ES, 2,6% das
+    corridas duram 1 semana contra 41,3% da geométrica, e o desvio-padrão
+    fica abaixo da faixa simulada; a média empírica de 1 → 4 no ES (106,7)
+    fica fora da faixa do modelo homogêneo; Serra e Vitória ficam dentro das
+    faixas, com poucas corridas;
+  - erros da própria IA corrigidos antes da entrega: (a) a função
+    `estatisticas` concatenava as corridas com uma expressão ilegível,
+    reescrita; (b) a simulação guardava todos os tempos de passagem das 500
+    réplicas do ES (pico de 372 MB), agora resumidos por réplica (244 MB);
+    (c) na figura, a troca de ponto por vírgula estragava "g.l.", os eixos de
+    contagem tinham ticks fracionários com ponto e a linha da geométrica
+    ligava a classe aberta "≥ 31" às demais; (d) o teste "simulação ×
+    teoria" usava uma trajetória de 10⁵ semanas e falhou (52,4 contra
+    m14 = 46,87): a investigação, com cinco sementes, mostrou que o
+    estimador é consistente (10⁶ semanas: 46,2 a 47,3) e que a dispersão
+    vinha da dependência entre partidas da mesma excursão; o teste passou a
+    usar 200 trechos de 5.000 semanas com tolerância de 5%.
+- **Verificação:**
+  - `results/tabelas/verificacao_e5.csv`: 56 verificações, todas aprovadas;
+    Kac <= 2,9 × 10⁻¹⁴; M por sistemas × Z <= 2,0 × 10⁻¹³; Kemeny × espectro
+    <= 3,6 × 10⁻¹⁴; contabilidade das corridas (soma das durações = semanas
+    no nível; corridas sem censura no fim = saídas em C) exata; Tabela 1
+    (m14, m41, m_jj) com erro <= 4,6 × 10⁻⁷;
+  - `pytest`: 147 aprovados (133 anteriores e 14 de `test_etapa5.py`);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: Etapas 1–5 em 8,4 s; 0 verificações reprovadas;
+    saídas das Etapas 1–4 idênticas às anteriores (SHA-256);
+  - figura inspecionada após a renderização.
 <!-- [/IA] -->
