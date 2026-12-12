@@ -1,0 +1,62 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+"treino: C (mk_count_transitions, SE <= 202252) × numpy (pares com SE de chegada <= 202252)",serra,C,numpy,416,416,0,0,sim
+treino: maior SE de chegada nas transições de treino <= 202252,serra,pares,fim do treino,202252,202252,0,0,sim
+sem vazamento: P̂_treino e π_treino idênticos com os níveis do teste trocados (5 − nível),serra,original,teste alterado,sim,sim,0,0,sim
+contabilidade: C (2015–2025) = C_treino + C_fronteira + C_teste,serra,C completo,soma,573,573,0,0,sim
+treino: P̂ (mk_estimate_P) × numpy,serra,C,numpy,0.94273127753303965; 0.048458149779735685; 0.0044052863436123352; 0.0044052863436123352; 0.071428571428571425; 0.8571428571428571; 0.0625; 0.0089285714285714281; 0; 0.16666666666666666; 0.61111111111111116; 0.22222222222222221; 0.084745762711864403; 0.016949152542372881; 0; 0.89830508474576276,0.94273127753303965; 0.048458149779735685; 0.0044052863436123352; 0.0044052863436123352; 0.071428571428571425; 0.8571428571428571; 0.0625; 0.0089285714285714281; 0; 0.16666666666666666; 0.61111111111111116; 0.22222222222222221; 0.084745762711864403; 0.016949152542372881; 0; 0.89830508474576276,0,1e-12,sim
+climatologia: π_treino (mk_stationary_solve) × autovetor (numpy.linalg.eig),serra,C,numpy,0.54413213370985747; 0.2579628291850003; 0.047622174896096221; 0.15028286220904602,0.54413213370985802; 0.25796282918500052; 0.047622174896096138; 0.15028286220904533,6.93889390391e-16,1e-10,sim
+climatologia: resíduo ||π_treino P̂ − π_treino||_1,serra,C,0,6.938893903907228e-18,0.0,6.93889390391e-18,1e-10,sim
+espectro de P̂_treino: numpy.linalg.eigvals × raízes de Faddeev–LeVerrier,serra,numpy eigvals,Faddeev–LeVerrier,0.99999999999999989; 0.86767642297626768; 0.86767642297626768; 0.57500560591724748,1.0000000000001796; 0.86767642297619807; 0.86767642297619807; 0.57500560591723537,4.16720519912e-13,1e-10,sim
+h = 1: cada previsão soma 1 e é >= 0 (cadeia),serra,cadeia,1,1.0,1.0,1.11022302463e-16,1e-12,sim
+h = 1: cada previsão soma 1 e é >= 0 (persistencia),serra,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 1: cada previsão soma 1 e é >= 0 (climatologia),serra,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 1: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),serra,C,numpy,0.9427312775330396,0.9427312775330396,0,1e-12,sim
+h = 1: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),serra,por semana,N^(h),0.16720295498617366; 0.43802446524378003; 0.17948717948717949; 1.2398535116121785; 0.67945274531770727; 1.308246640717184,0.16720295498617363; 0.43802446524377997; 0.17948717948717949; 1.2398535116121785; 0.67945274531770727; 1.308246640717184,5.55111512313e-17,1e-12,sim
+h = 1: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),serra,pontuar,forma fechada,0.17948717948717949; 1.2398535116121785,0.17948717948717949; 1.2398535116121785,0,1e-12,sim
+h = 1: pares do teste com SE de origem >= 202301,serra,pares,início do teste,202301,202301,0,0,sim
+h = 4: cada previsão soma 1 e é >= 0 (cadeia),serra,cadeia,1,1.0,1.0,3.33066907388e-16,1e-12,sim
+h = 4: cada previsão soma 1 e é >= 0 (persistencia),serra,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 4: cada previsão soma 1 e é >= 0 (climatologia),serra,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 4: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),serra,C,numpy,0.809877757405046,0.809877757405046,2.77555756156e-17,1e-12,sim
+h = 4: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),serra,por semana,N^(h),0.38233020012589941; 0.73304149469803026; 0.53594771241830064; 3.7021956397159159; 0.66743744501805136; 1.2742033049065056,0.38233020012589941; 0.73304149469803026; 0.53594771241830064; 3.7021956397159159; 0.66743744501805136; 1.2742033049065056,0,1e-12,sim
+h = 4: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),serra,pontuar,forma fechada,0.53594771241830064; 3.7021956397159159,0.53594771241830064; 3.7021956397159164,4.4408920985e-16,1e-12,sim
+h = 4: pares do teste com SE de origem >= 202301,serra,pares,início do teste,202301,202301,0,0,sim
+h = 8: cada previsão soma 1 e é >= 0 (cadeia),serra,cadeia,1,1.0000000000000002,1.0,4.4408920985e-16,1e-12,sim
+h = 8: cada previsão soma 1 e é >= 0 (persistencia),serra,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 8: cada previsão soma 1 e é >= 0 (climatologia),serra,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 8: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),serra,C,numpy,0.6968594447920073,0.6968594447920073,1.11022302463e-16,1e-12,sim
+h = 8: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),serra,por semana,N^(h),0.5262196157736847; 0.99007887651251258; 0.88590604026845643; 6.1196221263465915; 0.65617639156956264; 1.257531285907584,0.52621961577368448; 0.99007887651251258; 0.88590604026845643; 6.1196221263465906; 0.65617639156956264; 1.257531285907584,8.881784197e-16,1e-12,sim
+h = 8: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),serra,pontuar,forma fechada,0.88590604026845643; 6.1196221263465915,0.88590604026845643; 6.1196221263465915,0,1e-12,sim
+h = 8: pares do teste com SE de origem >= 202301,serra,pares,início do teste,202301,202301,0,0,sim
+"treino: C (mk_count_transitions, SE <= 202252) × numpy (pares com SE de chegada <= 202252)",vitoria,C,numpy,416,416,0,0,sim
+treino: maior SE de chegada nas transições de treino <= 202252,vitoria,pares,fim do treino,202252,202252,0,0,sim
+sem vazamento: P̂_treino e π_treino idênticos com os níveis do teste trocados (5 − nível),vitoria,original,teste alterado,sim,sim,0,0,sim
+contabilidade: C (2015–2025) = C_treino + C_fronteira + C_teste,vitoria,C completo,soma,573,573,0,0,sim
+treino: P̂ (mk_estimate_P) × numpy,vitoria,C,numpy,0.93805309734513276; 0.044247787610619468; 0.017699115044247787; 0; 0.074999999999999997; 0.84999999999999998; 0.058333333333333334; 0.016666666666666666; 0.09375; 0.15625; 0.6875; 0.0625; 0.052631578947368418; 0.052631578947368418; 0; 0.89473684210526316,0.93805309734513276; 0.044247787610619468; 0.017699115044247787; 0; 0.074999999999999997; 0.84999999999999998; 0.058333333333333334; 0.016666666666666666; 0.09375; 0.15625; 0.6875; 0.0625; 0.052631578947368418; 0.052631578947368418; 0; 0.89473684210526316,0,1e-12,sim
+climatologia: π_treino (mk_stationary_solve) × autovetor (numpy.linalg.eig),vitoria,C,numpy,0.54373895718206089; 0.27968873350625911; 0.083004398330889809; 0.093567910980790175,0.54373895718206056; 0.27968873350625895; 0.083004398330889767; 0.093567910980790744,5.6898930012e-16,1e-10,sim
+climatologia: resíduo ||π_treino P̂ − π_treino||_1,vitoria,C,0,1.3877787807814457e-16,0.0,1.38777878078e-16,1e-10,sim
+espectro de P̂_treino: numpy.linalg.eigvals × raízes de Faddeev–LeVerrier,vitoria,numpy eigvals,Faddeev–LeVerrier,0.99999999999999989; 0.88941141584113059; 0.83541272502242025; 0.64546579858684427,1.0000000000000018; 0.88941141584113304; 0.83541272502241715; 0.64546579858684483,3.10862446895e-15,1e-10,sim
+h = 1: cada previsão soma 1 e é >= 0 (cadeia),vitoria,cadeia,1,1.0,1.0,0,1e-12,sim
+h = 1: cada previsão soma 1 e é >= 0 (persistencia),vitoria,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 1: cada previsão soma 1 e é >= 0 (climatologia),vitoria,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 1: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),vitoria,C,numpy,0.9380530973451328,0.9380530973451328,0,1e-12,sim
+h = 1: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),vitoria,por semana,N^(h),0.19251155669684769; 0.42996679714369745; 0.21794871794871795; 1.5055364069576451; 0.76648878550028854; 1.479370008679757,0.19251155669684769; 0.42996679714369751; 0.21794871794871795; 1.5055364069576451; 0.76648878550028854; 1.4793700086797572,2.22044604925e-16,1e-12,sim
+h = 1: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),vitoria,pontuar,forma fechada,0.21794871794871795; 1.5055364069576451,0.21794871794871795; 1.5055364069576451,0,1e-12,sim
+h = 1: pares do teste com SE de origem >= 202301,vitoria,pares,início do teste,202301,202301,0,0,sim
+h = 4: cada previsão soma 1 e é >= 0 (cadeia),vitoria,cadeia,1,1.0,1.0,1.11022302463e-16,1e-12,sim
+h = 4: cada previsão soma 1 e é >= 0 (persistencia),vitoria,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 4: cada previsão soma 1 e é >= 0 (climatologia),vitoria,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 4: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),vitoria,C,numpy,0.8000200488907055,0.8000200488907054,1.11022302463e-16,1e-12,sim
+h = 4: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),vitoria,por semana,N^(h),0.4559090096393838; 0.87223962862396198; 0.64052287581699341; 4.4245752767336555; 0.75766559723780447; 1.4603590209611723,0.4559090096393838; 0.87223962862396198; 0.64052287581699341; 4.4245752767336555; 0.75766559723780458; 1.4603590209611721,2.22044604925e-16,1e-12,sim
+h = 4: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),vitoria,pontuar,forma fechada,0.64052287581699341; 4.4245752767336555,0.64052287581699341; 4.4245752767336555,0,1e-12,sim
+h = 4: pares do teste com SE de origem >= 202301,vitoria,pares,início do teste,202301,202301,0,0,sim
+h = 8: cada previsão soma 1 e é >= 0 (cadeia),vitoria,cadeia,1,1.0,1.0,2.22044604925e-16,1e-12,sim
+h = 8: cada previsão soma 1 e é >= 0 (persistencia),vitoria,persistencia,1,1.0,1.0,0,1e-12,sim
+h = 8: cada previsão soma 1 e é >= 0 (climatologia),vitoria,climatologia,1,1.0,1.0,0,1e-12,sim
+h = 8: cadeia e_x P̂^h — C (mk_matpow) × numpy (h produtos vetor × matriz),vitoria,C,numpy,0.6900979084115156,0.6900979084115156,1.66533453694e-16,1e-12,sim
+h = 8: Brier e log por semana × por contagens defasadas N^(h) (3 métodos),vitoria,por semana,N^(h),0.62686558111632718; 1.1485913284787943; 1.0201342281879195; 7.0468376000354667; 0.74572677559710732; 1.4359641547942095,0.62686558111632729; 1.1485913284787947; 1.0201342281879195; 7.0468376000354684; 0.74572677559710743; 1.4359641547942095,1.7763568394e-15,1e-12,sim
+h = 8: persistência — BS = 2·f e LS = −ln(10⁻⁶)·f (f = fração de X_t+h ≠ X_t),vitoria,pontuar,forma fechada,1.0201342281879195; 7.0468376000354667,1.0201342281879195; 7.0468376000354693,2.6645352591e-15,1e-12,sim
+h = 8: pares do teste com SE de origem >= 202301,vitoria,pares,início do teste,202301,202301,0,0,sim
+"Tabela 1: previsão da cadeia e1 P^4 (C, mk_matpow)",pref,C,Tabela 1,0.72866700000000018; 0.17233110000000001; 0.077616900000000016; 0.021385000000000001,0.72866699999999995; 0.17233100000000001; 0.077617000000000005; 0.021385000000000001,1.00000000003e-07,1e-06,sim
+"Tabela 1: previsão da cadeia e1 P^4 (numpy, 4 produtos)",pref,numpy,Tabela 1,0.72866700000000018; 0.17233110000000001; 0.077616900000000016; 0.021385000000000001,0.72866699999999995; 0.17233100000000001; 0.077617000000000005; 0.021385000000000001,1.00000000003e-07,1e-06,sim
+Tabela 1: climatologia π (mk_stationary_solve),pref,C,Tabela 1,0.4989702302939526; 0.20595394120951133; 0.17412469574985956; 0.12095113274667656,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04250140443e-07,1e-06,sim

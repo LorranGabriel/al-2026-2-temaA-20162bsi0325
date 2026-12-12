@@ -930,4 +930,60 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `python run_all.py`: Etapas 1–6 em 10,3 s; 0 verificações reprovadas;
     saídas das Etapas 1–5 idênticas às anteriores (SHA-256);
   - figuras inspecionadas após a renderização.
+
+## Registro 11 — 2026-12-12 — Item 9: Etapa 7 ("A matriz prevê bem o que não viu?")
+
+- **Etapa/seção:** Etapa 7 (Seção 8); Seção 9, ponto 2 (decisão sob
+  incerteza); testes (R3).
+- **Finalidade:** código, testes, figura, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 9 do plano do
+  Registro 1: Etapa 7, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C: `mk_count_transitions`, `mk_estimate_P`,
+     `mk_stationary_solve`, `mk_matpow` e `mk_matmul` (item 1).
+  2. `src/etapa7.py`: treino com as transições de 2015–2022 (A35), pares de
+     teste t → t + h (A36), previsões da cadeia (e_x P̂^h), da persistência e
+     da climatologia (π_treino), Brier multicategoria e pontuação
+     logarítmica com piso 10⁻⁶ (por semana e pelas contagens defasadas
+     N^(h)), pontuações por ano da semana-alvo, diferenças cadeia −
+     referência com IC por bootstrap de blocos (A37), |λ₂|^h e distância
+     média ‖p − π‖₁ por h.
+  3. Figura `e7_previsao_2024.{pdf,png}` (A38).
+- **O que foi produzido:** criados `src/etapa7.py`, `tests/test_etapa7.py`
+  (13 testes), `results/tabelas/e7_*.csv` (6 tabelas) e `verificacao_e7.csv`,
+  `results/figuras/e7_previsao_2024.{pdf,png}`; alterados `run_all.py`
+  (`ETAPAS`), `results/logs/run_all_tempo.txt`, `README.md`
+  (rastreabilidade E7, decisões A35–A38) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - resultados registrados como observados: a cadeia tem o menor Brier e a
+    menor pontuação logarítmica nos três horizontes, em Serra e em Vitória;
+    pelo bootstrap de blocos, a vantagem não é distinguível de zero em dois
+    casos (Brier contra a persistência em Serra com h = 1; Brier contra a
+    climatologia em Vitória com h = 8); por ano, a persistência tem Brier
+    menor que a cadeia em Serra, 2024, h = 1 (0,154 × 0,161), e a
+    climatologia supera a cadeia em Vitória, 2025, h = 8; uma semana de
+    Serra (202518 → 202519, 3 → 1) cai no piso porque C_treino[3, 1] = 0, e
+    responde por 0,089 da pontuação logarítmica de 0,438 com h = 1;
+  - erros da própria IA corrigidos antes da entrega: (a) a contagem das
+    transições de fronteira usava um filtro que só pegava o par
+    202252 → 202301 por coincidência do calendário; a função de pares
+    passou a ter limites para origem e chegada, e a fronteira é "origem
+    <= 202252 e chegada >= 202301"; (b) uma contagem completa duplicada foi
+    removida; (c) o teste de pares tinha uma asserção sem efeito
+    (terminada em `or True`), removida.
+- **Verificação:**
+  - `results/tabelas/verificacao_e7.csv`: 61 verificações, todas aprovadas;
+    cada previsão soma 1 (erro <= 4,5 × 10⁻¹⁶) e é não negativa; C_treino
+    em C × numpy idênticos; maior SE de chegada no treino = 202252; P̂_treino
+    e π_treino idênticos com os níveis do teste trocados; contabilidade
+    treino + fronteira + teste = C completo exata; cadeia C × numpy
+    <= 1,7 × 10⁻¹⁶; pontuações por semana × por N^(h) <= 1,8 × 10⁻¹⁵;
+    persistência × forma fechada <= 2,7 × 10⁻¹⁵; e1 P^4 e π da Tabela 1
+    com erro <= 3,1 × 10⁻⁷;
+  - `pytest`: 180 aprovados (167 anteriores e 13 de `test_etapa7.py`);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: Etapas 1–7 em 10,9 s; 0 verificações reprovadas;
+    saídas das Etapas 1–6 idênticas às anteriores (SHA-256);
+  - figura inspecionada após a renderização.
 <!-- [/IA] -->
