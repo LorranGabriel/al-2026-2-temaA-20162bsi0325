@@ -1,0 +1,62 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+π: autovetor × sistema linear,serra,numpy eig (autovetor de P̂ᵀ),C mk_stationary_solve,0.53752181500872598; 0.22338568935427516; 0.068062827225130851; 0.17102966841186806,0.53752181500872576; 0.22338568935427575; 0.068062827225130879; 0.17102966841186759,1.30451205393e-15,1e-10,sim
+π: sistema linear numpy × C,serra,numpy.linalg.solve,C mk_stationary_solve,0.53752181500872576; 0.22338568935427572; 0.068062827225130865; 0.17102966841186759,0.53752181500872576; 0.22338568935427575; 0.068062827225130879; 0.17102966841186759,4.16333634234e-17,1e-10,sim
+π: potências (partida e1) × sistema linear,serra,C mk_power_method,C mk_stationary_solve,0.53752181500958707; 0.22338568935183076; 0.068062827224230696; 0.17102966841434677,0.53752181500872576; 0.22338568935427575; 0.068062827225130879; 0.17102966841186759,6.68566590978e-12,1e-10,sim
+π: potências (partida e4) × sistema linear,serra,C mk_power_method,C mk_stationary_solve,0.53752181500671214; 0.22338568935610423; 0.068062827225816025; 0.17102966841136397,0.53752181500872576; 0.22338568935427575; 0.068062827225130879; 0.17102966841186759,5.03086461379e-12,1e-10,sim
+π: potências (partida uniforme) × sistema linear,serra,C mk_power_method,C mk_stationary_solve,0.53752181500786067; 0.22338568935672112; 0.068062827226031339; 0.17102966840938333,0.53752181500872576; 0.22338568935427575; 0.068062827225130879; 0.17102966841186759,6.69518607221e-12,1e-10,sim
+potências (partida e1): nº de iterações C × Python,serra,C mk_power_method,Python potencias_python,204,204,0,1,sim
+potências (partida e4): nº de iterações C × Python,serra,C mk_power_method,Python potencias_python,205,205,0,1,sim
+potências (partida uniforme): nº de iterações C × Python,serra,C mk_power_method,Python potencias_python,201,201,0,1,sim
+resíduo ||πP̂ − π||_1: máximo entre os métodos,serra,C mk_vecmat + mk_dist1,0,8.459621891887537e-13,0.0,8.45962189189e-13,1e-10,sim
+|Σπ − 1|: máximo entre os métodos,serra,todos os métodos,1,4.773959005888173e-15,0.0,4.77395900589e-15,1e-12,sim
+π >= 0: menor entrada entre os métodos,serra,todos os métodos,0,0.06806282722423068,0.0,0,0,sim
+menor k com P̂^k > 0: C booleano × numpy booleano,serra,C mk_primitivity_index,numpy indice_primitividade,2,2,0,0,sim
+menor k com P̂^k > 0: C booleano × potências numéricas,serra,C mk_primitivity_index,numpy matrix_power,2,2,0,0,sim
+menor k <= limite de Wielandt (n − 1)² + 1,serra,menor k,Wielandt,2,10,0,0,sim
+semanas por nível: recontagem × Etapa 1,serra,séries congeladas,e1_auditoria.csv,308; 129; 39; 98,308; 129; 39; 98,0,0,sim
+N(r − r P̂) = inícios − fins de trecho,serra,"matriz (r, P̂)",série (trechos),6.361577931102147e-14; -1.5903944827755367e-14; 0; 0,0; 0; 0; 0,6.3615779311e-14,1e-09,sim
+"r − π = (r − r P̂) Z, Z = (I − P̂ + 1π)⁻¹",serra,r − π,(r − r P̂) Z (C mk_inverse),2.2204460492503131e-16; 0; 1.3877787807814457e-17; -2.2204460492503131e-16,5.8871375842668907e-16; -2.0231283716903778e-16; -4.6014362181740241e-17; -2.5711983222902421e-16,6.63949367964e-16,1e-09,sim
+||π − r||_1 <= ||r − r P̂||_1 · ||Z||_∞,serra,||π − r||_1,||r − r P̂||_1 · ||Z||_∞,4.579669976578771e-16,2.0756657765422503e-15,0,1e-09,sim
+π: autovetor × sistema linear,vitoria,numpy eig (autovetor de P̂ᵀ),C mk_stationary_solve,0.51308900523560275; 0.24083769633507809; 0.083769633507853256; 0.16230366492146597,0.5130890052356023; 0.24083769633507854; 0.083769633507853394; 0.16230366492146575,1.2490009027e-15,1e-10,sim
+π: sistema linear numpy × C,vitoria,numpy.linalg.solve,C mk_stationary_solve,0.5130890052356023; 0.24083769633507854; 0.083769633507853408; 0.16230366492146575,0.5130890052356023; 0.24083769633507854; 0.083769633507853394; 0.16230366492146575,1.38777878078e-17,1e-10,sim
+π: potências (partida e1) × sistema linear,vitoria,C mk_power_method,C mk_stationary_solve,0.51308900523915524; 0.24083769633595911; 0.083769633508434027; 0.16230366491645298,0.5130890052356023; 0.24083769633507854; 0.083769633507853394; 0.16230366492146575,1.0026909858e-11,1e-10,sim
+π: potências (partida e4) × sistema linear,vitoria,C mk_power_method,C mk_stationary_solve,0.51308900523216061; 0.24083769633422569; 0.083769633507290997; 0.16230366492632245,0.5130890052356023; 0.24083769633507854; 0.083769633507853394; 0.16230366492146575,9.71363267599e-12,1e-10,sim
+π: potências (partida uniforme) × sistema linear,vitoria,C mk_power_method,C mk_stationary_solve,0.51308900523212086; 0.24083769633421612; 0.083769633507284516; 0.16230366492638049,0.5130890052356023; 0.24083769633507854; 0.083769633507853394; 0.16230366492146575,9.82747216938e-12,1e-10,sim
+potências (partida e1): nº de iterações C × Python,vitoria,C mk_power_method,Python potencias_python,268,268,0,1,sim
+potências (partida e4): nº de iterações C × Python,vitoria,C mk_power_method,Python potencias_python,278,278,0,1,sim
+potências (partida uniforme): nº de iterações C × Python,vitoria,C mk_power_method,Python potencias_python,262,262,0,1,sim
+resíduo ||πP̂ − π||_1: máximo entre os métodos,vitoria,C mk_vecmat + mk_dist1,0,8.896772207833692e-13,0.0,8.89677220783e-13,1e-10,sim
+|Σπ − 1|: máximo entre os métodos,vitoria,todos os métodos,1,1.9984014443252818e-15,0.0,1.99840144433e-15,1e-12,sim
+π >= 0: menor entrada entre os métodos,vitoria,todos os métodos,0,0.0837696335072843,0.0,0,0,sim
+menor k com P̂^k > 0: C booleano × numpy booleano,vitoria,C mk_primitivity_index,numpy indice_primitividade,2,2,0,0,sim
+menor k com P̂^k > 0: C booleano × potências numéricas,vitoria,C mk_primitivity_index,numpy matrix_power,2,2,0,0,sim
+menor k <= limite de Wielandt (n − 1)² + 1,vitoria,menor k,Wielandt,2,10,0,0,sim
+semanas por nível: recontagem × Etapa 1,vitoria,séries congeladas,e1_auditoria.csv,294; 139; 48; 93,294; 139; 48; 93,0,0,sim
+N(r − r P̂) = inícios − fins de trecho,vitoria,"matriz (r, P̂)",série (trechos),0; 0; 0; 1.5903944827755367e-14,0; 0; 0; 0,1.59039448278e-14,1e-09,sim
+"r − π = (r − r P̂) Z, Z = (I − P̂ + 1π)⁻¹",vitoria,r − π,(r − r P̂) Z (C mk_inverse),-2.2204460492503131e-16; 0; 1.3877787807814457e-17; 2.2204460492503131e-16,-1.5362581698430753e-16; -5.2731756949134954e-17; -2.8265578714450972e-17; 2.6237872826352237e-16,2.03628034751e-16,1e-09,sim
+||π − r||_1 <= ||r − r P̂||_1 · ||Z||_∞,vitoria,||π − r||_1,||r − r P̂||_1 · ||Z||_∞,4.579669976578771e-16,4.970018809114158e-16,0,1e-09,sim
+π: autovetor × sistema linear,es,numpy eig (autovetor de P̂ᵀ),C mk_stationary_solve,0.77410243556468583; 0.097554116535988319; 0.010251669736005031; 0.11809177816332075,0.77410243556468517; 0.09755411653598843; 0.01025166973600497; 0.11809177816332135,1.43461631463e-15,1e-10,sim
+π: sistema linear numpy × C,es,numpy.linalg.solve,C mk_stationary_solve,0.77410243556468517; 0.097554116535988444; 0.01025166973600497; 0.11809177816332135,0.77410243556468517; 0.09755411653598843; 0.01025166973600497; 0.11809177816332135,1.38777878078e-17,1e-10,sim
+π: potências (partida e1) × sistema linear,es,C mk_power_method,C mk_stationary_solve,0.774102435568226; 0.097554116535892257; 0.010251669736028084; 0.11809177815985338,0.77410243556468517; 0.09755411653598843; 0.01025166973600497; 0.11809177816332135,7.12809672399e-12,1e-10,sim
+π: potências (partida e4) × sistema linear,es,C mk_power_method,C mk_stationary_solve,0.77410243556110814; 0.097554116536085755; 0.010251669735981628; 0.11809177816682614,0.77410243556468517; 0.09755411653598843; 0.01025166973600497; 0.11809177816332135,7.20248860553e-12,1e-10,sim
+π: potências (partida uniforme) × sistema linear,es,C mk_power_method,C mk_stationary_solve,0.77410243556091796; 0.097554116536090751; 0.010251669735980375; 0.11809177816701137,0.77410243556468517; 0.09755411653598843; 0.01025166973600497; 0.11809177816332135,7.58414511748e-12,1e-10,sim
+potências (partida e1): nº de iterações C × Python,es,C mk_power_method,Python potencias_python,203,203,0,1,sim
+potências (partida e4): nº de iterações C × Python,es,C mk_power_method,Python potencias_python,216,216,0,1,sim
+potências (partida uniforme): nº de iterações C × Python,es,C mk_power_method,Python potencias_python,209,209,0,1,sim
+resíduo ||πP̂ − π||_1: máximo entre os métodos,es,C mk_vecmat + mk_dist1,0,8.658265077121641e-13,0.0,8.65826507712e-13,1e-10,sim
+|Σπ − 1|: máximo entre os métodos,es,todos os métodos,1,1.9984014443252818e-15,0.0,1.99840144433e-15,1e-12,sim
+π >= 0: menor entrada entre os métodos,es,todos os métodos,0,0.010251669735980375,0.0,0,0,sim
+menor k com P̂^k > 0: C booleano × numpy booleano,es,C mk_primitivity_index,numpy indice_primitividade,2,2,0,0,sim
+menor k com P̂^k > 0: C booleano × potências numéricas,es,C mk_primitivity_index,numpy matrix_power,2,2,0,0,sim
+menor k <= limite de Wielandt (n − 1)² + 1,es,menor k,Wielandt,2,10,0,0,sim
+semanas por nível: recontagem × Etapa 1,es,séries congeladas,e1_auditoria.csv,34669; 4369; 458; 5276,34669; 4369; 458; 5276,0,0,sim
+N(r − r P̂) = inícios − fins de trecho,es,"matriz (r, P̂)",série (trechos),1.0000000000034257; -0.99999999999970424; 7.7531731035307416e-14; 0,1; -1; 0; 0,3.42570416478e-12,1e-09,sim
+"r − π = (r − r P̂) Z, Z = (I − P̂ + 1π)⁻¹",es,r − π,(r − r P̂) Z (C mk_inverse),0.00014019208108384529; -9.1369858582060481e-05; -4.2092267643571019e-06; -4.4612995737339234e-05,0.00014019208108395439; -9.1369858582083277e-05; -4.2092267643539196e-06; -4.4612995737432177e-05,2.28018728302e-16,1e-09,sim
+||π − r||_1 <= ||r − r P̂||_1 · ||Z||_∞,es,||π − r||_1,||r − r P̂||_1 · ||Z||_∞,0.0002803841621676021,0.0006338493693312585,0,1e-09,sim
+Tabela 1: π (sistema linear C),pref,C mk_stationary_solve,Tabela 1,0.4989702302939526; 0.20595394120951133; 0.17412469574985956; 0.12095113274667656,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04250140443e-07,1e-06,sim
+Tabela 1: π (autovetor numpy),pref,numpy eig,Tabela 1,0.49897023029395376; 0.2059539412095111; 0.17412469574985909; 0.12095113274667608,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04250140915e-07,1e-06,sim
+"Tabela 1: π (potências C, partida e1)",pref,C mk_power_method,Tabela 1,0.49897023029709231; 0.20595394120937144; 0.17412469574853892; 0.12095113274500152,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04251461081e-07,1e-06,sim
+"Tabela 1: π (potências C, partida e4)",pref,C mk_power_method,Tabela 1,0.49897023029099469; 0.20595394120964511; 0.17412469575110698; 0.12095113274825794,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04248893024e-07,1e-06,sim
+"Tabela 1: π (potências C, partida uniforme)",pref,C mk_power_method,Tabela 1,0.49897023029095161; 0.20595394120964688; 0.17412469575112483; 0.1209511327482807,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04248875177e-07,1e-06,sim
+Tabela 1: menor k com P^k > 0 (C),pref,C mk_primitivity_index,Tabela 1,2,2,0,0,sim
+Tabela 1: menor k com P^k > 0 (numpy),pref,numpy indice_primitividade,Tabela 1,2,2,0,0,sim

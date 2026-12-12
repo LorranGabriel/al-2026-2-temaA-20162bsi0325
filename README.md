@@ -195,6 +195,11 @@ Preenchida a cada etapa implementada.
 | E2: sensibilidade de π a α (0,1 a 2) | `results/tabelas/e2_sensibilidade_alpha.csv` | `src/etapa2.py` |
 | E2: assimetria subir × descer (por linha e por corte) e saltos de 2 ou 3 níveis | `results/tabelas/e2_movimentos.csv`, `results/tabelas/e2_fluxos_corte.csv`, `results/tabelas/e2_saltos_grandes.csv` | `src/etapa2.py` |
 | E2: verificações obrigatórias | `results/tabelas/verificacao_e2.csv` | `src/etapa2.py` |
+| E3: π por três métodos (sistema linear, potências a partir de e1, e4 e uniforme, autovetor), resíduos | `results/tabelas/e3_estacionaria.csv` | `src/etapa3.py` |
+| E3: iterações do método das potências e relação com \|λ₂\| (tabela, dados e figura) | `results/tabelas/e3_potencias.csv`, `results/tabelas/e3_convergencia_potencias.csv`, `results/figuras/e3_convergencia_potencias.pdf` | `src/etapa3.py` |
+| E3: menor k com P̂^k > 0 e limite de Wielandt | `results/tabelas/e3_primitividade.csv` | `src/etapa3.py` |
+| E3: π × frequência empírica de ocupação (total e por ano) e faixa simulada da cadeia estacionária | `results/tabelas/e3_ocupacao.csv`, `results/tabelas/e3_ocupacao_anual.csv`, `results/tabelas/e3_simulacao_anual.csv`, `results/figuras/e3_ocupacao_anual.pdf` | `src/etapa3.py` |
+| E3: verificações obrigatórias (inclusive Tabela 1) | `results/tabelas/verificacao_e3.csv` | `src/etapa3.py` |
 
 ## Decisões documentadas
 
@@ -218,6 +223,10 @@ Preenchida a cada etapa implementada.
 | A16 | O enunciado fixa a tolerância 10⁻¹² só para P̂ ≥ 0 e P̂1 = 1. | P̂ C × numpy: tolerância 10⁻¹⁵ (mesma fórmula; na prática coincidem bit a bit); π por sistema linear (C) × autovetor (numpy): 10⁻¹⁰ em ‖·‖₁. P̂ ≥ 0 e P̂1 = 1 são verificados para α = 0 e α = 0,5, pelos dois caminhos. |
 | A17 | "Medir o efeito em π por ‖π − π^(α)‖₁" com α = 0,5. | α = 0,5 é o valor do resultado; α ∈ {0,1; 0,25; 1; 2} entra só como tabela de apoio (`e2_sensibilidade_alpha.csv`), para mostrar que o efeito cresce com α e diminui com N. π é calculado pelos dois caminhos em cada α. |
 | A18 | O enunciado espera zeros estruturais em saltos de dois ou três níveis. | Nos dados congelados os saltos de 2–3 níveis ocorrem (lista com as SE em `e2_saltos_grandes.csv`), e o único zero comum às três matrizes é 4 → 3 (queda de um nível). O resultado é reportado como observado; nenhum dado é alterado para se ajustar à expectativa. |
+| A19 | Qual P̂ usar a partir da Etapa 3. | P̂ de máxima verossimilhança (α = 0), que preserva os zeros observados; a suavização fica restrita à comparação da Etapa 2. Com α > 0 toda entrada é positiva e o menor k com P̂^k > 0 seria trivialmente 1. |
+| A20 | "Comparar π com a frequência empírica de ocupação" não diz como julgar a diferença ano a ano. | Distância ‖f_ano − π‖₁ por ano epidemiológico, comparada com o quantil 95% da mesma distância em 5.000 anos de 52 semanas simulados da cadeia ajustada, com X₀ ~ π (um único `default_rng(2026)`, Serra e depois Vitória). O ES não recebe faixa: é a soma de 78 séries correlacionadas, não uma cadeia única. |
+| A21 | Tolerâncias da Etapa 3 além das do enunciado (10⁻¹⁰ entre métodos; parada em 10⁻¹²; Tabela 1 com 10⁻⁶). | Resíduo ‖πP̂ − π‖₁ ≤ 10⁻¹⁰ (no método das potências o resíduo é a próxima diferença, ≈ \|λ₂\|·10⁻¹², e pode oscilar quando λ₂ é complexo); iterações C × Python com diferença de até 1 (ordens de soma distintas); identidades exatas e a desigualdade de fronteira com folga de arredondamento 10⁻⁹. |
+| A22 | "Frequência empírica de ocupação" admite duas definições. | Ambas são reportadas: fração das semanas com nível em cada nível (como na Etapa 1) e fração dos estados de origem das transições válidas, r = n_i/N. A segunda é a que se liga exatamente a P̂: N(r − rP̂) = (trechos que começam em j) − (trechos que terminam em j). |
 
 ## Uso de inteligência artificial
 

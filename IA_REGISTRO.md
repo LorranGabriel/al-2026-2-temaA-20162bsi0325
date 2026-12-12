@@ -678,4 +678,77 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
     em 1,0 s; 0 verificações reprovadas;
   - figuras inspecionadas após a renderização (legibilidade em cinza,
     rótulos dentro das células, vírgula decimal).
+
+## Registro 7 — 2026-12-12 — Item 5: Etapa 3 ("Para onde a cadeia vai no longo prazo?")
+
+- **Etapa/seção:** Etapa 3 (Seção 8); distribuição estacionária e
+  Perron–Frobenius (Seção 6); testes (R3).
+- **Finalidade:** código, testes, figuras, apoio à interpretação.
+- **Prompt (texto integral):** `prosima` (grafia do autor; tomado como a
+  autorização "próxima" para o item 5 do plano do Registro 1: Etapa 3, com
+  objetivo, matemática, código, verificações, roteiro de interpretação e
+  perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C: `mk_stationary_solve`, `mk_power_method`,
+     `mk_primitivity_index`, `mk_vecmat`, `mk_dist1` e `mk_inverse` (item 1)
+     cobrem a etapa. A Tabela 1 já era reproduzida em
+     `tests/test_markov.py`; a etapa repete a conferência em
+     `verificacao_e3.csv`, para que o relatório a cite.
+  2. `src/etapa3.py`: P̂ com α = 0 (A19) das três matrizes; π por sistema
+     linear (C e `numpy.linalg.solve`), método das potências (laço em C e
+     laço em Python, partidas e1, e4 e uniforme, parada em 10⁻¹²) e
+     autovetor de P̂ᵀ (`numpy.linalg.eig`); resíduos; iterações previstas a
+     partir de |λ2| e taxa empírica de contração; menor k com P̂^k > 0 por
+     três caminhos (booleano em C, booleano em numpy, potências numéricas) e
+     limite de Wielandt; π contra a frequência empírica (A22), com a
+     identidade N(r − rP̂) = inícios − fins de trecho, a identidade
+     r − π = (r − rP̂)Z e o limitante ||π − r||_1 <= ||r − rP̂||_1·||Z||_∞;
+     ocupação por ano epidemiológico e faixa de 95% de anos simulados da
+     cadeia estacionária (A20).
+  3. Figuras `e3_convergencia_potencias.{pdf,png}` (diferenças sucessivas em
+     escala log, três partidas, reta c|λ2|^k e tolerância) e
+     `e3_ocupacao_anual.{pdf,png}` (||f_ano − π||_1 por ano e quantil 95%
+     simulado).
+- **O que foi produzido:** criados `src/etapa3.py`, `tests/test_etapa3.py`
+  (14 testes), `results/tabelas/e3_*.csv` (7 tabelas) e `verificacao_e3.csv`,
+  `results/figuras/e3_convergencia_potencias.{pdf,png}` e
+  `e3_ocupacao_anual.{pdf,png}`; alterados `run_all.py` (`ETAPAS`),
+  `results/logs/run_all_tempo.txt`, `README.md` (rastreabilidade E3,
+  decisões A19–A22) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - achado que muda a interpretação esperada pelo enunciado: na amostra em
+    que P̂ é estimada, π e a frequência dos estados de origem coincidem a
+    menos de termos de fronteira dos trechos; em Serra e Vitória (trecho
+    único que começa e termina no mesmo nível) coincidem até o
+    arredondamento. A coincidência não indica estacionariedade; a etapa
+    passou a examinar a ocupação por ano;
+  - resultado registrado como observado: em Serra e Vitória nenhum dos 11
+    anos fica acima do quantil 95% de anos simulados da cadeia ajustada;
+    com |λ2| ≈ 0,9 a ocupação de um ano oscila muito mesmo sob
+    estacionariedade, e essa comparação não basta para afirmar não
+    estacionariedade;
+  - erros da própria IA corrigidos antes da entrega: (a) a desigualdade de
+    fronteira usava tolerância 0 e reprovava por 1,1 × 10⁻¹⁶ de
+    arredondamento quando o limitante é 0 (detectado por
+    `test_pi_igual_a_frequencia_quando_trecho_fecha_no_mesmo_nivel`;
+    passou a usar a folga 10⁻⁹ das identidades); (b) a tolerância do resíduo
+    do método das potências (10⁻¹²) não é garantida quando λ2 é complexo,
+    como em Serra, e passou a 10⁻¹⁰ (A21); (c) na figura de ocupação anual a
+    legenda cobria a linha do quantil e os ticks em múltiplos de 0,25 eram
+    rotulados com 1 casa ("0,2" para 0,25); legenda movida para fora dos
+    eixos e ticks fixados em passos de 0,2; (d) a taxa empírica do teste de
+    dois estados foi exigida com erro relativo 10⁻⁹, incompatível com
+    diferenças da ordem de 10⁻¹² (erro relativo ~10⁻⁴); passou a 10⁻⁵.
+- **Verificação:**
+  - `results/tabelas/verificacao_e3.csv`: 61 verificações, todas aprovadas;
+    três métodos com discrepância máxima 1,0 × 10⁻¹¹ em ||·||_1 (método das
+    potências, Vitória); iterações C = Python nas nove combinações; menor
+    k = 2 nas três matrizes pelos três caminhos (Wielandt: 10); Tabela 1
+    reproduzida com erro máximo 3,0 × 10⁻⁷;
+  - `pytest`: 121 aprovados (107 anteriores e 14 de `test_etapa3.py`);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: 80 arquivos conferidos; Etapas 1, 2 e 3 em 1,9 s,
+    1,0 s e 1,5 s; 0 verificações reprovadas; saídas das Etapas 1 e 2
+    idênticas às anteriores (SHA-256);
+  - figuras inspecionadas após a renderização.
 <!-- [/IA] -->

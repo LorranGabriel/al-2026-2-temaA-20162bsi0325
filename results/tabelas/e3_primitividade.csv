@@ -1,0 +1,4 @@
+matriz,zeros_P,diagonal_positiva,menor_k_C_booleano,menor_k_numpy_booleano,menor_k_numerico,wielandt,zeros_P_k_menos_1,lambda2_modulo
+serra,1,True,2,2,2,10,1,0.879407571528
+vitoria,2,True,2,2,2,10,2,0.911264271825
+es,1,True,2,2,2,10,1,0.8858413633
