@@ -751,4 +751,63 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
     1,0 s e 1,5 s; 0 verificações reprovadas; saídas das Etapas 1 e 2
     idênticas às anteriores (SHA-256);
   - figuras inspecionadas após a renderização.
+
+## Registro 8 — 2026-12-12 — Item 6: Etapa 4 ("Por quanto tempo o presente informa o futuro?")
+
+- **Etapa/seção:** Etapa 4 (Seção 8); espectro, Perron–Frobenius e
+  Proposições 1–3 (Seção 6); testes (R3).
+- **Finalidade:** código, testes, figura, apoio à interpretação.
+- **Prompt (texto integral):** `prosimo` (grafia do autor; tomado como a
+  autorização "próxima" para o item 6 do plano do Registro 1: Etapa 4, com
+  objetivo, matemática, código, verificações, roteiro de interpretação e
+  perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C: `mk_matpow`, `mk_matpow_repeated`,
+     `mk_evolve`, `mk_det`, `mk_matmul`, `mk_norm1` e
+     `mk_check_stochastic` (item 1) cobrem a etapa.
+  2. `src/etapa4.py`: espectro por `numpy.linalg.eig` e, como segundo
+     caminho, raízes do polinômio característico por Faddeev–LeVerrier
+     (produtos em C) (A23); Σλ = traço e Πλ = det (det em C e em numpy);
+     |λ2|, meia-vida, período de oscilação quando λ2 é complexo; P̂ = VΛV⁻¹
+     e κ1(V) (A24); P̂^52 por quadrados sucessivos (C), VΛ^52V⁻¹, produto
+     repetido (C) e numpy, com ||·||_1 das diferenças, nº de produtos e
+     parte imaginária residual; ||e_i P̂^n − π||_1 para n <= 156 por
+     iteração em C e por diagonalização; cota C_i|λ2|^n da Proposição 3
+     (A25); taxa ajustada das curvas; horizontes n_0,1 e n_0,01 (A26).
+  3. Figura `e4_distancia_pi.{pdf,png}`: quatro curvas por matriz,
+     distinguidas por tipo de linha e marcador, com a cota e a marca de
+     52 semanas.
+- **O que foi produzido:** criados `src/etapa4.py`, `tests/test_etapa4.py`
+  (12 testes), `results/tabelas/e4_*.csv` (5 tabelas) e `verificacao_e4.csv`,
+  `results/figuras/e4_distancia_pi.{pdf,png}`; alterados `run_all.py`
+  (`ETAPAS`), `results/logs/run_all_tempo.txt`, `README.md`
+  (rastreabilidade E4, decisões A23–A26) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - resultado registrado como observado: λ2 de Serra é complexo
+    (0,879 ± 0,023i; período de oscilação de 241 semanas), e o caso
+    "autovalores complexos" que o enunciado pede para discutir aparece nos
+    dados; Vitória e ES têm espectro real;
+  - a reta de referência usa a cota rigorosa da Proposição 3, e não uma
+    constante ajustada à curva (A25);
+  - a taxa ajustada das curvas foi mantida como conferência com tolerância
+    10⁻², porque em Serra o par complexo modula as curvas (desvio de
+    6,4 × 10⁻³);
+  - erros da própria IA corrigidos antes da entrega: o polinômio
+    característico era calculado duas vezes; a discrepância da verificação
+    "P̂^52 estocástica" tinha um ramo sem sentido; o teste do caso cíclico
+    tinha duas linhas de preenchimento sem asserção útil e um comentário
+    especulativo, substituídos pela identidade exata
+    e1 P^6 − π = 2⁻⁶(e1 − π); a tolerância 10⁻¹⁵ desse teste era menor que o
+    arredondamento da aritmética complexa (3,2 × 10⁻¹⁵) e passou a 10⁻¹⁴.
+- **Verificação:**
+  - `results/tabelas/verificacao_e4.csv`: 59 verificações, todas aprovadas;
+    Σλ = traço e Πλ = det com discrepância <= 3,1 × 10⁻¹⁵; espectro eig ×
+    Faddeev–LeVerrier <= 6,7 × 10⁻¹³; P̂^52 pelos quatro caminhos
+    <= 2,1 × 10⁻¹³ em ||·||_1; 7 produtos matriciais para k = 52; Tabela 1
+    (espectro, meia-vida, e1 P^4, ||e1 P^20 − π||_1) com erro <= 3,4 × 10⁻⁷;
+  - `pytest`: 133 aprovados (121 anteriores e 12 de `test_etapa4.py`);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: Etapas 1–4 em 5,6 s; 0 verificações reprovadas;
+    saídas das Etapas 1–3 idênticas às anteriores (SHA-256);
+  - figura inspecionada após a renderização.
 <!-- [/IA] -->

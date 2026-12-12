@@ -200,6 +200,10 @@ Preenchida a cada etapa implementada.
 | E3: menor k com P̂^k > 0 e limite de Wielandt | `results/tabelas/e3_primitividade.csv` | `src/etapa3.py` |
 | E3: π × frequência empírica de ocupação (total e por ano) e faixa simulada da cadeia estacionária | `results/tabelas/e3_ocupacao.csv`, `results/tabelas/e3_ocupacao_anual.csv`, `results/tabelas/e3_simulacao_anual.csv`, `results/figuras/e3_ocupacao_anual.pdf` | `src/etapa3.py` |
 | E3: verificações obrigatórias (inclusive Tabela 1) | `results/tabelas/verificacao_e3.csv` | `src/etapa3.py` |
+| E4: espectro pelos dois caminhos e polinômio característico | `results/tabelas/e4_espectro.csv`, `results/tabelas/e4_polinomio.csv` | `src/etapa4.py` |
+| E4: \|λ₂\|, meia-vida, período de oscilação, horizontes n₀,₁ e n₀,₀₁, κ₁(V), P̂⁵² por quatro caminhos, memória após 52 semanas | `results/tabelas/e4_resumo.csv`, `results/tabelas/e4_P52.csv` | `src/etapa4.py` |
+| E4: ‖e_i P̂ⁿ − π‖₁ com a cota C\|λ₂\|ⁿ (figura e dados) | `results/figuras/e4_distancia_pi.pdf`, `results/tabelas/e4_distancia_pi.csv` | `src/etapa4.py` |
+| E4: verificações obrigatórias (inclusive Tabela 1) | `results/tabelas/verificacao_e4.csv` | `src/etapa4.py` |
 
 ## Decisões documentadas
 
@@ -227,6 +231,10 @@ Preenchida a cada etapa implementada.
 | A20 | "Comparar π com a frequência empírica de ocupação" não diz como julgar a diferença ano a ano. | Distância ‖f_ano − π‖₁ por ano epidemiológico, comparada com o quantil 95% da mesma distância em 5.000 anos de 52 semanas simulados da cadeia ajustada, com X₀ ~ π (um único `default_rng(2026)`, Serra e depois Vitória). O ES não recebe faixa: é a soma de 78 séries correlacionadas, não uma cadeia única. |
 | A21 | Tolerâncias da Etapa 3 além das do enunciado (10⁻¹⁰ entre métodos; parada em 10⁻¹²; Tabela 1 com 10⁻⁶). | Resíduo ‖πP̂ − π‖₁ ≤ 10⁻¹⁰ (no método das potências o resíduo é a próxima diferença, ≈ \|λ₂\|·10⁻¹², e pode oscilar quando λ₂ é complexo); iterações C × Python com diferença de até 1 (ordens de soma distintas); identidades exatas e a desigualdade de fronteira com folga de arredondamento 10⁻⁹. |
 | A22 | "Frequência empírica de ocupação" admite duas definições. | Ambas são reportadas: fração das semanas com nível em cada nível (como na Etapa 1) e fração dos estados de origem das transições válidas, r = n_i/N. A segunda é a que se liga exatamente a P̂: N(r − rP̂) = (trechos que começam em j) − (trechos que terminam em j). |
+| A23 | O espectro não tem implementação em C (QR com deslocamentos fora do escopo, Registro 1), mas toda grandeza central precisa de dois caminhos. | Segundo caminho: polinômio característico por Faddeev–LeVerrier, com os produtos matriciais em C (`mk_matmul`), e raízes por `numpy.roots`; tolerância 10⁻¹⁰ no pareamento. P̂⁵² por quadrados sucessivos (C) × VΛ⁵²V⁻¹, produto repetido (C) e `numpy.linalg.matrix_power`, também com 10⁻¹⁰. |
+| A24 | "‖·‖₁ da diferença" de matrizes e κ₁(V). | ‖A‖₁ é a norma induzida, máximo das somas absolutas das colunas, a mesma de κ₁(V) = ‖V‖₁‖V⁻¹‖₁. κ₁ depende da escala das colunas de V; usa-se a de `numpy.linalg.eig` (‖v_k‖₂ = 1). |
+| A25 | Constante C da reta de referência C\|λ₂\|ⁿ. | C = max_i C_i, com C_i = Σ_{k≥2} \|V_ik\|·‖w_k‖₁ (w_k = linha k de V⁻¹): pela Proposição 3, ‖e_iP̂ⁿ − π‖₁ ≤ C_i\|λ₂\|ⁿ para todo n, o que é verificado para n ≤ 156. Não é ajustada aos dados. |
+| A26 | "Memória epidemiológica em semanas" a partir da meia-vida. | Além de n₁/₂ = ln(1/2)/ln\|λ₂\|, reportam-se os horizontes n_ε = menor n com max_i ‖e_iP̂ⁿ − π‖₁ < ε, para ε = 0,1 e 0,01: a meia-vida mede a taxa; o horizonte inclui a constante C_i. |
 
 ## Uso de inteligência artificial
 

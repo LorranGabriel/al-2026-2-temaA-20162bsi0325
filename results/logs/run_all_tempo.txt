@@ -1,8 +1,9 @@
-# run_all.py - 2026-12-12T11:08:25Z
+# run_all.py - 2026-12-12T11:15:32Z
 # Python 3.14.4 - Linux-5.15.0-139-generic-x86_64-with-glibc2.31
 # arquivos de dados conferidos: 80
 etapa	segundos
-src.etapa1	1.69
-src.etapa2	0.93
-src.etapa3	1.28
-TOTAL	3.96
+src.etapa1	1.76
+src.etapa2	0.90
+src.etapa3	1.26
+src.etapa4	0.89
+TOTAL	4.87

@@ -1,0 +1,60 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+Σλ = traço de P̂,serra,Σ autovalores (numpy eig),traço,3.407042734051662,3.4070427340516627,8.881784197e-16,1e-10,sim
+Πλ = det P̂,serra,Π autovalores (numpy eig),C mk_det,0.5017727409707636,0.501772740970764,3.33066907388e-16,1e-10,sim
+det P̂: C × numpy,serra,C mk_det,numpy.linalg.det,0.501772740970764,0.501772740970764,0,1e-12,sim
+espectro: eig × raízes do polinômio característico,serra,numpy eig (QR em Hessenberg),Faddeev–LeVerrier (C mk_matmul) + numpy.roots,1; 0.87940757152841631; 0.87940757152841631; 0.648823637475343,1.0000000000002025; 0.87940757152834537; 0.87940757152834537; 0.64882363747531513,6.71947149343e-13,1e-10,sim
+λ1 = 1,serra,numpy eig,1,1.0,1.0,0,1e-12,sim
+|λ| <= 1 para todo autovalor (Proposição 2),serra,max |λ|,1,1.0,1.0,0,1e-12,sim
+|λ2| < 1 (P̂ primitiva),serra,|λ2|,1,0.8794075715284163,1.0,0,0,sim
+VΛV⁻¹ = P̂: ||·||_1 da diferença,serra,numpy eig + inv,P̂,9.662409761190816e-16,0.0,9.66240976119e-16,1e-12,sim
+κ1(V) = ||V||_1 ||V⁻¹||_1: markov.kappa1 × numpy.linalg.cond,serra,markov.kappa1,"numpy.linalg.cond(V, 1)",6.0768586613094415,6.0768586613094415,0,6.07685866131e-12,sim
+P̂^52: quadrados sucessivos × VΛ^52V⁻¹ (||·||_1),serra,C mk_matpow,numpy VΛ^52V⁻¹,6.022959908591474e-15,0.0,6.02295990859e-15,1e-10,sim
+P̂^52: quadrados sucessivos × produto repetido (||·||_1),serra,C mk_matpow,C mk_matpow_repeated,2.55351295663786e-15,0.0,2.55351295664e-15,1e-10,sim
+P̂^52: quadrados sucessivos × numpy (||·||_1),serra,C mk_matpow,numpy.linalg.matrix_power,6.106226635438361e-16,0.0,6.10622663544e-16,1e-10,sim
+P̂^52: nº de produtos = ⌊log2 52⌋ + popcount(52) − 1,serra,C mk_matpow,5 + 3 − 1,7,7,0,0,sim
+P̂^52: parte imaginária residual de VΛ^52V⁻¹,serra,numpy,0,8.216344849055106e-17,0.0,8.21634484906e-17,1e-10,sim
+P̂^52 estocástica (Proposição 1): max |linha − 1|,serra,C mk_check_stochastic,1,2.4424906541753444e-15,0.0,2.44249065418e-15,1e-12,sim
+"||e_i P̂^n − π||_1, n <= 156: C × diagonalização",serra,C mk_evolve,numpy e_i VΛ^nV⁻¹,1.8638743455497382,1.8638743455497382,3.5527136788e-15,1e-12,sim
+"||e_i P̂^n − π||_1 <= C_i |λ2|^n (Proposição 3), n <= 156",serra,curvas (C),cota,-1.2543482596324076e-09,0.0,0,1e-12,sim
+taxa ajustada das curvas (n = 52..156) × |λ2|,serra,mínimos quadrados em ln,|λ2| (eig),0.87480488648644472; 0.87305346518408578; 0.87502319444057264; 0.88080679054074595,0.8794075715284163,0.00635410634433,0.01,sim
+Σλ = traço de P̂,vitoria,Σ autovalores (numpy eig),traço,3.3745980860787483,3.3745980860787514,3.10862446895e-15,1e-10,sim
+Πλ = det P̂,vitoria,Π autovalores (numpy eig),C mk_det,0.4781673480518887,0.4781673480518902,1.49880108324e-15,1e-10,sim
+det P̂: C × numpy,vitoria,C mk_det,numpy.linalg.det,0.4781673480518902,0.4781673480518902,0,1e-12,sim
+espectro: eig × raízes do polinômio característico,vitoria,numpy eig (QR em Hessenberg),Faddeev–LeVerrier (C mk_matmul) + numpy.roots,0.999999999999998; 0.91126427182493508; 0.83465647305887747; 0.62867734119493801,1.000000000000089; 0.91126427182472125; 0.83465647305901636; 0.62867734119492591,2.13828954543e-13,1e-10,sim
+λ1 = 1,vitoria,numpy eig,1,0.999999999999998,1.0,1.99840144433e-15,1e-12,sim
+|λ| <= 1 para todo autovalor (Proposição 2),vitoria,max |λ|,1,0.999999999999998,1.0,0,1e-12,sim
+|λ2| < 1 (P̂ primitiva),vitoria,|λ2|,1,0.9112642718249351,1.0,0,0,sim
+VΛV⁻¹ = P̂: ||·||_1 da diferença,vitoria,numpy eig + inv,P̂,2.366162821232365e-15,0.0,2.36616282123e-15,1e-12,sim
+κ1(V) = ||V||_1 ||V⁻¹||_1: markov.kappa1 × numpy.linalg.cond,vitoria,markov.kappa1,"numpy.linalg.cond(V, 1)",4.99041170345343,4.99041170345343,0,4.99041170345e-12,sim
+P̂^52: quadrados sucessivos × VΛ^52V⁻¹ (||·||_1),vitoria,C mk_matpow,numpy VΛ^52V⁻¹,2.0239365738916604e-13,0.0,2.02393657389e-13,1e-10,sim
+P̂^52: quadrados sucessivos × produto repetido (||·||_1),vitoria,C mk_matpow,C mk_matpow_repeated,3.1086244689504383e-15,0.0,3.10862446895e-15,1e-10,sim
+P̂^52: quadrados sucessivos × numpy (||·||_1),vitoria,C mk_matpow,numpy.linalg.matrix_power,1.887379141862766e-15,0.0,1.88737914186e-15,1e-10,sim
+P̂^52: nº de produtos = ⌊log2 52⌋ + popcount(52) − 1,vitoria,C mk_matpow,5 + 3 − 1,7,7,0,0,sim
+P̂^52: parte imaginária residual de VΛ^52V⁻¹,vitoria,numpy,0,0.0,0.0,0,1e-10,sim
+P̂^52 estocástica (Proposição 1): max |linha − 1|,vitoria,C mk_check_stochastic,1,2.6645352591003757e-15,0.0,2.6645352591e-15,1e-12,sim
+"||e_i P̂^n − π||_1, n <= 156: C × diagonalização",vitoria,C mk_evolve,numpy e_i VΛ^nV⁻¹,1.8324607329842932,1.8324607329842932,2.05946371068e-13,1e-12,sim
+"||e_i P̂^n − π||_1 <= C_i |λ2|^n (Proposição 3), n <= 156",vitoria,curvas (C),cota,-1.4161068204581055e-07,0.0,0,1e-12,sim
+taxa ajustada das curvas (n = 52..156) × |λ2|,vitoria,mínimos quadrados em ln,|λ2| (eig),0.91128731142315167; 0.91142046031297985; 0.91129623234011581; 0.91126177459211744,0.9112642718249351,0.000156188488045,0.01,sim
+Σλ = traço de P̂,es,Σ autovalores (numpy eig),traço,3.2185520113188155,3.218552011318816,4.4408920985e-16,1e-10,sim
+Πλ = det P̂,es,Π autovalores (numpy eig),C mk_det,0.385789954083304,0.3857899540833039,1.11022302463e-16,1e-10,sim
+det P̂: C × numpy,es,C mk_det,numpy.linalg.det,0.3857899540833039,0.3857899540833039,0,1e-12,sim
+espectro: eig × raízes do polinômio característico,es,numpy eig (QR em Hessenberg),Faddeev–LeVerrier (C mk_matmul) + numpy.roots,0.99999999999999911; 0.88584136330015673; 0.75867324776057654; 0.57403740025808314,1.0000000000000309; 0.8858413633001071; 0.75867324776059408; 0.57403740025808392,4.96269692007e-14,1e-10,sim
+λ1 = 1,es,numpy eig,1,0.9999999999999991,1.0,8.881784197e-16,1e-12,sim
+|λ| <= 1 para todo autovalor (Proposição 2),es,max |λ|,1,0.9999999999999991,1.0,0,1e-12,sim
+|λ2| < 1 (P̂ primitiva),es,|λ2|,1,0.8858413633001567,1.0,0,0,sim
+VΛV⁻¹ = P̂: ||·||_1 da diferença,es,numpy eig + inv,P̂,1.3773704399255848e-15,0.0,1.37737043993e-15,1e-12,sim
+κ1(V) = ||V||_1 ||V⁻¹||_1: markov.kappa1 × numpy.linalg.cond,es,markov.kappa1,"numpy.linalg.cond(V, 1)",6.395965308353403,6.395965308353403,0,6.39596530835e-12,sim
+P̂^52: quadrados sucessivos × VΛ^52V⁻¹ (||·||_1),es,C mk_matpow,numpy VΛ^52V⁻¹,1.3156142841808105e-13,0.0,1.31561428418e-13,1e-10,sim
+P̂^52: quadrados sucessivos × produto repetido (||·||_1),es,C mk_matpow,C mk_matpow_repeated,6.661338147750939e-16,0.0,6.66133814775e-16,1e-10,sim
+P̂^52: quadrados sucessivos × numpy (||·||_1),es,C mk_matpow,numpy.linalg.matrix_power,4.440892098500626e-16,0.0,4.4408920985e-16,1e-10,sim
+P̂^52: nº de produtos = ⌊log2 52⌋ + popcount(52) − 1,es,C mk_matpow,5 + 3 − 1,7,7,0,0,sim
+P̂^52: parte imaginária residual de VΛ^52V⁻¹,es,numpy,0,0.0,0.0,0,1e-10,sim
+P̂^52 estocástica (Proposição 1): max |linha − 1|,es,C mk_check_stochastic,1,8.881784197001252e-16,0.0,8.881784197e-16,1e-12,sim
+"||e_i P̂^n − π||_1, n <= 156: C × diagonalização",es,C mk_evolve,numpy e_i VΛ^nV⁻¹,1.97949666052799,1.9794966605279898,7.7122336295e-14,1e-12,sim
+"||e_i P̂^n − π||_1 <= C_i |λ2|^n (Proposição 3), n <= 156",es,curvas (C),cota,-1.2827118672487186e-09,0.0,0,1e-12,sim
+taxa ajustada das curvas (n = 52..156) × |λ2|,es,mínimos quadrados em ln,|λ2| (eig),0.88584113744560866; 0.88584015727196908; 0.88584103493343247; 0.88584142040491654,0.8858413633001567,1.20602818765e-06,0.01,sim
+Tabela 1: espectro (numpy eig),pref,numpy eig,Tabela 1,1; 0.86997078321943111; 0.61881588310949542; 0.46121333367107348,1; 0.86997100000000005; 0.61881600000000003; 0.46121299999999998,3.33671073494e-07,1e-06,sim
+Tabela 1: espectro (Faddeev–LeVerrier),pref,polinômio característico,Tabela 1,1.0000000000000018; 0.86997078321942778; 0.61881588310949698; 0.4612133336710732,1; 0.86997100000000005; 0.61881600000000003; 0.46121299999999998,3.33671073216e-07,1e-06,sim
+Tabela 1: meia-vida,pref,ln(1/2)/ln|λ2|,Tabela 1,4.97608632107703,4.976086,3.2107703074e-07,1e-06,sim
+Tabela 1: e1 P^4 (quadrados sucessivos),pref,C mk_matpow,Tabela 1,0.72866700000000018; 0.17233110000000001; 0.077616900000000016; 0.021385000000000001,0.72866699999999995; 0.17233100000000001; 0.077617000000000005; 0.021385000000000001,1.00000000003e-07,1e-06,sim
+Tabela 1: ||e1 P^20 − π||_1,pref,C mk_matpow,Tabela 1,0.0455558679622908,0.045556,1.32037709197e-07,1e-06,sim
