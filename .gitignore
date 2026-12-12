@@ -17,4 +17,7 @@ __pycache__/
 # Editores
 .vscode/
 *.swp
+
+# Enunciado do professor (material de referência local, não versionado)
+Trabalho_A___dengue.pdf
 # [/IA]
