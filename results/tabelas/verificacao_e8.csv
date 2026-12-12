@@ -1,0 +1,38 @@
+verificacao,escopo,caminho_1,caminho_2,valor_1,valor_2,discrepancia,tolerancia,aprovado
+(a) C_A + C_B = C do ES (Etapa 2),es,estações,etapa2.contagens,44694,44694,0,0,sim
+(a) C_A e C_B: numpy (pares) × C (mk_count_transitions em segmentos),es,numpy,C,22308; 22386,22308; 22386,0,0,sim
+(a) G²: fórmula (E8.1) × scipy chi2_contingency(lambda_='log-likelihood') por linha (relativa),es,fórmula,scipy,180.10803177979528,180.10803177979182,1.92520484303e-14,1e-09,sim
+(a) gl: Σ_i (c_i − 1) × soma dos gl das tabelas 2 × c_i,es,fórmula,scipy,11,11,0,0,sim
+"(a) A = P̂_A^26 P̂_B^26: C (mk_matpow, mk_matmul) × numpy (matrix_power)",es,C,numpy,0.8551934115558946,0.8551934115558946,1.11022302463e-16,1e-10,sim
+(a) A estocástica (mk_check_stochastic),es,C,1,6.661338147750939e-16,0.0,6.66133814775e-16,1e-12,sim
+(a) estacionária de A: C (mk_stationary_solve) × numpy (autovetor),es,C,numpy,0.85514405447593722; 0.089656689562957831; 0.0097459412116863743; 0.04545331474941855,0.85514405447593711; 0.089656689562957859; 0.0097459412116863726; 0.045453314749418612,1.11022302463e-16,1e-10,sim
+(a) regime periódico: μ_53 = μ_1,es,μ_1 P̂_A^26 P̂_B^26,μ_1,0.85514405447593755; 0.089656689562957831; 0.009745941211686376; 0.045453314749418598,0.85514405447593722; 0.089656689562957831; 0.0097459412116863743; 0.04545331474941855,3.83373888191e-16,1e-12,sim
+(a) μ_27 do perfil × estacionária de P̂_B^26 P̂_A^26 (C),es,perfil,C,0.70028659592023779; 0.1129342589679702; 0.011827365852094039; 0.17495177925969829,0.70028659592023768; 0.11293425896797013; 0.01182736585209403; 0.17495177925969815,1.38777878078e-16,1e-10,sim
+"(b) contagens 16×16: C (mk_count_transitions, n = 16, série de pares) × numpy (triplas)",serra,C,numpy,572,572,0,0,sim
+(b) P 16×16: C (mk_estimate_P) × numpy,serra,C,numpy,1.0,1.0,0,1e-12,sim
+(b) cada linha da matriz de 16 estados é estocástica (mk_check_stochastic),serra,C,1,1.1102230246251565e-16,0.0,1.11022302463e-16,1e-12,sim
+"(b) estrutura (i, j) → (j, k): entradas (i, j) → (l, k) com l ≠ j são zero",serra,P 16×16,0,0.0,0.0,0,0,sim
+(b) estacionária de 16 estados: C (mk_stationary_solve) × numpy (autovetor),serra,C,numpy,0.5087412587412584,0.5087412587412603,1.88737914186e-15,1e-10,sim
+(b) resíduo ||π16 P − π16||_1,serra,C,0,8.673617379884035e-17,0.0,8.67361737988e-17,1e-10,sim
+(b) marginal em X_t = marginal em X_{t−1} (estacionariedade),serra,"Σ_i π(i, j)","Σ_j π(j, k)",0.53846153846153821; 0.22202797202797189; 0.068181818181818135; 0.17132867132867158,0.5384615384615381; 0.22202797202797189; 0.068181818181818135; 0.17132867132867161,1.11022302463e-16,1e-12,sim
+(b) ℓ1 e ℓ2: Σ n ln p̂ × forma de entropia (xlogy),serra,Σ n ln p̂,xlogy,-213.10116293073122; -193.84194858831214,-213.10116293073042; -193.84194858831233,7.95807864051e-13,2.13101162931e-08,sim
+(b) G² ordem 1 × 2 = 2(ℓ2 − ℓ1) × scipy (tabelas X_{t−1} × X_{t+1} dado X_t; relativa),serra,2(ℓ2 − ℓ1),scipy,38.51842868483817,38.51842868483835,4.61170639627e-15,1e-09,sim
+(b) gl: k2 − k1 (suporte agregado) × soma dos gl das tabelas de contingência,serra,k2 − k1,scipy,30,30,0,0,sim
+"(b) contagens 16×16: C (mk_count_transitions, n = 16, série de pares) × numpy (triplas)",es,C,numpy,44616,44616,0,0,sim
+(b) P 16×16: C (mk_estimate_P) × numpy,es,C,numpy,0.9958333333333333,0.9958333333333333,0,1e-12,sim
+(b) cada linha da matriz de 16 estados é estocástica (mk_check_stochastic),es,C,1,0.0,0.0,0,1e-12,sim
+"(b) estrutura (i, j) → (j, k): entradas (i, j) → (l, k) com l ≠ j são zero",es,P 16×16,0,0.0,0.0,0,0,sim
+(b) estacionária de 16 estados: C (mk_stationary_solve) × numpy (autovetor),es,C,numpy,0.7494234464199162,0.7494234464199178,1.55431223448e-15,1e-10,sim
+(b) resíduo ||π16 P − π16||_1,es,C,0,4.7704895589362195e-17,0.0,4.77048955894e-17,1e-10,sim
+(b) marginal em X_t = marginal em X_{t−1} (estacionariedade),es,"Σ_i π(i, j)","Σ_j π(j, k)",0.77465150670230787; 0.09728395095885542; 0.010268430207653414; 0.11779611213118332,0.77465150670230787; 0.097283950958855406; 0.010268430207653414; 0.11779611213118332,1.38777878078e-17,1e-12,sim
+(b) ℓ1 e ℓ2: Σ n ln p̂ × forma de entropia (xlogy),es,Σ n ln p̂,xlogy,-11651.304393926157; -11286.273049162897,-11651.30439392617; -11286.273049162875,2.18278728426e-11,1.16513043939e-06,sim
+(b) G² ordem 1 × 2 = 2(ℓ2 − ℓ1) × scipy (tabelas X_{t−1} × X_{t+1} dado X_t; relativa),es,2(ℓ2 − ℓ1),scipy,730.0626895265195,730.0626895265182,1.86866425614e-15,1e-09,sim
+(b) gl: k2 − k1 (suporte agregado) × soma dos gl das tabelas de contingência,es,k2 − k1,scipy,30,30,0,0,sim
+(c) elegíveis recalculados = elegíveis de e1_auditoria.csv,municipios,etapa8,etapa1,26,26,0,0,sim
+"(c) π: C (mk_stationary_solve) × numpy (autovetor), maior diferença",municipios,C,numpy,1.3877787807814457e-15,0.0,1.38777878078e-15,1e-10,sim
+"(c) espectro: eigvals × raízes de Faddeev–LeVerrier, maior diferença",municipios,numpy,Faddeev–LeVerrier,3.1564410259941693e-12,0.0,3.15644102599e-12,1e-10,sim
+"(c) m14: C (mk_first_passage) × numpy (matriz fundamental Z), maior diferença",municipios,C,numpy,1.3073986337985843e-12,0.0,1.3073986338e-12,1e-10,sim
+(c) população do Censo 2022 disponível para todos os elegíveis,municipios,IBGE,elegíveis,26,26,0,0,sim
+Tabela 1: marginal em X_t da cadeia de 16 estados = π,pref,C,Tabela 1,0.49897023029395238; 0.20595394120951135; 0.17412469574985953; 0.12095113274667649,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.0425014047e-07,1e-06,sim
+"Tabela 1: π16(i, j) = π_i p_ij",pref,C,Tabela 1 × P_ref,0.44907320726455713,0.44907300000000006,2.07264557073e-07,1e-06,sim
+Tabela 1: estacionária de A = P^26 P^26 com P_A = P_B = P_ref,pref,C,Tabela 1,0.49897023029395404; 0.20595394120951183; 0.17412469574986006; 0.12095113274667416,0.49897000000000002; 0.205954; 0.174125; 0.120951,3.04250139943e-07,1e-06,sim

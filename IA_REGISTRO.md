@@ -986,4 +986,79 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `python run_all.py`: Etapas 1–7 em 10,9 s; 0 verificações reprovadas;
     saídas das Etapas 1–6 idênticas às anteriores (SHA-256);
   - figura inspecionada após a renderização.
+
+## Registro 12 — 2026-12-12 — Item 10: Etapa 8 ("A dinâmica é a mesma em toda parte e em todo tempo?")
+
+- **Etapa/seção:** Etapa 8 (Seção 8); Seção 9, pontos 1 e 4 (modelo de um
+  modelo; desigualdade e limites); testes (R3).
+- **Finalidade:** código, testes, figuras, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 10 do plano do
+  Registro 1: Etapa 8, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C. `mk_count_transitions` serve, com n = 16, para
+     contar a série codificada em pares (X_{t−1}, X_t) e, em segmentos de duas
+     semanas, para contar as transições de cada estação; também
+     `mk_estimate_P`, `mk_check_stochastic`, `mk_stationary_solve`,
+     `mk_matpow`, `mk_matmul` e `mk_first_passage` (item 1).
+  2. `src/etapa8.py`: (a) estações A/B, G² com gl = Σ_i (c_i − 1),
+     conferência por `scipy.stats.chi2_contingency(lambda_="log-likelihood")`,
+     matriz anual, perfil semanal do regime periódico (A39); (b) triplas,
+     cadeia de 16 estados, ℓ1 e ℓ2 nas mesmas triplas, BIC com três
+     convenções de k (A40), razão de verossimilhança conferida por tabelas de
+     contingência, estacionária de 16 estados e marginais, em Serra e no ES
+     (A41); (c) elegíveis, π₄, |λ₂|, m14, bootstrap paramétrico de π₄ e do
+     posto (A42).
+  3. Figuras `e8_sazonalidade.{pdf,png}` e `e8_pi4_populacao.{pdf,png}` (A43).
+- **O que foi produzido:** criados `src/etapa8.py`, `tests/test_etapa8.py`
+  (14 testes), `results/tabelas/e8_*.csv` (12 tabelas) e `verificacao_e8.csv`,
+  as duas figuras; alterados `run_all.py` (`ETAPAS`),
+  `results/logs/run_all_tempo.txt`, `README.md` (rastreabilidade E8,
+  decisões A39–A43) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - resultados registrados como observados: homogeneidade sazonal rejeitada
+    no ES (G² = 180,1, 11 gl, quantil 0,95 = 19,68); π₄ do regime periódico
+    vai de 0,045 (início da SE 1) a 0,175 (início da SE 27), e a média anual
+    (0,104) fica perto de π₄ homogênea (0,118); a fração observada no nível 4
+    tem máximo na SE 9 (0,253) e fica >= 0,20 das SE 7 a 21, enquanto a
+    cadeia de duas estações só atinge o máximo na SE 27 (0,175); em Serra, a 1ª ordem é preferida pelo BIC nas convenções suporte
+    agregado (496,0 × 648,0) e completa, e a razão de verossimilhança não
+    rejeita a 1ª ordem (G² = 38,5, 30 gl, p = 0,137); só a convenção por
+    células positivas prefere a 2ª ordem; no ES agregado, a 2ª ordem é
+    preferida em todas as convenções (G² = 730,1, 30 gl), e quem entra no
+    nível 4 vindo do 2 fica no 4 na semana seguinte em 239 de 240 casos,
+    contra 0,885 de quem já estava no 4; nos 26 elegíveis, os IC de π₄ são
+    largos (Serra: posto 10, IC do posto [3; 24], probabilidade 0,42 de
+    estar entre os dez maiores);
+  - decisão tomada depois de ver os dados e registrada com a justificativa
+    de princípio: a convenção de k muda a conclusão do BIC em Serra; a
+    principal (suporte agregado) foi escolhida por coincidir com a regra do
+    gl de (a) e com os gl do teste de contingência, e as três convenções
+    foram publicadas;
+  - erros da própria IA corrigidos antes da entrega: (a) `plt.FuncFormatter`
+    não existe no namespace usado, trocado por `matplotlib.ticker.FuncFormatter`;
+    (b) as colunas `p_ordem1` e `pi1_j_vezes_p1_jk` de `e8_P16.csv` e
+    `e8_pi16.csv` eram calculadas com expressões confusas (a segunda com o
+    nome trocado), reescritas como `p_ordem1` = p̂_jk e `pi1_i_vezes_p1_ij`;
+    (c) na figura de sazonalidade, o rótulo "estação A" colidia com os pontos
+    do pico, e na de π₄ o rótulo "Vitória" cruzava o IC de Cariacica;
+    (d) um comentário de teste descrevia as estações de forma errada.
+- **Verificação:**
+  - `results/tabelas/verificacao_e8.csv`: 37 verificações, todas aprovadas;
+    C_A + C_B = C do ES e contagens das estações numpy × C idênticas; G²
+    fórmula × scipy com diferença relativa 1,9 × 10⁻¹⁴ e gl iguais (11); A
+    C × numpy <= 1,1 × 10⁻¹⁶; μ_53 = μ_1 (3,8 × 10⁻¹⁶); 16 estados: contagens
+    C × numpy idênticas, linhas estocásticas (<= 1,1 × 10⁻¹⁶), entradas fora
+    da estrutura exatamente zero, π16 C × numpy <= 1,9 × 10⁻¹⁵, marginais em
+    X_t e X_{t−1} iguais; G² de ordem × scipy com diferença relativa
+    <= 4,6 × 10⁻¹⁵ e gl iguais (30); elegíveis = Etapa 1; π, espectro e m14
+    por dois caminhos <= 3,2 × 10⁻¹²; Tabela 1 (marginal de 16 estados e
+    estacionária de A homogênea) com erro <= 3,1 × 10⁻⁷;
+  - `pytest`: 194 aprovados (180 anteriores e 14 de `test_etapa8.py`),
+    inclusive o tamanho (cadeia de 1ª ordem não rejeitada) e o poder
+    (cadeia de 2ª ordem rejeitada) do teste de ordem;
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: Etapas 1–8 em 12,3 s; 0 verificações reprovadas;
+    saídas das Etapas 1–7 idênticas às anteriores (SHA-256);
+  - figuras inspecionadas após a renderização.
 <!-- [/IA] -->
