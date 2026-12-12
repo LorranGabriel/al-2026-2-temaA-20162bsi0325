@@ -50,7 +50,7 @@ DIR_LOGS = RAIZ / "results" / "logs"
 
 # Módulos executados por run_all, na ordem (ex.: "src.etapa1").
 # A lista cresce à medida que cada etapa é implementada.
-ETAPAS: list[str] = ["src.etapa1", "src.etapa2", "src.etapa3", "src.etapa4", "src.etapa5"]
+ETAPAS: list[str] = ["src.etapa1", "src.etapa2", "src.etapa3", "src.etapa4", "src.etapa5", "src.etapa6"]
 
 
 class RedeBloqueada(RuntimeError):

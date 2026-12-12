@@ -868,4 +868,66 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `python run_all.py`: Etapas 1–5 em 8,4 s; 0 verificações reprovadas;
     saídas das Etapas 1–4 idênticas às anteriores (SHA-256);
   - figura inspecionada após a renderização.
+
+## Registro 10 — 2026-12-12 — Item 8: Etapa 6 ("Quando o amarelo acende, o vermelho virá?")
+
+- **Etapa/seção:** Etapa 6 (Seção 8); cadeias absorventes e Proposição 4
+  (Seção 6); Seção 9, ponto 2 (decisão sob incerteza); testes (R3).
+- **Finalidade:** código, testes, figuras, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 8 do plano do
+  Registro 1: Etapa 6, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Nenhuma função nova em C: `mk_absorbing_split`, `mk_fundamental`,
+     `mk_absorption_time`, `mk_absorption_prob`, `mk_neumann_partial` e
+     `mk_matpow` (item 1).
+  2. `src/etapa6.py`: (a) nível 4 absorvente, com N, t, Var e dp por C ×
+     numpy × série Σ Pr(T > k) e t × m_i4 da Etapa 5 (A33), mais Pr(T > 52);
+     (b) B = NR com transientes {2, 3}, com B1 = 1; (c) episódios 1 → 2 →
+     {1, 4} por trecho, com censura (A31), IC de Clopper–Pearson (conferido
+     pelos quantis da beta), IC de Wilson, teste binomial exato, IC por
+     bootstrap de anos e proporção por ano (A32); (d) ‖N − S_K‖∞ para
+     K = 0..3000, com a cota ‖Q^(K+1)‖∞‖N‖∞ e o menor m com ‖Q^m‖∞ < 1 (A34).
+  3. Figuras `e6_episodios.{pdf,png}` e `e6_neumann.{pdf,png}`.
+- **O que foi produzido:** criados `src/etapa6.py`, `tests/test_etapa6.py`
+  (20 testes), `results/tabelas/e6_*.csv` (8 tabelas) e `verificacao_e6.csv`,
+  `results/figuras/e6_episodios.{pdf,png}` e `e6_neumann.{pdf,png}`;
+  alterados `run_all.py` (`ETAPAS`), `results/logs/run_all_tempo.txt`,
+  `README.md` (rastreabilidade E6, decisões A31–A34) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - resultados registrados como observados: b₂₄ fica dentro do IC de
+    Clopper–Pearson nas três matrizes (Serra 4 de 12 episódios, Vitória 4
+    de 11, ES 208 de 783; p-valor binomial exato do ES 0,099); a proporção
+    anual do ES varia de 0,06 (2017) a 0,675 (2024), e o IC por bootstrap
+    de anos é bem mais largo que o binomial; em Vitória, C[1, 4] = 0 faz a
+    linha 1 de Q somar exatamente 1 (‖Q‖∞ = 1), e a hipótese da
+    Proposição 4 só vale com m = 2; a soma parcial atinge erro < 10⁻¹⁰ com
+    1466 (Serra), 1856 (Vitória) e 1949 (ES) termos, e o erro estaciona em
+    cerca de 2 × 10⁻¹³ (arredondamento);
+  - acréscimos decididos durante a execução, após inspecionar os dados:
+    (a) as cotas da proporção com os censurados todos em 1 ou todos em 4;
+    (b) o IC por bootstrap de anos e a tabela por ano, porque os episódios
+    de Serra e Vitória coincidem semana a semana (municípios vizinhos na
+    mesma onda epidêmica), o que contraria a independência suposta pelo IC
+    binomial no ES agregado;
+  - erros da própria IA corrigidos antes da entrega: (a) a primeira versão
+    do laço de Neumann deixou uma linha morta (soma vazia apagada com
+    `del`) e chamava a soma termo a termo só para K <= 200; reescrita com
+    todos os K da grade; (b) o critério ‖Q^m‖∞ < 1 sem tolerância poderia
+    aceitar m = 1 em Vitória se a soma da linha 1 saísse 1 − 2⁻⁵³ por
+    arredondamento; a conferência mostrou soma exatamente 1, e o critério
+    passou a ser < 1 − 10⁻¹² (A34); (c) no título da figura de Neumann, o
+    "m" sem definição foi trocado por "‖Q^m‖∞ < 1 para m = …".
+- **Verificação:**
+  - `results/tabelas/verificacao_e6.csv`: 69 verificações, todas aprovadas;
+    t e N (C × numpy) <= 2,2 × 10⁻¹⁴; t × m_i4 da Etapa 5 <= 1,5 × 10⁻¹⁴;
+    Var (C × série, relativa) <= 6,4 × 10⁻¹⁴; B1 = 1 <= 2,6 × 10⁻¹⁵;
+    episódios = C[1, 2] exatamente; Clopper–Pearson (binomtest × beta)
+    <= 1,6 × 10⁻¹⁵; S_K (C × numpy) <= 1,0 × 10⁻¹³; Tabela 1 (t, Var, B por
+    C, numpy e série) com erro <= 4,8 × 10⁻⁷;
+  - `pytest`: 167 aprovados (147 anteriores e 20 de `test_etapa6.py`);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: Etapas 1–6 em 10,3 s; 0 verificações reprovadas;
+    saídas das Etapas 1–5 idênticas às anteriores (SHA-256);
+  - figuras inspecionadas após a renderização.
 <!-- [/IA] -->
