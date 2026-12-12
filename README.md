@@ -163,8 +163,8 @@ data/AUDITORIA_DOWNLOAD.tsv, data/DUPLICATAS_DOWNLOAD.tsv, data/DOWNLOAD_LOG.txt
                      auditoria e log do download (gerados uma vez por src/download.py)
 data/conferencia/    registros manuais da conferência com os Canais 2 e 3
 src/c/               núcleo numérico em C (markov.h, markov.c)
-src/                 cbind.py, markov.py, comum.py, download.py, etapa1.py … etapa8.py
-tests/               test_markov.py (pytest) e c/test_markov.c (C nativo)
+src/                 cbind.py, markov.py, comum.py, graficos.py, download.py, etapa1.py … etapa8.py
+tests/               test_*.py (pytest: markov, download, etapa1, etapa2, …) e c/test_markov.c (C nativo)
 build/               biblioteca e binários de teste (não versionado)
 results/e1_auditoria.csv   auditoria da Etapa 1 (caminho nomeado no enunciado)
 results/tabelas/     demais tabelas CSV, inclusive verificacao_<etapa>.csv
@@ -189,6 +189,12 @@ Preenchida a cada etapa implementada.
 | E1: conferência com o Canal 3 (boletim da Sesa) | `results/tabelas/e1_canal3_serra_anual.csv`, `results/tabelas/e1_canal3_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal3_sesa.csv` |
 | E1: versões do modelo e nível × indicadores (interpretação) | `results/tabelas/e1_versoes_modelo.csv`, `results/tabelas/e1_nivel_x_indicadores.csv` | `src/etapa1.py` |
 | E1: verificações obrigatórias | `results/tabelas/verificacao_e1.csv`, `results/tabelas/e1_duplicatas_descartadas.csv` | `src/etapa1.py` |
+| E2: C, P̂, erros-padrão, limite superior para contagem zero e P̂ com α = 0,5 (Serra, Vitória, ES) | `results/tabelas/e2_matrizes.csv` | `src/etapa2.py` |
+| E2: mapas de calor das três P̂ com erros-padrão (figura) | `results/figuras/e2_P_estimadas.pdf` | `src/etapa2.py` |
+| E2: π, π^(α), ‖π − π^(α)‖₁, nº de zeros e massa atribuída pela suavização | `results/tabelas/e2_resumo.csv` | `src/etapa2.py` |
+| E2: sensibilidade de π a α (0,1 a 2) | `results/tabelas/e2_sensibilidade_alpha.csv` | `src/etapa2.py` |
+| E2: assimetria subir × descer (por linha e por corte) e saltos de 2 ou 3 níveis | `results/tabelas/e2_movimentos.csv`, `results/tabelas/e2_fluxos_corte.csv`, `results/tabelas/e2_saltos_grandes.csv` | `src/etapa2.py` |
+| E2: verificações obrigatórias | `results/tabelas/verificacao_e2.csv` | `src/etapa2.py` |
 
 ## Decisões documentadas
 
@@ -208,6 +214,10 @@ Preenchida a cada etapa implementada.
 | A12 | Canal 2: "10 semanas sorteadas (semente 2026)" não fixa o universo nem a ordem do sorteio. | Universo: semanas com nível de 2015–2025 nos dados congelados (o gráfico da página do InfoDengue cobre 2010–2026). Um único `default_rng(2026)`, usado para Serra e depois para Vitória, sem reposição. O modelo de registro omite o nível congelado (conferência às cegas) e `src/etapa1.py` recusa um registro cujas semanas difiram das sorteadas. |
 | A13 | Canal 3: ano civil × ano epidemiológico; casos notificados × prováveis. | O total da API é a soma por ano epidemiológico (SE AAAA01 a AAAA52/53) de `casos` (notificados) e de `casprov` (prováveis); o registro anota a definição usada pelo boletim. O objetivo é ordem de grandeza, sem forçar coincidência. |
 | A14 | Mapa de calor: denominador e ano. | f(m, a) = semanas do ano epidemiológico a com nível ≥ 3 / semanas de a com nível registrado; célula sem semanas com nível seria marcada com ×, não pintada como 0. Municípios em ordem alfabética; Serra e Vitória em negrito. |
+| A15 | Erro-padrão de p̂_ij quando n_ij = 0: a fórmula √(p̂(1 − p̂)/n_i) dá 0, como se a estimativa fosse exata. | Além do erro-padrão (que é reportado como calculado), as células com n_ij = 0 trazem o limite superior unilateral exato de 95%, 1 − 0,05^(1/n_i) (maior p para o qual observar 0 em n_i tentativas ainda tem probabilidade ≥ 5%; ≈ 3/n_i). Na figura o valor é arredondado para cima, para continuar sendo um limite. |
+| A16 | O enunciado fixa a tolerância 10⁻¹² só para P̂ ≥ 0 e P̂1 = 1. | P̂ C × numpy: tolerância 10⁻¹⁵ (mesma fórmula; na prática coincidem bit a bit); π por sistema linear (C) × autovetor (numpy): 10⁻¹⁰ em ‖·‖₁. P̂ ≥ 0 e P̂1 = 1 são verificados para α = 0 e α = 0,5, pelos dois caminhos. |
+| A17 | "Medir o efeito em π por ‖π − π^(α)‖₁" com α = 0,5. | α = 0,5 é o valor do resultado; α ∈ {0,1; 0,25; 1; 2} entra só como tabela de apoio (`e2_sensibilidade_alpha.csv`), para mostrar que o efeito cresce com α e diminui com N. π é calculado pelos dois caminhos em cada α. |
+| A18 | O enunciado espera zeros estruturais em saltos de dois ou três níveis. | Nos dados congelados os saltos de 2–3 níveis ocorrem (lista com as SE em `e2_saltos_grandes.csv`), e o único zero comum às três matrizes é 4 → 3 (queda de um nível). O resultado é reportado como observado; nenhum dado é alterado para se ajustar à expectativa. |
 
 ## Uso de inteligência artificial
 

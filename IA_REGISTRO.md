@@ -602,4 +602,80 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
     autor;
   - figuras inspecionadas após a renderização (legibilidade em cinza,
     rótulos sem sobreposição).
+
+## Registro 6 — 2026-12-12 — Item 4: Etapa 2 ("Como estimar a matriz e quanto confiar nela?")
+
+- **Etapa/seção:** Etapa 2 (Seção 8); modelo e estimação (Seção 6); testes (R3).
+- **Finalidade:** código, testes, figura, apoio à interpretação.
+- **Prompt (texto integral):** `proxima` (avanço para o item 4 do plano do
+  Registro 1: Etapa 2, com objetivo, matemática, código, verificações,
+  roteiro de interpretação e perguntas de arguição).
+- **Resumo da resposta:**
+  1. Refatoração prévia, sem mudança de resultado: o estilo gráfico, a
+     vírgula decimal e a gravação reprodutível de PDF/PNG saíram de
+     `src/etapa1.py` para o novo `src/graficos.py`; a montagem de uma linha de
+     `verificacao_<etapa>.csv` foi para `src/comum.py`
+     (`linha_verificacao`, `COLUNAS_VERIFICACAO`), e `etapa1._verificacao`
+     passou a apontar para ela. A barra de cores do mapa de calor da Etapa 1
+     ganhou vírgula decimal: a figura `e1_mapa_calor_nivel_ge3.{pdf,png}`
+     mudou; todas as tabelas da Etapa 1 ficaram idênticas byte a byte
+     (conferido por SHA-256 antes e depois).
+  2. `src/etapa2.py`: C das três matrizes pelos caminhos C
+     (`mk_count_transitions`) e numpy, ES como soma das 78 matrizes
+     municipais (Seção 5); P̂ com α = 0 e α = 0,5 por `mk_estimate_P` e
+     `markov.estimar_P`; erro-padrão de Anderson e Goodman [11]; limite
+     superior unilateral exato de 95% para n_ij = 0 (A15); π por
+     `mk_stationary_solve` (sistema) e por autovetor de Pᵀ (numpy) para α = 0
+     e 0,5, e ‖π − π^(α)‖₁; sensibilidade a α (A17); probabilidades de
+     descer/ficar/subir e salto médio por linha; subidas e descidas através
+     de cada corte {1..k} | {k+1..4}; lista das transições com salto de 2 ou
+     3 níveis.
+  3. Verificações em `verificacao_e2.csv`: soma de C = transições válidas da
+     Etapa 1 (lidas de `results/e1_auditoria.csv`; ES = soma da coluna);
+     C, P̂ (α = 0 e 0,5) e π pelos dois caminhos; P̂ ≥ 0 e |P̂1 − 1| ≤ 10⁻¹²
+     pelos dois caminhos e para os dois α; |subidas − descidas| ≤ nº de
+     trechos em cada corte; nº de saltos de 2–3 níveis listados na série =
+     soma de C fora da faixa tridiagonal.
+  4. Figura `e2_P_estimadas.{pdf,png}`: três mapas 4 × 4 em cinza com p̂ e
+     erro-padrão; nas células com n_ij = 0, o limite superior de 95%.
+- **O que foi produzido:** criados `src/graficos.py`, `src/etapa2.py`,
+  `tests/test_etapa2.py` (22 testes), `results/tabelas/e2_*.csv` (6 tabelas)
+  e `verificacao_e2.csv`, `results/figuras/e2_P_estimadas.{pdf,png}`;
+  alterados `src/comum.py`, `src/etapa1.py`, `run_all.py` (`ETAPAS`),
+  `results/figuras/e1_mapa_calor_nivel_ge3.{pdf,png}` (vírgula na barra de
+  cores), `results/logs/run_all_tempo.txt`, `README.md` (estrutura de
+  pastas, rastreabilidade E2, decisões A15–A18) e este arquivo.
+- **Aceito / modificado / rejeitado:**
+  - erro da própria IA detectado ao inspecionar a figura: o limite superior
+    para n_ij = 0 era arredondado para o mais próximo, e "< 0,010" para
+    Vitória 1 → 4 (limite 0,01014) deixava de ser um limite superior.
+    Corrigido para arredondamento para cima; erros-padrão menores que 0,001
+    (ES) passaram a 4 casas, em vez de "0,000";
+  - erros da própria IA nas expectativas de três testes, corrigidos antes da
+    entrega após recálculo à mão: subidas do caminho 2,1,1,3,4,4,2,1,4
+    ([2, 2, 2], não [3, 2, 2]); salto médio da linha 3 do exemplo (0,1, não
+    0,5); matriz de teste com o nível 4 absorvente, trocada por uma
+    irredutível;
+  - acrescentada a tabela `e2_saltos_grandes.csv` (não prevista no desenho
+    inicial): a exploração mostrou quedas 4 → 1 isoladas (Serra, 2015), e o
+    roteiro de interpretação só pode citar números que estejam em
+    `results/`;
+  - divergência entre o enunciado e os dados, registrada sem alterar dados
+    (A18): o enunciado espera zeros estruturais em saltos de 2–3 níveis, mas
+    nos dados esses saltos ocorrem; o único zero comum às três matrizes é
+    4 → 3.
+- **Verificação:**
+  - `results/tabelas/verificacao_e2.csv`: 41 verificações, todas aprovadas;
+    P̂ C × numpy com discrepância 0; π sistema × autovetor com
+    ‖·‖₁ ≤ 1,75 × 10⁻¹⁵; soma de C = 573 (Serra), 573 (Vitória) e 44.694 (ES),
+    iguais às da Etapa 1;
+  - `pytest`: 107 aprovados (85 anteriores e 22 de `test_etapa2.py`,
+    inclusive 200 séries aleatórias com lacunas, `default_rng(2026)`, para a
+    desigualdade do fluxo líquido, e duas execuções da etapa com saídas
+    idênticas byte a byte);
+  - `make test-c`: 175 verificações, 0 falhas;
+  - `python run_all.py`: 80 arquivos conferidos; Etapa 1 em 1,9 s, Etapa 2
+    em 1,0 s; 0 verificações reprovadas;
+  - figuras inspecionadas após a renderização (legibilidade em cinza,
+    rótulos dentro das células, vírgula decimal).
 <!-- [/IA] -->
