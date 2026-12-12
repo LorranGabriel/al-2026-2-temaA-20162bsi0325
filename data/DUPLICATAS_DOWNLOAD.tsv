@@ -1,0 +1,9 @@
+# SE repetidas por município no momento do download (src/download.py). Nada foi removido;
+# o critério de escolha entre linhas repetidas é aplicado e documentado na Etapa 1.
+# início (UTC): 2026-12-12T10:02:58Z
+# fim (UTC): 2026-12-12T10:05:04Z
+# Python 3.14.4; requests 2.34.2; Linux-5.15.0-139-generic-x86_64-with-glibc2.31
+# User-Agent: download-academico/1.0 python-requests/2.34.2
+# pausa entre requisições: 1 s; tentativas por requisição: até 4; esperas entre tentativas: 2, 4, 8 s; timeout (conexão, leitura): 10 s, 60 s
+# total de SE repetidas: 0
+geocode	SE	ocorrencias	classificacao

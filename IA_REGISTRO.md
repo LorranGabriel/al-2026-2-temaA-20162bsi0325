@@ -238,4 +238,303 @@ Comece pelo item 0.
   - `gcc -Wshadow -Wconversion -Wcast-qual -fanalyzer`: nenhum aviso;
   - clone limpo simulado (`make clean` seguido de `pytest`): a biblioteca é
     compilada automaticamente.
+
+---
+
+## Registro 3 — 2026-12-12 — Retomada em nova estação: diagnóstico antes do item 2
+
+- **Etapa/seção:** continuidade do desenvolvimento; reprodutibilidade (R2, Seção 12);
+  preparação do item 2 (Seção 5).
+- **Finalidade:** diagnóstico, verificação, planejamento.
+- **Prompt (texto integral):**
+
+```text
+# RETOMADA DE PROJETO — TRABALHO PRÁTICO DE ÁLGEBRA LINEAR
+
+## 1. PAPEL
+
+Atue como orientador técnico e engenheiro de software especializado em Álgebra Linear Numérica, cadeias de Markov, programação C11, Python científico e engenharia de software reprodutível.
+
+Você está dando continuidade a um projeto já iniciado e parcialmente implementado.
+
+**IMPORTANTE: NÃO É UM PROJETO NOVO.**
+
+O trabalho já passou pelas etapas iniciais, incluindo implementação, compilação e testes. Sua responsabilidade é continuar exatamente de onde o desenvolvimento parou, preservando as decisões técnicas, a arquitetura e os arquivos existentes.
+
+## 2. RECONSTRUÇÃO DO CONTEXTO
+
+Antes de qualquer implementação:
+
+1. Localize e leia integralmente o arquivo `IA_REGISTRO.md` existente na raiz do repositório. Caso esteja com outro nome, identifique o arquivo equivalente chamado IA Report ou IA_REGISTRO.
+2. Leia o `README.md`.
+3. Leia o enunciado original `Trabalho_A___dengue.pdf`, caso esteja disponível no repositório ou tenha sido anexado.
+4. Leia o planejamento original e as decisões técnicas registradas.
+5. Inspecione a estrutura atual do projeto.
+6. Verifique o estado do Git (`git status`, branch e últimos commits).
+7. Inspecione os arquivos já implementados, principalmente:
+   - `src/c/markov.h`
+   - `src/c/markov.c`
+   - `src/cbind.py`
+   - `src/markov.py`
+   - `Makefile`
+   - `run_all.py`
+   - `tests/c/test_markov.c`
+   - `tests/test_markov.py`
+   - `requirements.txt`
+
+Não presuma que o novo computador possui o mesmo ambiente da estação anterior.
+
+Verifique as versões de GCC, Python, pip, dependências e disponibilidade do ambiente virtual `.venv`.
+
+Faça essa inspeção inicialmente em modo somente leitura.
+
+## 3. ESTADO CONFIRMADO DO DESENVOLVIMENTO ANTERIOR
+
+Segundo o registro de desenvolvimento de 10/12/2026:
+
+### Item 0 — Concluído
+- Estrutura inicial do repositório.
+- Interface pública `markov.h`, aprovada pelo autor.
+- Makefile.
+- Ambiente virtual Python.
+- requirements.txt.
+- README inicial.
+- run_all.py.
+- Organização das pastas.
+
+### Item 1 — Concluído
+Implementação de:
+- `src/c/markov.c`
+- `src/cbind.py`
+- `src/markov.py`
+- Testes nativos em C.
+- Testes via pytest utilizando ctypes.
+
+O núcleo implementa as operações previstas no planejamento, incluindo eliminação gaussiana com pivotamento parcial, método das potências, potências de matrizes, primeira passagem e cadeias absorventes.
+
+### Resultados de validação registrados
+
+- `make test-c`: 175 verificações aprovadas.
+- `make asan`: 175 verificações aprovadas.
+- AddressSanitizer, UBSan e LeakSanitizer ativos.
+- `pytest`: 30 testes aprovados.
+- GCC com `-Wshadow -Wconversion -Wcast-qual -fanalyzer`: nenhum aviso.
+- Compilação automática da biblioteca após `make clean`.
+
+Esses resultados são históricos. Não os apresente como resultados da nova estação sem reproduzir as verificações.
+
+## 4. ARQUITETURA QUE DEVE SER PRESERVADA
+
+O projeto utiliza arquitetura híbrida:
+
+**C11:**
+Núcleo numérico, implementações explícitas dos algoritmos e biblioteca compartilhada `libmarkov`.
+
+**Python:**
+Download de dados, orquestração, gráficos, estatística, testes e verificação independente com NumPy/SciPy.
+
+**Integração:**
+ctypes por meio de `src/cbind.py`.
+
+Não migre o projeto para C++, não substitua o núcleo C por NumPy e não introduza CMake.
+
+Preserve as convenções de memória, assinaturas, códigos de erro e contratos estabelecidos em `markov.h`.
+
+## 5. PRÓXIMA ETAPA: ITEM 2
+
+Após reconstruir e validar o contexto, o próximo trabalho previsto é implementar:
+
+`src/download.py`
+
+Objetivos:
+
+1. Obter a lista dos 78 municípios do Espírito Santo por meio da API do IBGE.
+2. Consultar a API AlertCity do InfoDengue.
+3. Obter os dados referentes ao período de 2015 a 2025.
+4. Realizar as consultas por ano, quando necessário.
+5. Implementar pausas entre requisições.
+6. Tratar erros HTTP, indisponibilidade, respostas inválidas e tentativas de repetição.
+7. Auditar os dados recebidos.
+8. Identificar e documentar duplicatas.
+9. Congelar os dados brutos em `data/raw/`.
+10. Gerar `data/MANIFEST.txt` contendo:
+   - Data e hora da obtenção.
+   - URL efetivamente consultada.
+   - Identificação do município.
+   - Ano consultado.
+   - Número de linhas.
+   - SHA-256 de cada arquivo.
+
+Não invente URLs, parâmetros da API ou formatos de resposta. Consulte a documentação e verifique o comportamento real dos serviços antes de implementar.
+
+Não modifique artificialmente os dados para obter resultados desejados.
+
+## 6. REGRAS DE CONTINUIDADE
+
+As regras originais continuam válidas:
+
+- Trabalhar uma etapa por vez.
+- Não avançar sem minha autorização explícita com a palavra "próxima".
+- Não reimplementar funcionalidades já concluídas sem necessidade comprovada.
+- Não apagar arquivos ou alterar decisões anteriores silenciosamente.
+- Não substituir implementações existentes por versões simplificadas.
+- Não inventar resultados experimentais.
+- Preservar a rastreabilidade de todo o desenvolvimento.
+- Todo código produzido por IA deve seguir as marcações de autoria estabelecidas no projeto.
+- Atualizar `IA_REGISTRO.md` com os prompts relevantes, resumo das respostas, decisões e resultados efetivamente verificados.
+
+## 7. PROCEDIMENTO OBRIGATÓRIO NESTA NOVA ESTAÇÃO
+
+Antes de começar o Item 2:
+
+1. Apresente a estrutura atual do repositório.
+2. Informe quais arquivos foram encontrados e quais estão ausentes.
+3. Identifique diferenças entre o ambiente atual e o ambiente anterior.
+4. Verifique se os testes existentes continuam funcionando.
+5. Identifique possíveis problemas de dependências ou caminhos absolutos.
+6. Verifique se os dados ou arquivos já foram parcialmente obtidos.
+7. Compare o estado encontrado com o `IA_REGISTRO.md`.
+
+Não execute `git reset`, `git clean`, não descarte modificações e não sobrescreva arquivos existentes.
+
+Caso existam diferenças, apresente-as antes de qualquer correção.
+
+## 8. FORMATO DA PRIMEIRA RESPOSTA
+
+Nesta primeira interação, NÃO implemente o download ainda.
+
+Entregue:
+
+1. Diagnóstico do estado atual do projeto.
+2. Comparação com o último estado documentado.
+3. Situação do ambiente de desenvolvimento.
+4. Situação dos testes.
+5. Pendências identificadas.
+6. Plano objetivo para executar o Item 2.
+
+Ao final, informe:
+
+- Arquivos que precisam ser criados ou modificados.
+- Comandos que devo executar.
+- Eventuais decisões que precisam da minha aprovação.
+
+**Aguarde minha autorização antes de implementar.**
+
+## 9. OBJETIVO FINAL
+
+Continuar o mesmo trabalho acadêmico, mantendo a consistência matemática, a qualidade do código, a reprodutibilidade experimental e a documentação necessária para o relatório final.
+
+O arquivo `IA_REGISTRO.md` é a principal referência de continuidade do desenvolvimento, juntamente com os arquivos reais do repositório e o enunciado original.
+
+Não trate este trabalho como uma nova implementação. Retome exatamente do ponto em que foi interrompido.
+```
+
+- **Resumo da resposta** (inspeção somente leitura; compilações e sondagens
+  feitas fora do repositório, que não foi alterado):
+  1. Repositório íntegro: `main` sincronizada com `origin/main`; 5 commits,
+     todos em 10/12/2026; todos os arquivos dos Registros 1 e 2 presentes e
+     conferidos com o registro; nenhum dado obtido; nenhum caminho absoluto
+     no código.
+  2. Ambiente da nova estação: Ubuntu 20.04.6 (glibc 2.31), gcc 9.4.0,
+     clang 10.0.0, valgrind 3.15.0 e apenas Python 3.8.10, abaixo do mínimo
+     de 3.10 do enunciado, sem versão mais nova disponível no apt. A
+     configuração global do pip aponta um índice extra que não resolve DNS.
+     Conferido no PyPI que os 29 pacotes fixados têm *wheel* para CPython
+     3.14 compatível com glibc 2.31.
+  3. Testes reproduzidos com gcc 9.4.0 (ver Verificação). O pytest não pôde
+     ser executado; uma rodada diagnóstica com o Python 3.8 do sistema
+     falhou na carga do `conftest.py` (pytest 6.2.5 não tem `pytest.Config`).
+  4. Sondagem das APIs (1 requisição ao IBGE, 2 páginas de documentação e 4
+     consultas ao `alertcity`): lista do IBGE com 78 municípios; consulta de
+     Serra para 2015–2025 completa em um pedido (574 SE, SE 53 em 2020 e
+     2025, sem lacunas nem duplicatas, ordem decrescente); consulta anual de
+     2024 com níveis idênticos, diferindo só em `notif_accum_year`, que é a
+     soma de `casos` no intervalo consultado; `versao_modelo` com datas até
+     2026-12-09; erros (geocódigo inexistente, parâmetro ausente) devolvidos
+     como HTTP 200 com CSV só de cabeçalho, sem a mensagem `[EE]` da
+     documentação.
+  5. Plano do item 2 e sete decisões para o autor (D1 ambiente Python; D2
+     consulta por período ou por ano; D3 bytes exatos; D4 Censo 2022 no
+     mesmo download; D5 log do ASan; D6 README; D7 PDF do enunciado).
+- **O que foi produzido:** nenhum arquivo no repositório.
+- **Aceito / modificado / rejeitado:** o autor respondeu apenas "próxima"
+  (Registro 4); foram adotadas as opções recomendadas e, em D4 e D6, as
+  escolhas indicadas no Registro 4.
+- **Verificação:** `make test-c` (flags do Makefile, gcc 9.4.0): 175
+  verificações, 0 falhas; ASan + UBSan: 175, 0 falhas, e LeakSanitizer
+  confirmado ativo por programa de controle com vazamento proposital;
+  valgrind: 0 erros, todos os blocos liberados; `-Wshadow -Wconversion
+  -Wcast-qual` sem avisos em gcc 9.4.0 e clang 10.0.0; `-fanalyzer`
+  indisponível no gcc 9.
+
+---
+
+## Registro 4 — 2026-12-12 — Item 2: ambiente, `download.py` e congelamento dos dados
+
+- **Etapa/seção:** aquisição e preparação dos dados (Seção 5); reprodutibilidade (R2).
+- **Finalidade:** configuração de ambiente, código, testes, aquisição de dados.
+- **Prompt (texto integral):** `proxima` (autorização para o item 2 após o
+  diagnóstico do Registro 3, sem escolha explícita entre as opções D1–D7).
+- **Decisões adotadas** (opções recomendadas no Registro 3):
+  - D1: Python 3.14.4 obtido com `uv` 0.13.14, instalado no usuário, sem
+    sudo; `.venv` recriado com `uv venv --seed`; `requirements.txt` sem
+    alteração;
+  - D2: uma consulta por município para 2015–2025 (README, A8);
+  - D3: bytes gravados como recebidos (README, A9);
+  - D4: população do Censo 2022 incluída no mesmo congelamento, depois de
+    conferir os metadados do agregado 4709 (Censo Demográfico, período 2022,
+    variável 93 "População residente", nível N6) e uma consulta de teste
+    (78 municípios, mesmos códigos da lista do IBGE);
+  - D5: `results/logs/asan_test_c.txt` (gcc 15.2.0) mantido; a execução do
+    ASan nesta estação foi feita com `LOG_DIR` temporário e está registrada
+    aqui;
+  - D6: segunda estação descrita no README;
+  - D7: enunciado em PDF acrescentado ao `.gitignore`.
+- **Resumo da resposta:** configuração e verificação do ambiente;
+  implementação de `src/comum.py` (caminhos, calendário epidemiológico,
+  leitura estrita do CSV), `src/download.py` (validação de conteúdo, novas
+  tentativas, pausa, auditoria, congelamento tudo ou nada, manifesto) e
+  `tests/test_download.py` (36 testes, nenhum acessa a rede: 33 independentes
+  dos dados e 3 sobre os dados congelados); execução única do download;
+  verificação dos dados congelados; documentação no README (seção
+  "Aquisição e congelamento dos dados", decisões A8–A11, rastreabilidade,
+  segunda estação).
+- **O que foi produzido:** `src/comum.py`, `src/download.py`,
+  `tests/test_download.py`, `data/raw/ibge/municipios_es.json`,
+  `data/raw/ibge/censo2022_populacao_es.json`,
+  `data/raw/infodengue/dengue_<código>_2015_2025.csv` (78 arquivos),
+  `data/MANIFEST.txt`, `data/AUDITORIA_DOWNLOAD.tsv`,
+  `data/DUPLICATAS_DOWNLOAD.tsv`, `data/DOWNLOAD_LOG.txt`,
+  `results/logs/valgrind_test_c.txt`; alterados `README.md`, `.gitignore` e
+  este arquivo.
+- **Aceito / modificado / rejeitado:** a própria IA corrigiu um comentário
+  seu em `download.py` segundo o qual o `requests` enviaria os colchetes da
+  consulta do Censo sem codificar. Verificou-se que o `requests` 2.34.2 envia
+  `N6%5BN3%5B32%5D%5D` e que o IBGE devolve resposta idêntica byte a byte à
+  da forma literal; o comentário foi refeito e o manifesto registra a URL
+  efetivamente enviada. O arquivo `results/logs/run_all_tempo.txt`, gerado
+  pela verificação com `run_all.py` sem nenhuma etapa implementada, foi
+  removido por não ter significado; será regenerado pelas etapas.
+- **Verificação:**
+  - ambiente: Python 3.14.4; `pip freeze` idêntico ao `requirements.txt`;
+    `pip check` sem conflitos;
+  - `make test-c`: 175 verificações, 0 falhas; `make valgrind`: 0 erros;
+    `make asan`: 175, 0 falhas, status 0; `pytest` antes do item 2: 30
+    aprovados; clone limpo simulado (`make clean` e `pytest`): biblioteca
+    compilada automaticamente;
+  - download (12/12/2026, 10:02:58–10:05:04 UTC): 80 respostas HTTP 200
+    aceitas na primeira tentativa;
+  - auditoria: 78 municípios × 574 SE (2015–2025), 0 lacunas, 0 SE
+    duplicadas, 0 níveis inválidos, nome igual ao do IBGE nos 78 e
+    `data_iniSE` igual ao calendário de `src/comum.py` em todas as linhas;
+  - o arquivo congelado de Serra é idêntico byte a byte ao obtido na
+    sondagem do Registro 3, cerca de uma hora antes;
+  - `pytest`: 66 aprovados (30 anteriores e 36 de `test_download.py`, dos
+    quais 3 sobre os dados congelados: hashes, calendário × `data_iniSE` e
+    auditoria reproduzida a partir dos arquivos);
+  - `python run_all.py`: os 80 arquivos conferem com o manifesto, com a rede
+    bloqueada. Numa cópia com 1 byte alterado e um arquivo extra em
+    `data/raw/`, recusa com código 3 apontando os dois problemas;
+  - segunda execução de `src/download.py`: recusada antes de qualquer
+    requisição (código 1), sem alterar `data/`.
 <!-- [/IA] -->

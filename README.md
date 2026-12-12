@@ -51,6 +51,11 @@ Elegibilidade (≥ 5 semanas em cada nível e ≥ 400 transições válidas):
   No Ubuntu/Debian: `sudo apt install build-essential`.
 - Testado apenas em Linux. O `Makefile` prevê `.dylib` (macOS) e `.dll`
   (Windows/MinGW), sem teste nessas plataformas.
+- Segunda estação verificada (12/12/2026): Ubuntu 20.04.6 LTS (glibc 2.31),
+  gcc 9.4.0, clang 10.0.0, valgrind 3.15.0 e Python 3.14.4 obtido com `uv`
+  (o sistema só tem Python 3.8). `requirements.txt` instalado sem alterações;
+  `make test-c`, `make asan`, `make valgrind` e `pytest` aprovados. O
+  `-fanalyzer` não existe no gcc 9 (só a partir do gcc 10).
 
 ## Instalação
 
@@ -65,6 +70,19 @@ Observação: no ambiente de referência, `pip3` pertence a outro interpretador
 (Python 3.10) que não é o `python3` (3.14). O ambiente virtual evita instalar
 pacotes no interpretador errado.
 
+Se o sistema não tiver Python ≥ 3.10 (caso da segunda estação), o `uv`
+obtém o interpretador sem `sudo`:
+
+```bash
+python3 -m pip install --user uv
+uv python install 3.14.4
+uv venv --seed --python 3.14.4 .venv   # --seed instala o pip dentro do .venv
+source .venv/bin/activate
+python --version                       # deve mostrar 3.14.4
+pip install -r requirements.txt && pip check
+make
+```
+
 ## Execução
 
 ```bash
@@ -77,16 +95,46 @@ python run_all.py    # confere SHA-256 dos dados e regenera results/, sem intern
 
 `src/download.py` é executado **uma única vez** para baixar e congelar os dados
 em `data/raw/` com o manifesto `data/MANIFEST.txt`; `run_all.py` nunca acessa a
-internet (a rede é bloqueada no próprio processo).
+internet (a rede é bloqueada no próprio processo). O download já foi executado
+(ver abaixo) e recusa uma segunda execução enquanto `data/MANIFEST.txt` existir.
 
 Tempo aproximado de `run_all.py`: [RESULTADO: results/logs/run_all_tempo.txt].
+
+## Aquisição e congelamento dos dados
+
+| Fonte | Consulta | Arquivo em `data/raw/` |
+|---|---|---|
+| IBGE, API de localidades | `https://servicodados.ibge.gov.br/api/v1/localidades/estados/32/municipios` | `ibge/municipios_es.json` |
+| IBGE, API de agregados: Censo 2022, tabela 4709, variável 93 (população residente) | `https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[32]]` | `ibge/censo2022_populacao_es.json` |
+| InfoDengue, API `alertcity` (uma consulta por município) | `https://info.dengue.mat.br/api/alertcity?geocode=<código>&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025` | `infodengue/dengue_<código>_2015_2025.csv` |
+
+- **Congelamento:** 12/12/2026, das 10:02:58 às 10:05:04 UTC; 80 arquivos
+  (9,2 MB), todos aceitos na primeira tentativa. Data/hora, URL
+  efetivamente consultada, nº de linhas, tamanho e SHA-256 de cada arquivo
+  estão em `data/MANIFEST.txt`; cada tentativa de requisição está em
+  `data/DOWNLOAD_LOG.txt`.
+- **Validação no download:** UTF-8; colunas `data_iniSE`, `SE`, `nivel`,
+  `versao_modelo`, `municipio_nome`, `casos`; ao menos uma linha; SE dentro de
+  2015–2025; um único nome de município. Respostas inválidas geram nova
+  tentativa (até 4, esperas de 2, 4 e 8 s; HTTP 429/5xx respeitam
+  `Retry-After`); se alguma falhar em definitivo, nada é congelado.
+- **Auditoria da aquisição** (`data/AUDITORIA_DOWNLOAD.tsv`,
+  `data/DUPLICATAS_DOWNLOAD.tsv`): os 78 municípios têm exatamente as 574 SE
+  do calendário epidemiológico de 2015–2025 (SE 53 em 2020 e 2025), sem
+  lacunas, sem SE duplicadas e sem nível vazio ou fora de 1–4; o
+  `data_iniSE` de todas as linhas coincide com o calendário de
+  `src/comum.py`; o nome do município confere com o IBGE nos 78 casos. Cada
+  município tem 151 valores distintos de `versao_modelo`, de 2023-08-20 a
+  2026-12-09. Os dados brutos não foram alterados; o tratamento é da Etapa 1.
 
 ## Estrutura de pastas
 
 ```
 README.md, IA_REGISTRO.md, requirements.txt, pytest.ini, Makefile, run_all.py
-data/raw/            dados brutos congelados (nunca editados)
+data/raw/            dados brutos congelados (nunca editados): ibge/ e infodengue/
 data/MANIFEST.txt    data/hora, URL, nº de linhas e SHA-256 de cada arquivo
+data/AUDITORIA_DOWNLOAD.tsv, data/DUPLICATAS_DOWNLOAD.tsv, data/DOWNLOAD_LOG.txt
+                     auditoria e log do download (gerados uma vez por src/download.py)
 src/c/               núcleo numérico em C (markov.h, markov.c)
 src/                 cbind.py, markov.py, comum.py, download.py, etapa1.py … etapa8.py
 tests/               test_markov.py (pytest) e c/test_markov.c (C nativo)
@@ -104,6 +152,8 @@ Preenchida a cada etapa implementada.
 
 | Elemento do relatório | Arquivo | Gerado por |
 |---|---|---|
+| Dados e método: fontes, congelamento, manifesto | `data/raw/`, `data/MANIFEST.txt`, `data/DOWNLOAD_LOG.txt` | `src/download.py` (executado uma vez, 12/12/2026) |
+| Dados e método: auditoria da aquisição | `data/AUDITORIA_DOWNLOAD.tsv`, `data/DUPLICATAS_DOWNLOAD.tsv` | `src/download.py` |
 
 ## Decisões documentadas
 
@@ -113,9 +163,13 @@ Preenchida a cada etapa implementada.
 | A2 | O enunciado pede clone limpo → `pip install`, `pytest`, `run_all.py`, sem citar `make`. | `tests/conftest.py` e `run_all.py` executam `make` quando a biblioteca não existe; gcc e make são pré-requisitos. |
 | A3 | A Etapa 1 nomeia `results/e1_auditoria.csv`, fora de `results/tabelas/`. | Esse arquivo é gerado exatamente no caminho nomeado; as demais tabelas ficam em `results/tabelas/`. |
 | A4 | "Suavização de Laplace" com α = 0,5 (Laplace clássico usa α = 1; α = 0,5 é a média a posteriori sob priori de Jeffreys). | Usa-se α = 0,5, como pedido, com denominador n_i + n·α (= n_i + 4α). |
-| A5 | A Etapa 8(c) usa a população do Censo 2022, fonte não listada na Seção 5. | Baixada uma única vez, congelada em `data/raw/` e registrada no manifesto. |
+| A5 | A Etapa 8(c) usa a população do Censo 2022, fonte não listada na Seção 5. | Baixada uma única vez, congelada em `data/raw/` e registrada no manifesto: API de agregados do IBGE, tabela 4709 (Censo Demográfico 2022), variável 93 (população residente), nível município no ES (`data/raw/ibge/censo2022_populacao_es.json`). |
 | A6 | Ordem dos estados em B = NR. | Transientes e absorventes em ordem crescente de nível. |
 | A7 | Lacunas e anos com SE 53. | Cada SE recebe um ordinal que cresce 1 por semana; só há transição entre ordinais consecutivos com ambos os níveis registrados. Duplicatas são removidas antes, com critério documentado na Etapa 1. |
+| A8 | O enunciado pede uma consulta por ano "se a API limitar o tamanho da resposta". | Uma consulta por município para 2015–2025. Em 12/12/2026 a consulta do período chegou completa (574 SE, o máximo possível) e com níveis idênticos aos da consulta anual de 2024; 78 requisições em cerca de 2 min dão um retrato mais coerente no tempo de dados revisados continuamente. O manifesto registra `ey_start` e `ey_end`. |
+| A9 | O esboço do enunciado regrava o CSV com pandas (`read_csv` → `to_csv`). | Os bytes são gravados exatamente como recebidos, para que o SHA-256 identifique a resposta do servidor, sem efeito de re-serialização (formato de números, aspas, índice). |
+| A10 | A API `alertcity` responde HTTP 200 com CSV só de cabeçalho quando o geocódigo não existe ou falta um parâmetro (a mensagem `[EE]` da documentação não aparece). | O status HTTP não basta: resposta sem linhas, sem as colunas exigidas, com SE fora do período ou com mais de um nome de município é inválida; gera nova tentativa e, esgotadas as tentativas, o download é abortado sem congelar nada. |
+| A11 | `notif_accum_year` é a soma de `casos` no intervalo consultado, não no ano (Serra: 88179 em todas as linhas do arquivo de 2015–2025; a soma de `casos` de 2024 é 21345). | O campo não é usado; totais anuais (conferência com os boletins da Sesa) são calculados somando `casos` por ano. |
 
 ## Uso de inteligência artificial
 

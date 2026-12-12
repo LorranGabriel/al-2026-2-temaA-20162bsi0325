@@ -1,0 +1,161 @@
+# Log das requisições de src/download.py (uma linha por tentativa).
+2026-12-12T10:02:58Z  início do download; período 2015–2025; pausa 1 s; até 4 tentativas por requisição
+2026-12-12T10:02:58Z  GET https://servicodados.ibge.gov.br/api/v1/localidades/estados/32/municipios -> HTTP 200, 36719 B, aceito (tentativa 1/4)
+2026-12-12T10:02:59Z  GET https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6%5BN3%5B32%5D%5D -> HTTP 200, 9816 B, aceito (tentativa 1/4)
+2026-12-12T10:03:02Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200102&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 124765 B, aceito (tentativa 1/4)
+2026-12-12T10:03:02Z  [ 1/78] 3200102 Afonso Cláudio: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:03Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200136&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 116078 B, aceito (tentativa 1/4)
+2026-12-12T10:03:03Z  [ 2/78] 3200136 Águia Branca: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:05Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200169&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115022 B, aceito (tentativa 1/4)
+2026-12-12T10:03:05Z  [ 3/78] 3200169 Água Doce do Norte: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:07Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200201&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117138 B, aceito (tentativa 1/4)
+2026-12-12T10:03:07Z  [ 4/78] 3200201 Alegre: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:08Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200300&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122467 B, aceito (tentativa 1/4)
+2026-12-12T10:03:08Z  [ 5/78] 3200300 Alfredo Chaves: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:10Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200359&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115350 B, aceito (tentativa 1/4)
+2026-12-12T10:03:10Z  [ 6/78] 3200359 Alto Rio Novo: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:11Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200409&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119629 B, aceito (tentativa 1/4)
+2026-12-12T10:03:11Z  [ 7/78] 3200409 Anchieta: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:13Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200508&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 114701 B, aceito (tentativa 1/4)
+2026-12-12T10:03:13Z  [ 8/78] 3200508 Apiacá: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:15Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200607&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122985 B, aceito (tentativa 1/4)
+2026-12-12T10:03:15Z  [ 9/78] 3200607 Aracruz: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:16Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200706&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120529 B, aceito (tentativa 1/4)
+2026-12-12T10:03:16Z  [10/78] 3200706 Atílio Vivácqua: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:18Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200805&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121781 B, aceito (tentativa 1/4)
+2026-12-12T10:03:18Z  [11/78] 3200805 Baixo Guandu: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:20Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3200904&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 129247 B, aceito (tentativa 1/4)
+2026-12-12T10:03:20Z  [12/78] 3200904 Barra de São Francisco: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:21Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201001&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121177 B, aceito (tentativa 1/4)
+2026-12-12T10:03:21Z  [13/78] 3201001 Boa Esperança: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:23Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201100&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121389 B, aceito (tentativa 1/4)
+2026-12-12T10:03:23Z  [14/78] 3201100 Bom Jesus do Norte: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:24Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201159&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 114901 B, aceito (tentativa 1/4)
+2026-12-12T10:03:24Z  [15/78] 3201159 Brejetuba: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:26Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201209&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 133331 B, aceito (tentativa 1/4)
+2026-12-12T10:03:26Z  [16/78] 3201209 Cachoeiro de Itapemirim: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:28Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201308&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 125202 B, aceito (tentativa 1/4)
+2026-12-12T10:03:28Z  [17/78] 3201308 Cariacica: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:29Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201407&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118699 B, aceito (tentativa 1/4)
+2026-12-12T10:03:29Z  [18/78] 3201407 Castelo: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:31Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201506&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123980 B, aceito (tentativa 1/4)
+2026-12-12T10:03:31Z  [19/78] 3201506 Colatina: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:32Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201605&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 124737 B, aceito (tentativa 1/4)
+2026-12-12T10:03:32Z  [20/78] 3201605 Conceição da Barra: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:34Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201704&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123760 B, aceito (tentativa 1/4)
+2026-12-12T10:03:34Z  [21/78] 3201704 Conceição do Castelo: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:35Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201803&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120714 B, aceito (tentativa 1/4)
+2026-12-12T10:03:35Z  [22/78] 3201803 Divino de São Lourenço: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:37Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3201902&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122755 B, aceito (tentativa 1/4)
+2026-12-12T10:03:37Z  [23/78] 3201902 Domingos Martins: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:38Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202009&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117253 B, aceito (tentativa 1/4)
+2026-12-12T10:03:38Z  [24/78] 3202009 Dores do Rio Preto: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:40Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202108&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 113254 B, aceito (tentativa 1/4)
+2026-12-12T10:03:40Z  [25/78] 3202108 Ecoporanga: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:42Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202207&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117218 B, aceito (tentativa 1/4)
+2026-12-12T10:03:42Z  [26/78] 3202207 Fundão: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:43Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202256&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120759 B, aceito (tentativa 1/4)
+2026-12-12T10:03:43Z  [27/78] 3202256 Governador Lindenberg: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:45Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202306&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117307 B, aceito (tentativa 1/4)
+2026-12-12T10:03:45Z  [28/78] 3202306 Guaçuí: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:47Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202405&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122880 B, aceito (tentativa 1/4)
+2026-12-12T10:03:47Z  [29/78] 3202405 Guarapari: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:48Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202454&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 116433 B, aceito (tentativa 1/4)
+2026-12-12T10:03:48Z  [30/78] 3202454 Ibatiba: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:50Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202504&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117917 B, aceito (tentativa 1/4)
+2026-12-12T10:03:50Z  [31/78] 3202504 Ibiraçu: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:51Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202553&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 113947 B, aceito (tentativa 1/4)
+2026-12-12T10:03:51Z  [32/78] 3202553 Ibitirama: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:53Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202603&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115500 B, aceito (tentativa 1/4)
+2026-12-12T10:03:53Z  [33/78] 3202603 Iconha: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:55Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202652&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 112429 B, aceito (tentativa 1/4)
+2026-12-12T10:03:55Z  [34/78] 3202652 Irupi: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:56Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202702&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118464 B, aceito (tentativa 1/4)
+2026-12-12T10:03:56Z  [35/78] 3202702 Itaguaçu: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:58Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202801&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121151 B, aceito (tentativa 1/4)
+2026-12-12T10:03:58Z  [36/78] 3202801 Itapemirim: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:03:59Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3202900&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115866 B, aceito (tentativa 1/4)
+2026-12-12T10:03:59Z  [37/78] 3202900 Itarana: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:01Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203007&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 113914 B, aceito (tentativa 1/4)
+2026-12-12T10:04:01Z  [38/78] 3203007 Iúna: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:03Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203056&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120863 B, aceito (tentativa 1/4)
+2026-12-12T10:04:03Z  [39/78] 3203056 Jaguaré: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:04Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203106&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123146 B, aceito (tentativa 1/4)
+2026-12-12T10:04:04Z  [40/78] 3203106 Jerônimo Monteiro: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:06Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203130&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119674 B, aceito (tentativa 1/4)
+2026-12-12T10:04:06Z  [41/78] 3203130 João Neiva: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:07Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203163&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121794 B, aceito (tentativa 1/4)
+2026-12-12T10:04:07Z  [42/78] 3203163 Laranja da Terra: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:09Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203205&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 125608 B, aceito (tentativa 1/4)
+2026-12-12T10:04:09Z  [43/78] 3203205 Linhares: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:11Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203304&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117823 B, aceito (tentativa 1/4)
+2026-12-12T10:04:11Z  [44/78] 3203304 Mantenópolis: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:12Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203320&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120337 B, aceito (tentativa 1/4)
+2026-12-12T10:04:12Z  [45/78] 3203320 Marataízes: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:14Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203346&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122533 B, aceito (tentativa 1/4)
+2026-12-12T10:04:14Z  [46/78] 3203346 Marechal Floriano: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:15Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203353&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119044 B, aceito (tentativa 1/4)
+2026-12-12T10:04:15Z  [47/78] 3203353 Marilândia: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:17Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203403&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 121268 B, aceito (tentativa 1/4)
+2026-12-12T10:04:17Z  [48/78] 3203403 Mimoso do Sul: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:19Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203502&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119734 B, aceito (tentativa 1/4)
+2026-12-12T10:04:19Z  [49/78] 3203502 Montanha: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:20Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203601&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118242 B, aceito (tentativa 1/4)
+2026-12-12T10:04:20Z  [50/78] 3203601 Mucurici: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:22Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203700&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119251 B, aceito (tentativa 1/4)
+2026-12-12T10:04:22Z  [51/78] 3203700 Muniz Freire: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:23Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203809&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115477 B, aceito (tentativa 1/4)
+2026-12-12T10:04:23Z  [52/78] 3203809 Muqui: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:25Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3203908&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 124191 B, aceito (tentativa 1/4)
+2026-12-12T10:04:25Z  [53/78] 3203908 Nova Venécia: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:26Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204005&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 115653 B, aceito (tentativa 1/4)
+2026-12-12T10:04:26Z  [54/78] 3204005 Pancas: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:28Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204054&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 126015 B, aceito (tentativa 1/4)
+2026-12-12T10:04:28Z  [55/78] 3204054 Pedro Canário: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:29Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204104&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120042 B, aceito (tentativa 1/4)
+2026-12-12T10:04:29Z  [56/78] 3204104 Pinheiros: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:31Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204203&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117299 B, aceito (tentativa 1/4)
+2026-12-12T10:04:31Z  [57/78] 3204203 Piúma: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:33Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204252&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 117563 B, aceito (tentativa 1/4)
+2026-12-12T10:04:33Z  [58/78] 3204252 Ponto Belo: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:34Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204302&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123106 B, aceito (tentativa 1/4)
+2026-12-12T10:04:34Z  [59/78] 3204302 Presidente Kennedy: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:36Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204351&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120298 B, aceito (tentativa 1/4)
+2026-12-12T10:04:36Z  [60/78] 3204351 Rio Bananal: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:37Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204401&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119767 B, aceito (tentativa 1/4)
+2026-12-12T10:04:37Z  [61/78] 3204401 Rio Novo do Sul: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:39Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204500&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118792 B, aceito (tentativa 1/4)
+2026-12-12T10:04:39Z  [62/78] 3204500 Santa Leopoldina: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:40Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204559&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 126749 B, aceito (tentativa 1/4)
+2026-12-12T10:04:40Z  [63/78] 3204559 Santa Maria de Jetibá: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:42Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204609&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122516 B, aceito (tentativa 1/4)
+2026-12-12T10:04:42Z  [64/78] 3204609 Santa Teresa: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:43Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204658&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123115 B, aceito (tentativa 1/4)
+2026-12-12T10:04:43Z  [65/78] 3204658 São Domingos do Norte: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:45Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204708&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 129298 B, aceito (tentativa 1/4)
+2026-12-12T10:04:45Z  [66/78] 3204708 São Gabriel da Palha: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:47Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204807&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 122320 B, aceito (tentativa 1/4)
+2026-12-12T10:04:47Z  [67/78] 3204807 São José do Calçado: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:48Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204906&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 126009 B, aceito (tentativa 1/4)
+2026-12-12T10:04:48Z  [68/78] 3204906 São Mateus: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:50Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3204955&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 123869 B, aceito (tentativa 1/4)
+2026-12-12T10:04:50Z  [69/78] 3204955 São Roque do Canaã: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:51Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205002&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 124072 B, aceito (tentativa 1/4)
+2026-12-12T10:04:51Z  [70/78] 3205002 Serra: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:53Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205010&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120818 B, aceito (tentativa 1/4)
+2026-12-12T10:04:53Z  [71/78] 3205010 Sooretama: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:54Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205036&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118398 B, aceito (tentativa 1/4)
+2026-12-12T10:04:54Z  [72/78] 3205036 Vargem Alta: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:56Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205069&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 127131 B, aceito (tentativa 1/4)
+2026-12-12T10:04:56Z  [73/78] 3205069 Venda Nova do Imigrante: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:58Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205101&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 120928 B, aceito (tentativa 1/4)
+2026-12-12T10:04:58Z  [74/78] 3205101 Viana: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:04:59Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205150&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 118154 B, aceito (tentativa 1/4)
+2026-12-12T10:04:59Z  [75/78] 3205150 Vila Pavão: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:05:01Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205176&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 119821 B, aceito (tentativa 1/4)
+2026-12-12T10:05:01Z  [76/78] 3205176 Vila Valério: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:05:02Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205200&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 126470 B, aceito (tentativa 1/4)
+2026-12-12T10:05:02Z  [77/78] 3205200 Vila Velha: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:05:04Z  GET https://info.dengue.mat.br/api/alertcity?geocode=3205309&disease=dengue&format=csv&ew_start=1&ew_end=53&ey_start=2015&ey_end=2025 -> HTTP 200, 125668 B, aceito (tentativa 1/4)
+2026-12-12T10:05:04Z  [78/78] 3205309 Vitória: 574 linhas, 0 SE ausentes, 0 SE duplicadas, nome confere: sim
+2026-12-12T10:05:04Z  fim do download: 80 arquivos congelados em data/raw/
