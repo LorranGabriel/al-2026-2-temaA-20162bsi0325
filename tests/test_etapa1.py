@@ -173,6 +173,17 @@ def test_canal3(tmp_path):
         e1.conferir_canal3(anual, reg)
 
 
+# [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Canal 3 pelo total estadual
+def test_anual_estado_soma_os_municipios():
+    series = _series_falsas()
+    es = e1.anual_estado(series)
+    assert es["ano"].tolist() == [2015]
+    assert es["municipios"].tolist() == [2]
+    assert es["casos_notificados_api"].tolist() == [160]  # 2 municípios x 80
+    assert es["casos_provaveis_api"].tolist() == [80]
+# [/IA]
+
+
 def test_fracao_nivel_alto_ignora_semanas_sem_nivel():
     s = comum.montar_serie([_linha(201501, "3"), _linha(201502, "1"), _linha(201503, "")], SERRA, "Serra")
     f = e1.fracao_nivel_alto({SERRA: s})
@@ -193,7 +204,7 @@ def test_etapa1_aprova_todas_as_verificacoes_e_e_reprodutivel(tmp_path):
     soma = aud[[f"semanas_nivel_{k}" for k in comum.NIVEIS]].sum(axis=1) + aud["semanas_sem_nivel"]
     assert (soma == aud["semanas_observadas"]).all()
     arquivos = sorted(p.relative_to(tmp_path / "r1") for p in (tmp_path / "r1").rglob("*") if p.is_file())
-    assert len(arquivos) == 15
+    assert len(arquivos) == 16  # [IA] 2026-12-15: + e1_canal3_es_anual.csv
     for rel in arquivos:
         assert (tmp_path / "r1" / rel).read_bytes() == (tmp_path / "r2" / rel).read_bytes(), rel
 # [/IA]

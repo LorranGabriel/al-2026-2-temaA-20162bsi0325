@@ -1,21 +1,21 @@
 geocode,municipio,SE,data_iniSE,nivel_pagina,data_consulta,observacao
-3205002,Serra,201515,2015-04-12,,,
-3205002,Serra,201546,2015-11-15,,,
-3205002,Serra,201650,2016-12-11,,,
-3205002,Serra,201848,2018-11-25,,,
-3205002,Serra,201852,2018-12-23,,,
-3205002,Serra,201904,2019-01-20,,,
-3205002,Serra,202007,2020-02-09,,,
-3205002,Serra,202151,2021-12-19,,,
-3205002,Serra,202204,2022-01-23,,,
-3205002,Serra,202413,2024-03-24,,,
-3205309,Vitória,201616,2016-04-17,,,
-3205309,Vitória,201642,2016-10-16,,,
-3205309,Vitória,201806,2018-02-04,,,
-3205309,Vitória,201813,2018-03-25,,,
-3205309,Vitória,202133,2021-08-15,,,
-3205309,Vitória,202151,2021-12-19,,,
-3205309,Vitória,202249,2022-12-04,,,
-3205309,Vitória,202315,2023-04-09,,,
-3205309,Vitória,202503,2025-01-12,,,
-3205309,Vitória,202528,2025-07-06,,,
+3205002,Serra,201515,2015-04-12,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201515 (linha da SE na tabela de dengue)
+3205002,Serra,201546,2015-11-15,3,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201546 (linha da SE na tabela de dengue)
+3205002,Serra,201650,2016-12-11,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201650 (linha da SE na tabela de dengue)
+3205002,Serra,201848,2018-11-25,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201848 (linha da SE na tabela de dengue)
+3205002,Serra,201852,2018-12-23,3,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201852 (linha da SE na tabela de dengue)
+3205002,Serra,201904,2019-01-20,4,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/201904 (linha da SE na tabela de dengue)
+3205002,Serra,202007,2020-02-09,4,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/202007 (linha da SE na tabela de dengue)
+3205002,Serra,202151,2021-12-19,1,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/202151 (linha da SE na tabela de dengue)
+3205002,Serra,202204,2022-01-23,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/202204 (linha da SE na tabela de dengue)
+3205002,Serra,202413,2024-03-24,4,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205002/202413 (linha da SE na tabela de dengue)
+3205309,Vitória,201616,2016-04-17,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/201616 (linha da SE na tabela de dengue)
+3205309,Vitória,201642,2016-10-16,1,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/201642 (linha da SE na tabela de dengue)
+3205309,Vitória,201806,2018-02-04,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/201806 (linha da SE na tabela de dengue)
+3205309,Vitória,201813,2018-03-25,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/201813 (linha da SE na tabela de dengue)
+3205309,Vitória,202133,2021-08-15,1,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202133 (linha da SE na tabela de dengue)
+3205309,Vitória,202151,2021-12-19,1,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202151 (linha da SE na tabela de dengue)
+3205309,Vitória,202249,2022-12-04,2,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202249 (linha da SE na tabela de dengue)
+3205309,Vitória,202315,2023-04-09,4,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202315 (linha da SE na tabela de dengue)
+3205309,Vitória,202503,2025-01-12,4,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202503 (linha da SE na tabela de dengue)
+3205309,Vitória,202528,2025-07-06,1,2026-12-15,conferido visualmente pelo autor no relatorio semanal https://info.dengue.mat.br/report/ES/3205309/202528 (linha da SE na tabela de dengue)

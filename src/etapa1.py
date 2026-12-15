@@ -15,8 +15,10 @@ Saídas:
 * ``results/tabelas/e1_canal2_sorteio.csv`` e ``e1_canal2_conferencia.csv`` —
   10 semanas sorteadas (``default_rng(2026)``) por município e a comparação
   com o nível lido na página do InfoDengue (Canal 2);
-* ``results/tabelas/e1_canal3_serra_anual.csv`` e ``e1_canal3_conferencia.csv``
-  — totais anuais de Serra na API e a comparação com o boletim da Sesa (Canal 3);
+* ``results/tabelas/e1_canal3_serra_anual.csv``, ``e1_canal3_es_anual.csv`` e
+  ``e1_canal3_conferencia.csv`` — totais anuais de Serra e do estado (soma dos
+  78 municípios) na API e a comparação do total estadual com os boletins de fim
+  de ano da Sesa (Canal 3; os boletins não trazem o total anual por município);
 * ``results/tabelas/e1_fracao_nivel_ge3.csv`` — fração de semanas com nível
   >= 3 por município e ano (dados do mapa de calor);
 * ``results/tabelas/e1_versoes_modelo.csv`` e ``e1_nivel_x_indicadores.csv``
@@ -250,8 +252,25 @@ def anual(serie: comum.Serie) -> pd.DataFrame:
     }).reset_index()
 
 
+# [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Canal 3 pelo total estadual
+def anual_estado(series: Mapping[int, comum.Serie]) -> pd.DataFrame:
+    """Totais anuais do Espírito Santo: soma de ``anual`` sobre todos os municípios.
+
+    Os boletins de fim de ano da Sesa dão o total anual só para o estado; por
+    município, apenas a incidência das quatro últimas semanas.
+    """
+    por_mun = pd.concat([anual(s) for s in series.values()], ignore_index=True)
+    g = por_mun.groupby("ano")
+    return pd.DataFrame({
+        "municipios": g["geocode"].nunique(),
+        "casos_notificados_api": g["casos_notificados_api"].sum(min_count=1),
+        "casos_provaveis_api": g["casos_provaveis_api"].sum(min_count=1),
+    }).reset_index()
+# [/IA]
+
+
 def conferir_canal3(anual_serra: pd.DataFrame, registro: Path) -> pd.DataFrame:
-    """Compara os totais anuais da API com os do boletim da Sesa registrados pelo autor."""
+    """Compara os totais anuais da API (do estado, em ``run``) com os do boletim da Sesa."""
     colunas = ["ano", "casos_notificados_api", "casos_provaveis_api", "total_boletim", "definicao_boletim",
                "razao_notificados_boletim", "razao_provaveis_boletim", "documento", "url", "pagina_ou_tabela",
                "data_consulta", "observacao", "situacao"]
@@ -437,7 +456,9 @@ def main(destino: Path = comum.DIR_RESULTS, conferencia: Path = comum.DIR_CONFER
     _csv(canal2, tabelas / "e1_canal2_conferencia.csv")
     anual_serra = anual(series[comum.GEOCODE_SERRA])
     _csv(anual_serra, tabelas / "e1_canal3_serra_anual.csv")
-    canal3 = conferir_canal3(anual_serra, conferencia / "canal3_sesa.csv")
+    anual_es = anual_estado(series)
+    _csv(anual_es, tabelas / "e1_canal3_es_anual.csv")
+    canal3 = conferir_canal3(anual_es, conferencia / "canal3_sesa.csv")
     _csv(canal3, tabelas / "e1_canal3_conferencia.csv")
 
     fracoes = fracao_nivel_alto(series)
