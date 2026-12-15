@@ -21,15 +21,15 @@
 % Rascunho (13/12/2026). Os números de contexto vêm das Seções 1 e 2 do enunciado, que os
 % atribui às fontes [1]–[4] e [6]; cada um precisa ser lido no original antes da entrega.
 A dengue é um problema de saúde pública atual no Brasil, com forte componente sazonal e
-territorial. Em 2024, o país viveu a maior epidemia de sua história: até 31 de dezembro
-daquele ano, o painel de monitoramento do Ministério da Saúde registrava cerca de 6,6 milhões
+territorial. Em 2024, o país registrou o maior número de mortes por dengue desde o início da série
+histórica, em 2000: até 31 de dezembro daquele ano, o painel de monitoramento do Ministério da Saúde registrava cerca de 6,6 milhões
 de casos prováveis e 6.004 óbitos confirmados, com outros 946 em investigação; o recorde
 anterior de óbitos, de 2023, era de 1.179 \cite{stucaluc2024}. Em 26 de novembro de 2025, a
 Agência Nacional de Vigilância Sanitária (Anvisa) aprovou a vacina Butantan-DV, de dose única,
 para pessoas de 12 a 59 anos, com eficácia global de 74,7\% contra dengue sintomática nos
-ensaios clínicos \cite{fapesp2025}; o registro foi publicado no Diário Oficial da União em 8
-de dezembro de 2025, com oferta exclusiva pelo Sistema Único de Saúde (SUS) a partir de 2026
-\cite{tnh12025}\conferir{números e datas deste parágrafo nas três fontes}. Esses números medem
+ensaios clínicos \cite{fapesp2025,tnh12025}; o registro foi publicado no Diário Oficial da
+União em 8 de dezembro de 2025, e o Ministério da Saúde pretende aplicar a vacina
+gratuitamente pelo Sistema Único de Saúde (SUS) a partir de 2026 \cite{tnh12025}. Esses números medem
 coisas diferentes -- notificações não descartadas, óbitos confirmados até uma data e eficácia
 em ensaio clínico -- e não são comparáveis entre si.
 
@@ -37,9 +37,11 @@ A vigilância epidemiológica não trabalha apenas com contagens de casos. O Inf
 desenvolvido por pesquisadores da Fundação Oswaldo Cruz (Fiocruz) e da Fundação Getulio
 Vargas (FGV), publica semanalmente, para cada município brasileiro, um \emph{nível de alerta}
 de 1 a 4, associado às cores verde, amarelo, laranja e vermelho
-\cite{codeco2016,infodengue_apidoc}. O nível é a saída de um modelo: resulta de regras que
-combinam clima, número de reprodução e incidência, e essas regras e as versões do modelo podem
-mudar ao longo dos anos \cite{codeco2016}\conferir{descrição das regras e das versões}. No
+\cite[p.~4]{codeco2016}. O nível é a saída de um modelo: na versão original, desenvolvida
+para a cidade do Rio de Janeiro, resulta de regras que combinam temperatura mínima, menções à
+dengue em redes sociais, número de reprodução e incidência \cite[p.~12]{codeco2016}, e os
+dados atuais trazem um campo de versão do modelo que muda ao longo dos anos
+\cite{infodengue_api} (Seção~\ref{sec:e1}). No
 Espírito Santo (ES), a Secretaria de Estado da Saúde (Sesa) encerrou, em 8 de janeiro de 2026,
 a publicação semanal de boletins de arboviroses em PDF, substituídos por um painel interativo
 \cite{es2026boletins}.

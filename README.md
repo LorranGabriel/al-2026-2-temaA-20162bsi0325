@@ -137,18 +137,20 @@ Os registros ficam em `data/conferencia/` (entradas do trabalho;
 `python -m src.etapa1 --criar-modelos-conferencia`, que nunca sobrescreve.
 
 - **Canal 2** (`data/conferencia/canal2_infodengue.csv`): 10 semanas por
-  município sorteadas com `default_rng(2026)`. Para cada linha, abrir
-  `https://info.dengue.mat.br/alerta/<geocode>/dengue`, localizar no gráfico
-  a semana que começa em `data_iniSE` e anotar a cor do alerta como
-  `nivel_pagina` (1 verde, 2 amarelo, 3 laranja, 4 vermelho), com
+  município sorteadas com `default_rng(2026)`. Para cada linha, abrir o
+  relatório semanal `https://info.dengue.mat.br/report/ES/<geocode>/<SE>`
+  e anotar o nível da linha da própria SE na tabela "Situação da Dengue"
+  como `nivel_pagina` (1 verde, 2 amarelo, 3 laranja, 4 vermelho), com
   `data_consulta` e `observacao`. O modelo não mostra o nível congelado
   (conferência às cegas); a comparação sai em
   `results/tabelas/e1_canal2_conferencia.csv`.
-- **Canal 3** (`data/conferencia/canal3_sesa.csv`): escolher um ano,
-  localizar o boletim de fechamento da Sesa e anotar o total de Serra
+- **Canal 3** (`data/conferencia/canal3_sesa.csv`): os boletins de fim de
+  ano da Sesa trazem o total anual só para o estado (por município, apenas a
+  incidência das 4 últimas semanas). Para cada ano, anotar o total do ES
   (`total_boletim`, inteiro), a definição usada (notificados, prováveis,
   confirmados), documento, URL, página ou tabela e data de consulta. A
-  comparação com os totais da API sai em
+  comparação com a soma dos 78 municípios na API
+  (`results/tabelas/e1_canal3_es_anual.csv`) sai em
   `results/tabelas/e1_canal3_conferencia.csv`.
 
 Enquanto não preenchidas, as tabelas de conferência saem com `pendente`.
@@ -187,7 +189,7 @@ Preenchida a cada etapa implementada.
 | E1: sequência de níveis de Serra (figura) | `results/figuras/e1_serra_niveis.pdf` | `src/etapa1.py` |
 | E1: mapa de calor município × ano, fração de semanas com nível ≥ 3 (figura e dados) | `results/figuras/e1_mapa_calor_nivel_ge3.pdf`, `results/tabelas/e1_fracao_nivel_ge3.csv` | `src/etapa1.py` |
 | E1: conferência com o Canal 2 (10 semanas sorteadas) | `results/tabelas/e1_canal2_sorteio.csv`, `results/tabelas/e1_canal2_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal2_infodengue.csv` |
-| E1: conferência com o Canal 3 (boletim da Sesa) | `results/tabelas/e1_canal3_serra_anual.csv`, `results/tabelas/e1_canal3_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal3_sesa.csv` |
+| E1: conferência com o Canal 3 (boletim da Sesa) | `results/tabelas/e1_canal3_serra_anual.csv`, `results/tabelas/e1_canal3_es_anual.csv`, `results/tabelas/e1_canal3_conferencia.csv` | `src/etapa1.py` + `data/conferencia/canal3_sesa.csv` |
 | E1: versões do modelo e nível × indicadores (interpretação) | `results/tabelas/e1_versoes_modelo.csv`, `results/tabelas/e1_nivel_x_indicadores.csv` | `src/etapa1.py` |
 | E1: verificações obrigatórias | `results/tabelas/verificacao_e1.csv`, `results/tabelas/e1_duplicatas_descartadas.csv` | `src/etapa1.py` |
 | E2: C, P̂, erros-padrão, limite superior para contagem zero e P̂ com α = 0,5 (Serra, Vitória, ES) | `results/tabelas/e2_matrizes.csv` | `src/etapa2.py` |

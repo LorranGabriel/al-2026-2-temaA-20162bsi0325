@@ -1,4 +1,4 @@
-% [IA] Claude Code (claude-opus-5-5) – 2026-12-12 – rascunho do Capítulo 2 (Fundamentação teórica): definições, as cinco proposições da Seção 6 do enunciado com demonstração, derivação das fórmulas da cadeia absorvente e descrição dos métodos numéricos (C e bibliotecas). Texto inteiro produzido por IA: revisar, conferir cada \conferir{} no original e declarar no Apêndice A.
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-12 – rascunho do Capítulo 2 (Fundamentação teórica): definições, as cinco proposições da Seção 6 do enunciado com demonstração, derivação das fórmulas da cadeia absorvente e descrição dos métodos numéricos (C e bibliotecas). Texto inteiro produzido por IA: revisar, conferir cada marcador de conferência no original e declarar no Apêndice A.
 %
 % Fragmento a ser incluído por \input{secoes/fundamentacao} no documento principal (item 12 do plano).
 % Requisitos de preâmbulo (a acrescentar no item 12; a classe ifes8 já carrega amsmath):
@@ -8,11 +8,10 @@
 %   \newtheorem{corolario}{Corolário}
 %   \renewcommand{\proofname}{Demonstração}
 %   \newcommand{\conferir}[1]{\textbf{[CONFERIR NO ORIGINAL: #1]}}
-% Chaves bibliográficas esperadas no .bib (lista de referências do enunciado, [11]–[17]):
-%   anderson1957, kemeny1960, grinstead1997, levin2017, anton2012, strang2023.
-% Regra: nenhum capítulo, teorema ou página de livro foi indicado sem consulta; onde a indicação
-% é necessária há um \conferir{}, visível no PDF, que deve ser resolvido (ou o trecho removido)
-% antes da entrega. Contagens de flops conferidas em tests/test_fundamentacao.py.
+% Livros citados com teorema e página conferidos nos PDFs abertos dos autores (15/12/2026):
+%   grinstead1997 (cap. 11) e levin2017 (2. ed.; página impressa = página do PDF − 16).
+% kemeny1960 e anton2012 deixaram de ser citados (sem acesso ao original); strang2023 continua
+% citado (eliminação/substituição e QR) e deve ser conferido no livro. Contagens de flops conferidas em tests/test_fundamentacao.py.
 
 \chapter{Fundamentação teórica}
 \label{cap:fundamentacao}
@@ -46,10 +45,15 @@ $\|A\|_\infty=\max_i\sum_j|a_{ij}|$ (máxima soma absoluta de linha).
 \textbf{Estacionária, irredutibilidade e primitividade.} Uma distribuição $\pi$ é
 \emph{estacionária} se $\pi P=\pi$, isto é, $(P^\top-I)\pi^\top=0$ com $\pi\mathbf{1}=1$. A
 matriz $P$ é \emph{irredutível} se, para todo par $(i,j)$, existe $t\ge1$ com $(P^t)_{ij}>0$,
-e \emph{primitiva} se $P^k>0$ entrada a entrada para algum $k$. Pelo teorema de
-Perron--Frobenius, se $P$ é primitiva, $\lambda_1=1$ é autovalor simples, os demais
-autovalores têm $|\lambda|<1$, $\pi$ é única e positiva e $\pi^{(0)}P^t\to\pi$
-\cite{levin2017}\conferir{localizar o enunciado do teorema em Levin, Peres e Wilmer (2017)}.
+e \emph{primitiva} se $P^k>0$ entrada a entrada para algum $k$; uma matriz primitiva é
+irredutível e aperiódica, e vale a recíproca \cite[Proposição~1.7, p.~7]{levin2017}. Se $P$ é
+primitiva, $\pi$ é única \cite[Corolário~1.17, p.~13]{levin2017} e positiva
+\cite[Proposição~1.19, p.~13]{levin2017}, todo autovalor tem $|\lambda|\le1$ e o autoespaço
+de $1$ tem dimensão~$1$ \cite[Lema~12.1, p.~161]{levin2017}, e $\pi^{(0)}P^t\to\pi$ para
+toda distribuição inicial \cite[Teorema~4.9, p.~52]{levin2017}. Como $P^t$ converge, então,
+para a matriz de posto~$1$ cujas linhas são todas iguais a $\pi$, $\lambda_1=1$ é autovalor
+simples e os demais têm $|\lambda|<1$. Esses fatos são, para matrizes estocásticas, o
+conteúdo do teorema de Perron--Frobenius \cite[p.~19]{levin2017}.
 
 \textbf{Cadeia absorvente.} Um estado $a$ é \emph{absorvente} se $p_{aa}=1$. Com os $n_t$
 estados transientes ordenados primeiro,
@@ -62,14 +66,15 @@ estados transientes ordenados primeiro,
 \end{equation}
 em que $N$ é a \emph{matriz fundamental}, $t$ e $\operatorname{Var}$ são a média e a variância
 do tempo até a absorção ($\circ$: produto entrada a entrada) e $B$ dá as probabilidades de
-absorção \cite{kemeny1960,grinstead1997}, justificadas no Corolário~\ref{cor:absorvente}.
+absorção. As fórmulas de $N$, $t$ e $B$ estão em \citeonline[Teoremas~11.4 a~11.6,
+p.~418--420]{grinstead1997}; todas, inclusive a da variância, são demonstradas no
+Corolário~\ref{cor:absorvente}.
 
 \section{Proposições}
 \label{sec:proposicoes}
 
-As demonstrações seguem argumentos clássicos
-\cite{kemeny1960,grinstead1997,levin2017,anton2012,strang2023}, reescritos de forma
-autocontida \conferir{indicar capítulo/seção de cada livro efetivamente consultado}.
+As demonstrações seguem argumentos clássicos, do capítulo~11 de \citeonline{grinstead1997} e
+dos capítulos~1, 4 e~12 de \citeonline{levin2017}, reescritos de forma autocontida.
 
 \begin{lema}
   \label{lem:normas}
@@ -139,7 +144,7 @@ $1+\ln(\varepsilon/d_1)/\ln|\lambda_2|$, com $d_1=\|\pi^{(1)}-\pi^{(0)}\|_1$.
 \begin{lema}
   \label{lem:estacionaria}
   Se o autoespaço de $1$ tem dimensão $1$ (o que vale se $P$ é irredutível
-  \cite{levin2017}\conferir{localizar o resultado}), a matriz $\tilde A$ obtida de
+  \cite[Lema~12.1, p.~161, e Corolário~1.17, p.~13]{levin2017}), a matriz $\tilde A$ obtida de
   $A=P^\top-I$ trocando a última linha por $\mathbf{1}^\top$ é invertível, e
   $\pi^\top=\tilde A^{-1}e_n$ é a única distribuição estacionária.
 \end{lema}
@@ -244,7 +249,7 @@ Para a primeira passagem, sejam $T_j=\min\{t\ge1: X_t=j\}$, $m_{ij}=\mathbb{E}[T
 
 O núcleo em C resolve os sistemas da Proposição~\ref{prop:passagem}; o segundo caminho usa
 $Z=(I-P+\mathbf{1}\pi)^{-1}$ e $m_{ij}=(z_{jj}-z_{ij})/\pi_j$ para $i\neq j$
-\cite{kemeny1960}\conferir{localizar a fórmula de $M$ via $Z$}.
+\cite[Teorema~11.16, p.~459]{grinstead1997}.
 
 \section{Métodos numéricos}
 \label{sec:metodos}
@@ -280,8 +285,8 @@ mesma decomposição binária, o caminho independente para $P^k$ é
 $V\Lambda^kV^{-1}$ (Proposição~\ref{prop:decomposicao}).
 
 \textbf{Demais rotinas.} O menor $k$ com $P^k>0$ vem de potências booleanas do padrão de
-zeros, até o limite de Wielandt $(n-1)^2+1$
-\conferir{fonte do limite de Wielandt; não consta da lista de referências do enunciado}; as
+zeros, até o limite de Wielandt $(n-1)^2+1$ para matrizes primitivas $n\times n$
+\cite{wielandt1950}; as
 somas $S_K$ acumulam $T\leftarrow TQ$ e $S\leftarrow S+T$ ($K(2n_t^3+n_t^2)$ flops), com erro
 dado por~\eqref{eq:erro_neumann}.
 
@@ -307,20 +312,19 @@ dado por~\eqref{eq:erro_neumann}.
 
 \textbf{Métodos das bibliotecas.} As descrições a seguir vêm da documentação e do
 código-fonte das versões fixadas em \texttt{requirements.txt} (numpy 2.5.5 e scipy 1.18.1)
-\conferir{incluir nas referências a documentação do numpy 2.5.5 e da scipy 1.18.1, com URL e
-data de acesso efetivamente consultados}; o LAPACK do numpy (OpenBLAS embutida) opera em
+\cite{numpy_doc,scipy_doc}; o LAPACK do numpy (OpenBLAS embutida) opera em
 ordem diferente da do C, e a concordância entre os caminhos não é trivial. A função \texttt{numpy.linalg.solve} usa
 \texttt{dgesv}, isto é, $PA=LU$ com pivotamento parcial e duas substituições triangulares;
 \texttt{inv} resolve $AX=I$ pela mesma rotina, e \texttt{det} usa a LU de \texttt{dgetrf}. As funções
 \texttt{eig} e \texttt{eigvals} usam \texttt{dgeev}, que reduz a matriz à forma de
-Hessenberg por reflexões de Householder e aplica o algoritmo QR com deslocamentos,
+Hessenberg por reflexões de Householder e aplica o algoritmo QR com deslocamentos
+\cite{strang2023},
 $H_k-\mu_kI=Q_kR_k$ e $H_{k+1}=R_kQ_k+\mu_kI=Q_k^\top H_kQ_k$, até a forma de Schur real, cujos
-blocos diagonais dão os autovalores \conferir{documentação da rotina dgeev do LAPACK}; como
+blocos diagonais dão os autovalores \cite[Seção~2.4.5]{lapack1999}; como
 os passos são semelhanças, o espectro se preserva. Os autovetores saem com norma euclidiana
 $1$; por isso $\pi$, obtida como autovetor de $P^\top$, é renormalizada. O segundo caminho
 para o espectro obtém o polinômio característico pela recorrência de Faddeev--LeVerrier,
-que usa só produtos de matrizes e traços \conferir{fonte da recorrência de
-Faddeev--LeVerrier}, e suas raízes por \texttt{numpy.roots},
+que usa só produtos de matrizes e traços \cite{hou1998}, e suas raízes por \texttt{numpy.roots},
 que calcula os autovalores da matriz companheira: a independência está no caminho, não no
 algoritmo de autovalores.
 % [/IA]

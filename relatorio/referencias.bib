@@ -7,7 +7,7 @@
 %%% Regras (Seção 10 do enunciado):
 %%%   - só cite o que foi consultado no original; cada entrada citada aparece na lista;
 %%%   - "Acesso em" deve ser a data da SUA consulta (a data de 10 nov. 2026 do enunciado é
-%%%     a do professor); por isso Urlaccessdate está com \pendente, exceto no IBGE;
+%%%     a do professor); consultas do autor em 12 e 15 dez. 2026;
 %%%   - entradas não citadas no texto não aparecem no PDF (não é preciso apagá-las).
 %%% Gênero de cada fonte (exigido na Discussão): ver o campo "genero" nos comentários.
 
@@ -20,7 +20,7 @@
   Month         = {31 dez.},
   Year          = {2024},
   Url           = {https://sbtnews.sbt.com.br/noticia/saude/brasil-encerra-2024-com-recorde-de-6-mil-mortes-por-dengue},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [2] gênero: revista de divulgação científica (aprovação, faixa etária e eficácia da vacina).
@@ -30,7 +30,7 @@
   Month         = {nov.},
   Year          = {2025},
   Url           = {https://revistapesquisa.fapesp.br/anvisa-aprova-vacina-do-butantan-contra-a-dengue/},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [3] gênero: jornalística datada (registro no DOU e planos de oferta pelo SUS).
@@ -40,7 +40,7 @@
   Month         = {8 dez.},
   Year          = {2025},
   Url           = {https://www.tnh1.com.br/noticia/nid/anvisa-publica-registro-da-vacina-contra-a-dengue-do-butantan/},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 %%% ---------------------------------------------------------------- Institucionais
@@ -52,7 +52,7 @@
   Month         = {8 jan.},
   Year          = {2026},
   Url           = {https://www.es.gov.br/Noticia/saude-encerra-publicacoes-dos-boletins-epidemiologicos-das-arboviroses-nesta-quinta-feira-08},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [5] gênero: institucional (repositório de boletins epidemiológicos; Canal 3).
@@ -60,32 +60,35 @@
 %     na ABNT NBR 6023 como registrar documento sem data e preencher o campo Year.
 %     Citação no texto: o rótulo repete o autor inteiro, "(ESPÍRITO SANTO (Estado).
 %     Secretaria da Saúde, ...)"; ajustar se preferir outra forma admitida pela norma.
+% Ano: a página não tem data; registra-se a data certa não indicada, entre colchetes (ABNT NBR
+%     6023:2018, 8.6.1.3): o repositório foi consultado em 2026 e o último boletim é de 8 jan. 2026.
 @Misc{sesa_boletins,
   Author        = {{ESPÍRITO SANTO (Estado). Secretaria da Saúde}},
   Title         = {Arboviroses -- boletins},
-  Year          = {\pendente{ano}},
+  Year          = {{[}2026{]}},
   Url           = {https://mosquito.saude.es.gov.br/boletins},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {15 dez. 2026}
 }
 
 % IBGE, API de localidades (municípios do ES). Consulta registrada em data/MANIFEST.txt.
-% Ano de publicação não informado na resposta da API: \pendente.
+% Ano: a API não tem data de publicação; [2026] é o ano da versão consultada (NBR 6023, 8.6.1.3).
 @Misc{ibge_localidades,
   Author        = {{INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA}},
   Title         = {{API} de localidades: municípios do {E}spírito {S}anto},
-  Year          = {\pendente{ano}},
+  Year          = {{[}2026{]}},
   Url           = {https://servicodados.ibge.gov.br/api/v1/localidades/estados/32/municipios},
   Urlaccessdate = {12 dez. 2026}
 }
 
 % IBGE, Censo Demográfico 2022, tabela 4709, variável 93 ("População residente", em
 % "Pessoas", conforme a resposta congelada). Consulta registrada em data/MANIFEST.txt.
+% Ano: resultados de população do Censo 2022 divulgados pelo IBGE em 2023 (tabela SIDRA 4709).
 @Misc{ibge_censo2022,
   Author        = {{INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA}},
   Title         = {Censo Demográfico 2022: tabela 4709, população residente
                    dos municípios do {E}spírito {S}anto},
   Howpublished  = {API de agregados do IBGE},
-  Year          = {\pendente{ano}},
+  Year          = {2023},
   Url           = {https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[32]]},
   Urlaccessdate = {12 dez. 2026}
 }
@@ -94,53 +97,50 @@
 % [6] gênero: científica (preprint) sobre o InfoDengue; regras dos níveis de alerta.
 %     O enunciado informa só o primeiro autor ("et al."); conferir os autores no original.
 @Article{codeco2016,
-  Author        = {Codeço, C. T. and others},
+  Author        = {{CODEÇO}, C. T. and others},
   Title         = {{InfoDengue}: a nowcasting system for the surveillance of dengue fever
                    transmission},
   Journal       = {bioRxiv},
   Year          = {2016},
   Url           = {https://doi.org/10.1101/046193},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [7] gênero: documentação técnica (Canal 1). Os dados foram baixados da API alertcity
 %     em 12 dez. 2026 (data/MANIFEST.txt); a data abaixo é a da consulta a esta página.
+% Ano: página sem data; [2026] é o ano da versão consultada. O modelo da página no repositório
+%     AlertaDengue/AlertaDengue (GitHub) foi alterado pela última vez em 17 jul. 2026.
 @Misc{infodengue_api,
   Author        = {{INFODENGUE}},
   Title         = {{API}},
-  Year          = {\pendente{ano}},
+  Year          = {{[}2026{]}},
   Url           = {https://info.dengue.mat.br/services/api},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [8] gênero: documentação técnica (formato das consultas alertcity; Canal 1).
 %     Tutorial em Python citado no enunciado: https://info.dengue.mat.br/tutorial_api_python/
+% Ano: página sem data; [2026] como em infodengue_api (última alteração em 17 jul. 2026).
 @Misc{infodengue_apidoc,
   Author        = {{INFODENGUE}},
   Title         = {{API} -- documentação},
-  Year          = {\pendente{ano}},
+  Year          = {{[}2026{]}},
   Url           = {https://info.dengue.mat.br/services/api/doc},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [9] gênero: painel de dados (relatórios municipais; Canal 2).
+% Ano: página sem data, gerada com os dados mais recentes; [2026] é o ano da versão consultada.
 @Misc{infodengue_relatorios,
   Author        = {{INFODENGUE}},
   Title         = {Relatórios de cidades -- {E}spírito {S}anto},
-  Year          = {\pendente{ano}},
+  Year          = {{[}2026{]}},
   Url           = {https://info.dengue.mat.br/report/ES/city},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {15 dez. 2026}
 }
 
-% [10] gênero: painel de dados (página de Serra; Canal 2). Para Vitória, acrescentar a
-%      entrada equivalente somente depois de consultar a página do município.
-@Misc{infodengue_serra,
-  Author        = {{INFODENGUE}},
-  Title         = {Alerta de dengue -- {S}erra ({ES})},
-  Year          = {\pendente{ano}},
-  Url           = {https://info.dengue.mat.br/alerta/3205002/dengue},
-  Urlaccessdate = {\pendente{data}}
-}
+% [10] (removida em 15/12/2026: a conferência do Canal 2 usou os relatórios semanais
+%      report/ES/<geocode>/<SE>, cobertos por infodengue_relatorios, e não a página /alerta/.)
 
 %%% ---------------------------------------------------------------- Matemática e estatística
 % [11] gênero: científica (artigo).
@@ -153,7 +153,7 @@
   Pages         = {89--110},
   Year          = {1957},
   Url           = {https://doi.org/10.1214/aoms/1177707039},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [12] gênero: livro (Álgebra Linear / cadeias de Markov).
@@ -175,7 +175,7 @@
   Address       = {Providence},
   Year          = {1997},
   Url           = {https://math.dartmouth.edu/~prob/prob/prob.pdf},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }
 
 % [14] gênero: livro (convergência e papel do espectro).
@@ -219,6 +219,68 @@
   Year          = {2023}
 }
 
+%%% ---------------------------------------------------------------- Fora da lista do enunciado
+% Incluídas em 15/12/2026 por decisão do autor (grupo C dos \conferir da Fundamentação).
+% Metadados dos artigos e do livro conferidos no Crossref; URLs da documentação conferidas.
+% gênero: científica (artigo original da cota de Wielandt para matrizes primitivas).
+@Article{wielandt1950,
+  Author        = {Wielandt, H.},
+  Title         = {Unzerlegbare, nicht negative {M}atrizen},
+  Journal       = {Mathematische Zeitschrift},
+  Volume        = {52},
+  Number        = {1},
+  Pages         = {642--648},
+  Year          = {1950},
+  Url           = {https://doi.org/10.1007/BF02230720},
+  Urlaccessdate = {15 dez. 2026}
+}
+
+% gênero: científica (artigo; recorrência de Leverrier--Faddeev).
+@Article{hou1998,
+  Author        = {Hou, S.-H.},
+  Title         = {A simple proof of the {L}everrier--{F}addeev characteristic polynomial
+                   algorithm},
+  Journal       = {SIAM Review},
+  Volume        = {40},
+  Number        = {3},
+  Pages         = {706--709},
+  Year          = {1998},
+  Url           = {https://doi.org/10.1137/S003614459732076X},
+  Urlaccessdate = {15 dez. 2026}
+}
+
+% gênero: técnica (manual do LAPACK; Seção 2.4.5, problemas de autovalores não simétricos).
+@Book{lapack1999,
+  Author        = {Anderson, E. and others},
+  Title         = {{LAPACK} users' guide},
+  Edition       = {3},
+  Publisher     = {SIAM},
+  Address       = {Philadelphia},
+  Year          = {1999},
+  Url           = {https://www.netlib.org/lapack/lug/},
+  Urlaccessdate = {15 dez. 2026}
+}
+
+% gênero: técnica (documentação da versão fixada em requirements.txt; numpy 2.5.0 publicado no
+%     PyPI em 21 jun. 2026; rodapé: © 2008-2026).
+@Misc{numpy_doc,
+  Author        = {{NUMPY DEVELOPERS}},
+  Title         = {{NumPy} v2.5 manual: linear algebra (numpy.linalg)},
+  Year          = {2026},
+  Url           = {https://numpy.org/doc/2.5/reference/routines.linalg.html},
+  Urlaccessdate = {15 dez. 2026}
+}
+
+% gênero: técnica (documentação da série 1.18, que inclui a versão 1.18.1 fixada; scipy 1.18.0
+%     publicado no PyPI em 19 jun. 2026).
+@Misc{scipy_doc,
+  Author        = {{SCIPY DEVELOPERS}},
+  Title         = {{SciPy} v1.18.0 manual},
+  Year          = {2026},
+  Url           = {https://docs.scipy.org/doc/scipy-1.18.0/},
+  Urlaccessdate = {15 dez. 2026}
+}
+
 %%% ---------------------------------------------------------------- Template
 % [18] gênero: template LaTeX (normas do Ifes, 8. ed., 2017).
 @Misc{andrade2021,
@@ -227,5 +289,5 @@
   Howpublished  = {Overleaf},
   Year          = {2021},
   Url           = {https://www.overleaf.com/latex/templates/trabalhos-academicos-do-ifes-v20210901/chfmxkwfmmdf},
-  Urlaccessdate = {\pendente{data}}
+  Urlaccessdate = {12 dez. 2026}
 }

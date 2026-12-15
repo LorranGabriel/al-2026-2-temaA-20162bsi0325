@@ -77,8 +77,8 @@ Canal 2 (Seção~\ref{sec:conferencia}).
 \end{figure}
 
 % Linhas geradas de results/tabelas/e1_canal2_conferencia.csv (em ordem de SE).
-% A coluna "Página" sai de data/conferencia/canal2_infodengue.csv, ainda não preenchido:
-% depois de preencher e rodar run_all.py, trocar cada \textbf{?} pelo nivel_pagina do CSV.
+% A coluna "Página" é o nivel_pagina de data/conferencia/canal2_infodengue.csv (lido em
+% 15/12/2026 nos relatórios semanais report/ES/<geocode>/<SE>).
 \begin{table}[htbp]
   \caption{Semanas conferidas no Canal 2.}
   \label{tab:e1_canal2}
@@ -90,30 +90,32 @@ Canal 2 (Seção~\ref{sec:conferencia}).
     \cmidrule(r{2.5em}){1-4}\cmidrule{5-8}
     SE & Versão & Congelado & Página & SE & Versão & Congelado & Página \\
     \midrule
-    201515 & 2023-08-20 & 2 & \textbf{?} & 201616 & 2023-08-20 & 2 & \textbf{?} \\
-    201546 & 2023-08-20 & 3 & \textbf{?} & 201642 & 2023-08-20 & 1 & \textbf{?} \\
-    201650 & 2023-08-20 & 2 & \textbf{?} & 201806 & 2023-08-20 & 2 & \textbf{?} \\
-    201848 & 2023-08-20 & 2 & \textbf{?} & 201813 & 2023-08-20 & 2 & \textbf{?} \\
-    201852 & 2023-08-20 & 3 & \textbf{?} & 202133 & 2023-11-23 & 1 & \textbf{?} \\
-    201904 & 2023-08-20 & 4 & \textbf{?} & 202151 & 2023-11-23 & 1 & \textbf{?} \\
-    202007 & 2023-08-20 & 4 & \textbf{?} & 202249 & 2023-12-17 & 2 & \textbf{?} \\
-    202151 & 2023-11-23 & 1 & \textbf{?} & 202315 & 2024-04-14 & 4 & \textbf{?} \\
-    202204 & 2023-11-23 & 2 & \textbf{?} & 202503 & 2026-02-02 & 4 & \textbf{?} \\
-    202413 & 2025-04-01 & 4 & \textbf{?} & 202528 & 2026-07-20 & 1 & \textbf{?} \\
+    201515 & 2023-08-20 & 2 & 2 & 201616 & 2023-08-20 & 2 & 2 \\
+    201546 & 2023-08-20 & 3 & 3 & 201642 & 2023-08-20 & 1 & 1 \\
+    201650 & 2023-08-20 & 2 & 2 & 201806 & 2023-08-20 & 2 & 2 \\
+    201848 & 2023-08-20 & 2 & 2 & 201813 & 2023-08-20 & 2 & 2 \\
+    201852 & 2023-08-20 & 3 & 3 & 202133 & 2023-11-23 & 1 & 1 \\
+    201904 & 2023-08-20 & 4 & 4 & 202151 & 2023-11-23 & 1 & 1 \\
+    202007 & 2023-08-20 & 4 & 4 & 202249 & 2023-12-17 & 2 & 2 \\
+    202151 & 2023-11-23 & 1 & 1 & 202315 & 2024-04-14 & 4 & 4 \\
+    202204 & 2023-11-23 & 2 & 2 & 202503 & 2026-02-02 & 4 & 4 \\
+    202413 & 2025-04-01 & 4 & 4 & 202528 & 2026-07-20 & 1 & 1 \\
     \bottomrule
   \end{tabular}
   \fonte{\fonteinfodengue}
-  \nota{Versão do modelo e nível nos dados congelados; nível lido na página do InfoDengue.
-    \pendente{preencher a coluna Página com o registro do Canal 2}}
+  \nota{Versão do modelo e nível nos dados congelados; Página: nível de dengue da própria SE
+    no relatório semanal do município no InfoDengue, consultado em 15/12/2026.}
 \end{table}
 
-\textbf{Interpretação.} O nível é uma variável construída, saída de regras sobre receptividade
-climática, transmissão e incidência \cite{codeco2016}\conferir{regras no original}: todas as
+\textbf{Interpretação.} O nível é uma variável construída, saída de regras sobre clima,
+transmissão e incidência \cite[p.~12]{codeco2016}, que a API expõe nas colunas
+\texttt{receptivo}, \texttt{transmissao} e \texttt{nivel\_inc}
+\cite{infodengue_api}: todas as
 4.369 semanas no nível 2 têm \texttt{receptivo} igual a 1, e 4.760 das 5.276 no nível 4,
 \texttt{nivel\_inc} igual a 2. As semanas de 2015 a 2020 têm todas a versão 2023-08-20 do
-modelo, e as do fim de 2022 em diante, versões quase semanais (151 ao todo). Se essa data
-identifica a versão que calculou o nível\conferir{significado de \texttt{versao\_modelo} na
-documentação da API}, a série antiga foi recalculada e pode diferir dos alertas da época, e
+modelo, e as do fim de 2022 em diante, versões quase semanais (151 ao todo). A documentação da API
+descreve o campo apenas como ``versão do modelo (uso interno)'' \cite{infodengue_api}. Se essa
+data identifica a versão que calculou o nível, a série antiga foi recalculada e pode diferir dos alertas da época, e
 cada nova versão pode mudar níveis passados, o que justifica o congelamento.
 
 % Figuras e tabelas de apoio (não exigidas): e1_versoes_modelo.csv, e1_nivel_x_indicadores.csv.
@@ -652,8 +654,10 @@ $1{,}9\times10^{-14}$, com os mesmos graus de liberdade (37 verificações).
 \textbf{Interpretação.} A hipótese homogênea de 1ª ordem não se sustenta por inteiro: a
 sazonalidade é forte, e a matriz única só descreve a média anual. A ordem é ambígua: Serra não
 mostra memória além de uma semana, mas o ES prefere a 2ª ordem, o que pode vir das regras do
-InfoDengue que exigem semanas consecutivas para mudar de nível
-\cite{codeco2016}\conferir{regra no original} ou da mistura de municípios com dinâmicas
+InfoDengue que exigem semanas consecutivas para mudar de nível (na versão original, três
+semanas seguidas com $R_t>1$ para o laranja \cite[p.~8, 12]{codeco2016}; a coluna
+\texttt{receptivo} da API também conta semanas favoráveis seguidas
+\cite{infodengue_api}) ou da mistura de municípios com dinâmicas
 diferentes. Ranquear é arriscado: o posto de Serra pode ir do 3º ao 24º, e em Santa
 Leopoldina (13.106 habitantes, 25 transições a partir do nível 4), 73 das 500 réplicas nem
 permitem estimar a matriz.

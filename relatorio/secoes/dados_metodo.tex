@@ -24,9 +24,9 @@ consultada pela rota \texttt{alertcity} (doença \texttt{dengue}, formato CSV, S
 SE~53 de 2025), uma vez por município; usam-se a SE (formato AAAASS), o nível
 (\texttt{nivel}), a versão do modelo (\texttt{versao\_modelo}) e, só na conferência com o
 Canal 3, os casos. Os outros dois canais servem só para conferência: os relatórios municipais
-do InfoDengue (Canal 2) \cite{infodengue_relatorios,infodengue_serra}, em 10 semanas sorteadas
+do InfoDengue (Canal 2) \cite{infodengue_relatorios}, em 10 semanas sorteadas
 por município, e os boletins da Sesa (Canal 3) \cite{sesa_boletins}, na ordem de grandeza do
-total anual de casos de Serra. A lista dos 78 municípios e a população do Censo 2022 vêm das
+total anual de casos do estado. A lista dos 78 municípios e a população do Censo 2022 vêm das
 APIs do Instituto Brasileiro de Geografia e Estatística (IBGE)
 \cite{ibge_localidades,ibge_censo2022}.
 
@@ -43,10 +43,10 @@ APIs do Instituto Brasileiro de Geografia e Estatística (IBGE)
 %     \midrule
 %     1 & API do InfoDengue \cite{infodengue_api,infodengue_apidoc}
 %       & Dados analisados: nível de alerta semanal dos 78 municípios, de 2015 a 2025 \\
-%     2 & Relatórios municipais do InfoDengue \cite{infodengue_relatorios,infodengue_serra}
+%     2 & Relatórios municipais do InfoDengue \cite{infodengue_relatorios}
 %       & Conferência visual de 10 semanas sorteadas por município \\
 %     3 & Boletins da Sesa-ES \cite{sesa_boletins}
-%       & Conferência da ordem de grandeza do total anual de Serra \\
+%       & Conferência da ordem de grandeza do total anual do estado (2022 a 2025) \\
 %     \bottomrule
 %   \end{tabular}
 %   \fonte{Elaborada pelos autores.}
@@ -58,17 +58,31 @@ APIs do Instituto Brasileiro de Geografia e Estatística (IBGE)
 
 % Fatos: sorteio com default_rng(2026), 10 semanas por município, conferência às cegas
 % (decisão A12 do README); resultado em results/tabelas/e1_canal2_conferencia.csv e
-% e1_canal3_conferencia.csv. Situação em 13/12/2026: registros de data/conferencia/ ainda não
-% preenchidos.
+% e1_canal3_conferencia.csv. Situação em 15/12/2026: Canal 2 preenchido (20 de 20 conferem);
+% Canal 3 preenchido em 15/12/2026 (total estadual, 2022 a 2025).
 No Canal 2, 10 semanas de Serra e 10 de Vitória foram sorteadas sem reposição, com um único
-gerador \texttt{default\_rng(2026)}. O registro omite o nível congelado, para que a cor seja
-lida às cegas na página de cada município, e a semana confere quando a cor corresponde ao
-nível congelado (Tabela~\ref{tab:e1_canal2}). \pendente{resultado do Canal 2: quantas das 20
-  semanas conferem e explicação de cada divergência (revisões retroativas, versão do modelo)}
-No Canal 3, o total anual de casos de Serra na API, somado por ano epidemiológico, é comparado
-com o do boletim de fechamento da Sesa quanto à ordem de grandeza e à definição de caso
-(notificado, provável ou confirmado). \pendente{resultado do Canal 3: ano, total e definição
-  do boletim e razão API/boletim (\arquivo{results/tabelas/e1_canal3_conferencia.csv})}
+gerador \texttt{default\_rng(2026)}. Para cada semana, consultou-se o relatório semanal do
+município no InfoDengue, cujo endereço é formado pelo código do IBGE e pela SE
+(\arquivo{https://info.dengue.mat.br/report/ES/3205002/201515}, para a primeira semana de
+Serra), e anotou-se o nível de dengue da linha da própria SE, que em todas as páginas
+coincidiu com a situação de alerta do cabeçalho. O registro omite o nível congelado, e a
+semana confere quando o nível da página é igual ao congelado (Tabela~\ref{tab:e1_canal2}).
+Na consulta de 15/12/2026, as 20 semanas conferem, inclusive as calculadas por versões do
+modelo de 2023 a 2026: nessas semanas, os relatórios publicados hoje reproduzem os dados
+congelados em 12/12/2026.
+No Canal 3, a comparação é feita para o estado, e não para Serra: os boletins de fim de ano
+da Sesa disponíveis (2022 a 2025) trazem o total anual só para o Espírito Santo e, por
+município, apenas a incidência das quatro últimas semanas. Para cada ano, o total do boletim
+(SE~52 de 2022, 2023 e 2024 e SE~53 de 2025, consultados em 15/12/2026) é comparado com a soma
+dos 78 municípios na API, tanto dos casos notificados (\texttt{casos}) quanto dos prováveis
+(\texttt{casprov}), quanto à ordem de grandeza e à definição de caso. Nos dois anos em que o
+boletim informa casos notificados, a razão API/boletim é 1,03 (2022: 21.583 contra 20.929)
+e 1,01 (2023: 192.209 contra 191.131). Nos dois em que informa casos prováveis
+(confirmados e em investigação), o total do boletim fica entre os dois totais da API: em
+2024, 241.879 contra 256.943 notificados (razão 1,06) e 166.407 prováveis (0,69); em 2025,
+35.027 contra 74.826 (2,14) e 28.143 (0,80) (\arquivo{results/tabelas/e1_canal3_conferencia.csv}).
+A ordem de grandeza confere em todos os anos, mas o \texttt{casprov} da API não coincide com
+os casos prováveis da Sesa e quase não existe em 2022 (481 casos).
 
 % Fatos: 12/12/2026, 10:02:58 a 10:05:04 UTC; 80 arquivos (9,2 MB); data/MANIFEST.txt;
 % data/DOWNLOAD_LOG.txt; validação no download (colunas exigidas, SE no período, um único

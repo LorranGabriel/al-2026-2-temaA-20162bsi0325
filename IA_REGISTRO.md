@@ -1150,3 +1150,200 @@ Não trate este trabalho como uma nova implementação. Retome exatamente do pon
   - `run_all.py` não foi reexecutado: nenhum arquivo de `src/` mudou.
 
 <!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 14 -->
+## Registro 14 — 2026-12-15 — Conferência do Canal 2 e ajustes no relatório
+
+- **Etapa/seção:** dados (Canal 2); relatório, Seção "Conferência e congelamento",
+  Tabela "Semanas conferidas no Canal 2", Discussão; `referencias.bib`; README.
+- **Finalidade:** coleta da conferência e redação.
+- **Prompt (texto integral):** "esses relatorios são os solicitados em [item 1 da
+  lista de lacunas: conferência do Canal 2] leia e ajuste os dados necessarios",
+  depois de o autor indicar a página
+  `https://info.dengue.mat.br/report/ES/3205309/201616`.
+- **Resumo da resposta:**
+  1. Baixou, em 15/12/2026, os 20 relatórios semanais
+     `report/ES/<geocode>/<SE>` das semanas sorteadas e extraiu, por script, o
+     nível da linha da própria SE na tabela "Situação da Dengue" (em todas,
+     igual à "Situação de alerta do município" do cabeçalho).
+  2. Preencheu `data/conferencia/canal2_infodengue.csv` (`nivel_pagina`,
+     `data_consulta`, `observacao` com a URL) e reexecutou `run_all.py`.
+  3. Preencheu a coluna "Página" da tabela, escreveu o resultado do Canal 2 em
+     `dados_metodo.tex` e uma frase em `discussao.tex`; trocou no README a
+     instrução do Canal 2 (gráfico de `/alerta/` → relatório semanal); removeu
+     a entrada `infodengue_serra` (página não usada) e datou o acesso de
+     `infodengue_relatorios`.
+- **Ressalva sobre a leitura às cegas:** a extração foi automática, mas a IA já
+  tinha visto o nível congelado (tabela do relatório) antes da leitura. Como o
+  enunciado pede conferência visual (ver Registro 5), o autor conferiu
+  visualmente as 20 páginas em 15/12/2026, com o mesmo resultado.
+- **Verificação:** `run_all.py`: "Canal 2: 0 semanas pendentes, 0 divergentes";
+  20 de 20 conferem. Relatório recompilado com LuaLaTeX + BibTeX.
+- **Aceito/modificado/rejeitado pelo autor:** aceito; os 20 níveis foram conferidos visualmente pelo autor..
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 15 -->
+## Registro 15 — 2026-12-15 — Conferência do Canal 3 pelo total estadual
+
+- **Etapa/seção:** dados (Canal 3); `src/etapa1.py`, `tests/test_etapa1.py`;
+  relatório (Seção "Conferência e congelamento", Discussão, Apêndice B);
+  `referencias.bib`; README.
+- **Finalidade:** coleta da conferência, código, testes e redação.
+- **Prompt (texto integral):** "agora" + o item 2 da lista de lacunas
+  (conferência do Canal 3: ano, total de Serra, definição, documento/URL/página,
+  data da consulta). Depois, na pergunta da IA sobre como ajustar, o autor
+  escolheu "Total estadual".
+- **Resumo da resposta:**
+  1. Leu a página de boletins da Sesa e os boletins de fim de ano de 2022 (SE 52,
+     arquivo na pasta "DENGUE 2020"), 2023 (SE 52), 2024 (SE 52) e 2025 (SE 53),
+     e o de SE 25/2022 e SE 39/2023: nenhum traz o total anual por município, só o
+     do estado e a incidência das 4 últimas semanas por município.
+  2. Com a escolha do autor, adicionou `anual_estado` em `src/etapa1.py` (soma de
+     `anual` sobre os 78 municípios), a saída `e1_canal3_es_anual.csv` e um teste;
+     a contagem de arquivos do teste de reprodutibilidade passou de 15 para 16.
+  3. Preencheu `data/conferencia/canal3_sesa.csv` com os 4 anos e reexecutou
+     `run_all.py`; escreveu o resultado em `dados_metodo.tex` e em
+     `discussao.tex`, atualizou o Apêndice B, o README e a data de acesso de
+     `sesa_boletins`.
+- **Verificação:** URLs dos 4 boletins respondem 200 (PDF); `pytest`: 208
+  aprovados; `run_all.py`: "Canal 3: registrado"; totais transcritos conferidos
+  contra o texto extraído dos PDFs (`pdftotext`); relatório recompilado.
+- **Aceito/modificado/rejeitado pelo autor:** aceito (15/12/2026)..
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 16 -->
+## Registro 16 — 2026-12-15 — Apêndice A e datas de acesso
+
+- **Etapa/seção:** relatório, Apêndice A (declaração de uso de IA);
+  `referencias.bib`.
+- **Finalidade:** redação.
+- **Prompt (texto integral):** "nao usei outras ferramentas de IA, ainda vou
+  escrever no relatorio, irei assinar hoje. Os arquivos foram abertos no
+  sabado: dia 12"
+- **Resumo da resposta:** escreveu o parágrafo de abertura do Apêndice A (só
+  Claude Code; onde estão os prompts e a marcação do código), montou a Tabela
+  de usos com uma linha por registro (1 a 15) a partir deste arquivo, datou o
+  termo de responsabilidade (15/12/2026) e preencheu "12 dez. 2026" como data
+  de acesso das referências que estavam pendentes. A tabela de parágrafos
+  ficou pendente: o autor ainda vai escrever no relatório.
+- **Verificação:** relatório recompilado; colunas da tabela conferidas contra
+  os campos "Aceito / modificado / rejeitado" e "Verificação" de cada registro.
+- **Aceito/modificado/rejeitado pelo autor:** aceito (15/12/2026)..
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 17 (redigido a partir do histórico do git, sem o prompt original) -->
+## Registro 17 — 2026-12-13 a 2026-12-15 — Esboço do relatório (itens 12 em diante do plano)
+
+- **Ferramenta:** Claude Code, modelo Claude Opus 5.5 (`claude-opus-5-5`), o
+  mesmo dos demais registros, em outra sessão, feita em outro computador (do
+  trabalho do autor); confirmado pelo autor em 15/12/2026.
+- **Etapa/seção:** relatório inteiro, exceto a primeira versão do Cap. 2
+  (Registro 13): resumo e abstract, Introdução, Dados e método, Resultados,
+  Discussão, Conclusão, Apêndices A (estrutura) e B, `main.tex`,
+  `referencias.bib`; revisão do Cap. 2 para caber em 5 páginas (decisão A48
+  do README).
+- **Finalidade:** redação (esboço integral), tradução (abstract), formatação.
+- **Prompt (texto integral):** **não disponível.** A sessão foi feita em outro
+  computador e o autor não tem mais o histórico. O que se sabe vem do git: o
+  commit `b7d0c5f` ("add: esboço final do relatorio", 15/12/2026) acrescentou
+  ≈ 1.900 linhas em `relatorio/`, e a decisão A48 registra uma compilação em
+  13/12/2026 com TeX Live 2019 (o `main.pdf` do commit foi gerado por
+  pdfTeX 1.40.20).
+- **Resumo da resposta:** esboço de todos os capítulos do relatório, com os
+  números transcritos de `results/`, marcadores `\pendente`, `\resultado` e
+  `\conferir` para o que faltava, e a bibliografia.
+- **Situação do texto:** o autor declara que não escreveu nenhuma parte do
+  esboço até 15/12/2026 e que ainda vai revisar e escrever o relatório. A
+  tabela de parágrafos do Apêndice A deve ser atualizada na entrega com o
+  estado final de cada seção.
+- **Verificação:** números conferidos pelos testes e verificações das etapas
+  (Registros 5 a 12) e pela compilação; a redação ainda não foi revisada pelo
+  autor.
+- **Aceito/modificado/rejeitado pelo autor:** aceito; o autor revisou o texto
+  inteiro e o aprovou (15/12/2026). O texto continua declarado como redigido com
+  IA e revisado pelo autor (Apêndice A, tabela de parágrafos).
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 18 -->
+## Registro 18 — 2026-12-15 — Ano de publicação das referências sem data
+
+- **Etapa/seção:** `referencias.bib`.
+- **Finalidade:** busca de fontes (datas).
+- **Prompt (texto integral):** "Bibliografia: falta o ano de publicação em 7
+  referências. Posso pesquisar. pesquise, e explique o conferir no original"
+- **Resumo da resposta:** as páginas do InfoDengue, da API de localidades do
+  IBGE e de boletins da Sesa não têm data; usou-se o ano da versão consultada
+  entre colchetes, [2026] (ABNT NBR 6023:2018, data certa não indicada no
+  item), com o histórico do repositório AlertaDengue no GitHub (última
+  alteração dos modelos das páginas em 17/07/2026) e o último boletim da Sesa
+  (08/01/2026) como apoio. Censo 2022, tabela 4709: 2023 (divulgação dos
+  resultados de população). Explicou as marcas `\conferir`.
+- **Verificação:** relatório recompilado; referências conferidas no PDF.
+- **Aceito/modificado/rejeitado pelo autor:** aceito (15/12/2026)..
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 19 -->
+## Registro 19 — 2026-12-15 — Conferência das marcas `\conferir` (grupos A e C)
+
+- **Etapa/seção:** relatório: Introdução, Fundamentação (Cap. 2), Resultados e
+  Discussão; `referencias.bib`.
+- **Finalidade:** busca de fontes, revisão.
+- **Prompts (texto integral, em sequência):** "sim, vou conferir os dados e
+  podemos ira justando"; "confirmo"; "confirmar"; "sim, mas antes ajuste o
+  .tex, que nao esta compilando"; "siga para o grupo C" (com as escolhas do autor
+  nas perguntas da IA: citar Wielandt 1950; numpy e scipy; LAPACK + Strang;
+  citar Hou 1998).
+- **Resumo da resposta:**
+  1. Grupo A (fontes on-line): leu as notícias da SBT, FAPESP e TNH1, o preprint
+     de Codeço et al. (2016), a documentação da API do InfoDengue e o comunicado
+     do Governo do ES, e comparou cada frase com a fonte. Corrigiu: "maior
+     epidemia da história" (a fonte diz recorde de mortes desde 2000); "oferta
+     exclusiva pelo SUS" (a fonte diz intenção de aplicar gratuitamente pelo SUS);
+     eficácia "contra dengue sintomática" (está na TNH1, não na FAPESP); regras e
+     versões atribuídas a Codeço (o artigo descreve só a versão original, do Rio);
+     subnotificação atribuída à SBT (a notícia não trata disso; passou a citar a
+     definição de caso provável dos boletins da Sesa). Acrescentou páginas
+     (Codeço, p. 4, 8 e 12) e a definição de `versao_modelo` ("uso interno").
+     O autor confirmou e as marcas foram removidas.
+  2. Corrigiu o nome do autor "CODEçO" para "CODEÇO" no `.bib`.
+  3. Corrigiu o cache da extensão Realtime TeX (`main.bbl` gerado com o `.bib`
+     num estado intermediário quebrado).
+  4. Grupo C: incluiu `wielandt1950`, `hou1998`, `lapack1999`, `numpy_doc` e
+     `scipy_doc` (metadados conferidos no Crossref e no PyPI; URLs conferidas) e
+     as citações correspondentes; as marcas `\conferir` ficaram, com o que o autor
+     deve verificar em cada fonte.
+- **Verificação:** cada trecho citado foi extraído da fonte (HTML ou PDF) e
+  posto ao lado da frase do relatório; relatório recompilado sem erros.
+- **Aceito/modificado/rejeitado pelo autor:** aceito; o autor conferiu as
+  fontes dos grupos A e C (15/12/2026).
+<!-- [/IA] -->
+
+<!-- [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – Registro 20 -->
+## Registro 20 — 2026-12-15 — Conferência das marcas `\conferir` (grupo B: livros)
+
+- **Etapa/seção:** relatório, Cap. 2 (Fundamentação) e Cap. 5 (Discussão).
+- **Finalidade:** busca de fontes, revisão.
+- **Prompt (texto integral):** "faça o ultimo grupo"
+- **Resumo da resposta:**
+  1. Usou os PDFs abertos publicados pelos autores: Levin, Peres e Wilmer,
+     *Markov chains and mixing times*, 2. ed. (página impressa = página do PDF
+     − 16), e Grinstead e Snell, *Introduction to probability* (URL já no `.bib`).
+  2. Substituiu "pelo teorema de Perron–Frobenius…" por resultados localizados em
+     Levin et al.: Proposição 1.7 (p. 7), Corolário 1.17 e Proposição 1.19
+     (p. 13), Lema 12.1 (p. 161), Teorema 4.9 (p. 52) e a nota da p. 19 sobre
+     Perron–Frobenius. A simplicidade de λ₁ = 1 e |λ| < 1 para os demais passou a
+     ser deduzida no texto a partir da convergência para a matriz de posto 1 (o
+     livro não a enuncia nessa forma).
+  3. Fórmula de M via Z: Grinstead e Snell, Teorema 11.16 (p. 459). Cadeias
+     absorventes: Teoremas 11.4 a 11.6 (p. 418–420); a fórmula da variância não
+     está nesse livro e passou a ser atribuída só ao Corolário do relatório.
+  4. Kemeny e Snell (1960) e Anton e Rorres (2012) deixaram de ser citados: não
+     há acesso aberto ao original para conferir. Na Discussão, a linha
+     "Álgebra Linear ou cadeias de Markov" passou a ser Grinstead e Snell.
+- **Pendência:** Strang (2023) continua citado (substituição regressiva, QR com
+  deslocamentos) e precisa ser conferido no livro.
+- **Verificação:** enunciados lidos nos PDFs (texto extraído com `pdftotext`) e
+  números de página conferidos no cabeçalho de cada página; relatório
+  recompilado sem erros.
+- **Aceito/modificado/rejeitado pelo autor:** aceito; o autor abriu os PDFs e conferiu os teoremas e as páginas (15/12/2026)..
+<!-- [/IA] -->

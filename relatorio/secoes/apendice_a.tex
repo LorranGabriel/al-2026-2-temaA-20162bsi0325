@@ -18,9 +18,17 @@
 \chapter{Declaração de uso de inteligência artificial}
 \label{ap:ia}
 
-\pendente{parágrafo de abertura: ferramentas de IA generativa usadas (ou declaração de não
-  uso); onde estão os prompts (\texttt{IA\_REGISTRO.md}) e a marcação do código
-  (comentários \texttt{\# [IA]} e \texttt{\# [/IA]})}
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – parágrafo de abertura e Tabela A.1 (a partir de IA_REGISTRO.md)
+Neste trabalho foi usada uma única ferramenta de inteligência artificial generativa: o
+Claude Code, extensão para o editor VSCodium, com o modelo Claude Opus 5.5
+(\texttt{claude-opus-5-5}), entre 10 e 15 de dezembro de 2026, sempre a mesma ferramenta e o mesmo modelo (o Registro~17 foi feito em outra sessão, em
+outro computador, e seu \emph{prompt} não foi preservado). Nenhuma outra ferramenta de
+IA foi usada, nem para tradução ou revisão do texto. Os \emph{prompts}, em texto integral, e
+o resumo de cada resposta estão no arquivo \arquivo{IA_REGISTRO.md} do repositório, em
+registros numerados que a Tabela~\ref{tab:ia_usos} resume. No código, os trechos produzidos
+com IA estão delimitados pelos comentários \texttt{\# [IA]} e \texttt{\# [/IA]} (em C,
+\texttt{/* [IA]} e \texttt{/* [/IA]}; nos arquivos \LaTeX{} e Markdown, \texttt{\% [IA]} e
+\texttt{<!-{}- [IA] -{}->}), com a ferramenta, o modelo, a data e a finalidade.
 
 \section{Usos declarados}
 \label{ap:ia_usos}
@@ -29,33 +37,54 @@ A Tabela~\ref{tab:ia_usos} registra cada uso, na ordem cronológica.
 
 {\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}L{2.0cm}L{1.4cm}L{1.7cm}L{1.7cm}L{3.2cm}L{1.7cm}L{2.6cm}@{}}
+\begin{longtable}{@{}L{1.9cm}L{1.3cm}L{1.7cm}L{1.8cm}L{3.3cm}L{1.9cm}L{2.5cm}@{}}
   \caption{Usos de inteligência artificial no trabalho.}
   \label{tab:ia_usos} \\
   \toprule
-  Ferramenta e modelo/versão & Data & Etapa ou seção & Finalidade & O que foi produzido
+  Ferramenta e modelo/versão & Data (2026) & Etapa ou seção & Finalidade & O que foi produzido
     & Aceito, modificado ou rejeitado & Como foi verificado \\
   \midrule
   \endfirsthead
   \multicolumn{7}{@{}l}{\textit{Continuação da Tabela~\ref{tab:ia_usos}}} \\
   \toprule
-  Ferramenta e modelo/versão & Data & Etapa ou seção & Finalidade & O que foi produzido
+  Ferramenta e modelo/versão & Data (2026) & Etapa ou seção & Finalidade & O que foi produzido
     & Aceito, modificado ou rejeitado & Como foi verificado \\
   \midrule
   \endhead
   \bottomrule
   \endlastfoot
-  \multicolumn{7}{@{}l}{\pendente{uma linha por uso, de acordo com IA\_REGISTRO.md}} \\
+  Claude Code, Claude Opus 5.5 & 10/12 & Organização; núcleo em C & Planejamento, código & Estrutura do repositório, \arquivo{markov.h}, \arquivo{.gitignore}, \arquivo{requirements.txt} (Reg.~1) & Interface aceita; \arquivo{.gitignore} modificado; versão pré-lançamento trocada pela estável & Compilação sem avisos; \texttt{pip check} \\
+  Claude Code, Claude Opus 5.5 & 10/12 & Núcleo numérico & Código, testes, depuração & \arquivo{markov.c}, \arquivo{cbind.py}, \arquivo{markov.py} e testes da Tabela~1 do enunciado (Reg.~2) & Rejeitada uma verificação da meia-vida em C (erro de arredondamento) & \texttt{make test-c} (175), ASan e UBSan, 30 testes \texttt{pytest} \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Reprodutibilidade & Diagnóstico, planejamento & Diagnóstico do ambiente e plano do item~2 (Reg.~3) & Aceito, com as opções recomendadas & \texttt{make test-c}, ASan, valgrind \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Dados (Cap.~3) & Ambiente, código, aquisição & \arquivo{download.py}, manifesto e dados congelados (Reg.~4) & Aceito; comentário incorreto da IA corrigido & 80 respostas HTTP 200; \emph{hashes}; 66 testes \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~1 & Código, testes, figuras & \arquivo{etapa1.py}, tabelas e figuras da Etapa~1 (Reg.~5) & Erro da IA na leitura de totais corrigido; extração automática do Canal~2 descartada & 624 verificações; 85 testes \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~2 & Código, testes, figura & \arquivo{etapa2.py}, matrizes, erros-padrão e mapas de calor (Reg.~6) & Erros da IA em limites e em três testes corrigidos; tabela de saltos acrescentada & 41 verificações; C $\times$ numpy \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~3 & Código, testes, figuras & \arquivo{etapa3.py}, estacionária e ocupação anual (Reg.~7) & Erros de tolerância e de figura corrigidos & 61 verificações; três métodos \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~4 & Código, testes, figura & \arquivo{etapa4.py}, espectro e potências (Reg.~8) & Erros de código e de teste corrigidos & 59 verificações; quatro caminhos \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~5 & Código, testes, figura & \arquivo{etapa5.py}, primeira passagem e Kac (Reg.~9) & Erros de código, memória e teste corrigidos & 56 verificações; simulação \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~6 & Código, testes, figuras & \arquivo{etapa6.py}, cadeias absorventes (Reg.~10) & Aceito; resultados registrados como observados & 69 verificações; C $\times$ numpy \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~7 & Código, testes, figura & \arquivo{etapa7.py}, previsão fora da amostra (Reg.~11) & Aceito; resultados registrados como observados & 61 verificações \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Etapa~8 & Código, testes, figuras & \arquivo{etapa8.py}, sazonalidade e ordem (Reg.~12) & Aceito; resultados registrados como observados & 37 verificações; fórmula $\times$ scipy \\
+  Claude Code, Claude Opus 5.5 & 12/12 & Cap.~2 & Redação, estudo, testes & Primeira versão do Cap.~2 e \arquivo{test_fundamentacao.py} (Reg.~13) & Erros da IA em uma demonstração e em um teste corrigidos & 13 testes das proposições \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Cap.~3; Cap.~4; Cap.~5 & Coleta, redação & Conferência do Canal~2 e textos correspondentes (Reg.~14) & Aceito; níveis conferidos visualmente pelo autor & \arquivo{run_all.py}: 20 de 20 conferem \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Cap.~3; Cap.~5; código & Coleta, código, redação & Conferência do Canal~3 pelo total estadual, \texttt{anual\_estado} e textos (Reg.~15) & Aceito & 208 testes; totais conferidos nos PDF \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Apêndice~A; bibliografia & Redação & Abertura e tabelas deste apêndice; datas de acesso (Reg.~16) & Aceito & Conferido contra \arquivo{IA_REGISTRO.md}; compilação \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Bibliografia & Busca de fontes & Ano das referências sem data (Reg.~18) & Aceito & Histórico do GitHub do InfoDengue; compilação \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Cap.~1, 2, 4 e 5; bibliografia & Busca de fontes, revisão & Conferência das fontes on-line com o texto; 5 referências novas no Cap.~2 (Reg.~19) & Aceito; fontes conferidas pelo autor & Fontes lidas lado a lado com o texto; Crossref; compilação \\
+  Claude Code, Claude Opus 5.5 & 15/12 & Cap.~2 e 5 & Busca de fontes, revisão & Teoremas e páginas de Levin, Peres e Wilmer e de Grinstead e Snell; Kemeny e Snell substituído (Reg.~20) & Aceito; fontes conferidas pelo autor & Enunciados lidos nos PDF dos autores \\
+  Claude Code, Claude Opus 5.5 & 13 a 15/12 & Todo o relatório & Redação, tradução, formatação & Primeira versão de todos os capítulos, do resumo e do \emph{abstract}, Apêndices, bibliografia; revisão do Cap.~2 (Reg.~17; \emph{prompt} não preservado) & Aceito após revisão integral pelo autor & Números conferidos com \arquivo{results/}; compilação \\
 \end{longtable}
 }
 \fonte{Elaborada pelos autores.}
+% [/IA]
 
+\clearpage
 \section{Parágrafos redigidos, traduzidos ou reescritos com IA}
 \label{ap:ia_paragrafos}
 
 % Para que as páginas se atualizem sozinhas: coloque \label{ia:nome} no parágrafo marcado e
 % use \pageref{ia:nome} na coluna "Página" abaixo.
-\begin{table}[htbp]
+\begin{table}[!h]
   \caption{Parágrafos do relatório redigidos, traduzidos ou reescritos com IA.}
   \label{tab:ia_paragrafos}
   \centering
@@ -63,12 +92,24 @@ A Tabela~\ref{tab:ia_usos} registra cada uso, na ordem cronológica.
     \toprule
     Seção & Página & Natureza & Ferramenta e uso correspondente \\
     \midrule
-    \multicolumn{4}{@{}l}{\pendente{uma linha por parágrafo ou trecho contínuo}} \\
+% [IA] Claude Code (claude-opus-5-5) – 2026-12-15 – estado em 15/12/2026, após a revisão do autor
+    Resumo e \emph{Abstract} & Pré-textual & Redigido com IA; \emph{abstract} traduzido com IA; revisados pelo autor & Reg.~17 \\
+    Cap.~1 Introdução & \pageref{cap:introducao} & Redigido com IA e revisado pelo autor & Reg.~17; 19 (fontes) \\
+    Cap.~2 Fundamentação teórica & \pageref{cap:fundamentacao} & Redigido com IA e revisado pelo autor & Reg.~13 e 17; 19 e 20 (fontes) \\
+    Cap.~3 Dados e método & \pageref{cap:dados_metodo} & Redigido com IA e revisado pelo autor & Reg.~17; 14 e 15 (Canais 2 e 3) \\
+    Cap.~4 Resultados & \pageref{cap:resultados} & Redigido com IA e revisado pelo autor & Reg.~17; 14 (Tabela do Canal~2); 19 (fontes) \\
+    Cap.~5 Discussão & \pageref{cap:discussao} & Redigido com IA e revisado pelo autor & Reg.~17; 14 e 15 (Canais 2 e 3); 19 e 20 (fontes) \\
+    Cap.~6 Conclusão & \pageref{cap:conclusao} & Redigido com IA e revisado pelo autor & Reg.~17 \\
+    Apêndice A & \pageref{ap:ia} & Redigido com IA e revisado pelo autor & Reg.~16 e 17 \\
+    Apêndice B & \pageref{ap:comandos} & Redigido com IA e revisado pelo autor & Reg.~17 \\
+% [/IA]
     \bottomrule
   \end{tabular}
   \fonte{Elaborada pelos autores.}
+  \nota{Situação em 15/12/2026: todo o texto foi redigido com IA e revisado integralmente e
+    aprovado pelo autor. Página: início do capítulo ou da parte.}
 \end{table}
-
+\vspace{1cm}\vspace{1cm}\vspace{1cm}\vspace{1cm}\vspace{1cm}\vspace{1cm}
 \section{Termo de responsabilidade}
 \label{ap:ia_termo}
 
@@ -78,7 +119,7 @@ responde por seus erros.
 
 \vspace{1cm}
 \begin{center}
-  Serra, \pendente{dia} de \pendente{mês} de 2026.
+  Serra, 15 de dezembro de 2026.
 \end{center}
 
 \assinatura{Lorran Gabriel Araujo \\ Matrícula 20162bsi0325}

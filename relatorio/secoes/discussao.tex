@@ -17,8 +17,7 @@
 
 A discussão liga o que foi demonstrado (Capítulo~\ref{cap:fundamentacao}), o que foi calculado
 (Capítulo~\ref{cap:resultados}) e o que as fontes permitem afirmar; a Tabela~\ref{tab:fontes}
-identifica as cinco fontes substantivas e o gênero de cada uma \conferir{cada fonte da tabela,
-lida no original}.
+identifica as cinco fontes substantivas e o gênero de cada uma.
 
 \begin{table}[htbp]
   \caption{Fontes substantivas usadas na discussão e gênero de cada uma.}
@@ -35,10 +34,10 @@ lida no original}.
       (\emph{preprint}) & Regras dos níveis de alerta (Seção~\ref{sec:modelo_de_modelo}) \\
     Vacina ou política de vacinação & \citeonline{fapesp2025}, revista de divulgação
       científica & Dose, faixa etária e eficácia da vacina (Seção~\ref{sec:desigualdade}) \\
-    Álgebra Linear ou cadeias de Markov & \citeonline{kemeny1960}, livro
+    Álgebra Linear ou cadeias de Markov & \citeonline{grinstead1997}, livro
       & Cadeias absorventes e matriz fundamental (Seção~\ref{sec:decisao}) \\
     Jornalística datada & \citeonline{stucaluc2024}, notícia de 2024
-      & Epidemia de 2024 e subnotificação (Seções~\ref{sec:decisao} e~\ref{sec:desigualdade}) \\
+      & Epidemia de 2024 (Seção~\ref{sec:decisao}) \\
     \bottomrule
   \end{tabular}
   \fonte{Elaborada pelos autores.}
@@ -57,7 +56,7 @@ lida no original}.
 % versões do modelo (E1), previsão (E7).
 
 Os níveis são saídas de regras que combinam clima, número de reprodução e incidência
-\cite{codeco2016}, e a cadeia herda essa construção. Sob a hipótese de Markov, a permanência é
+\cite[p.~12]{codeco2016}, e a cadeia herda essa construção. Sob a hipótese de Markov, a permanência é
 geométrica, mas no ES só 2,6\% das corridas no nível 3 duram uma semana, contra 41,3\%
 esperados (Etapa~5), e o BIC prefere a 2ª ordem (Etapa~8): regras que exigem semanas
 consecutivas criam memória. As versões também pesam: as semanas de 2015 a 2020 têm todas a
@@ -72,7 +71,7 @@ rejeitada, e a cadeia previu melhor que as duas referências (Etapa~7).
 % entre falso alarme e atraso de resposta. O que um gestor ganha ao conhecer a probabilidade
 % de escalada?
 
-A matriz fundamental das cadeias absorventes \cite{kemeny1960} traduz a matriz de transição em
+A matriz fundamental das cadeias absorventes \cite[Teorema~11.4, p.~418]{grinstead1997} traduz a matriz de transição em
 números para decidir. Em Serra, $b_{24}=0{,}3607$ (Seção~\ref{sec:e6}): se cada amarelo
 disparasse a resposta máxima, cerca de dois em cada três disparos seriam falsos alarmes em
 relação ao vermelho; esperar o vermelho custa antecedência. A Etapa~7 (Seção~\ref{sec:e7})
@@ -92,8 +91,15 @@ custo do atraso é alto, mas não é medido pela matriz.
 
 Os dados trazem 151 versões do modelo (Etapa~1): sem o congelamento, com \emph{hash} SHA-256
 conferido a cada execução, os números deste relatório não seriam reproduzíveis, porque a mesma
-consulta, em outra data, pode devolver outros níveis. \pendente{o que as conferências dos
-  Canais 2 e 3 revelaram sobre revisões e definições de caso} A troca dos boletins semanais da
+consulta, em outra data, pode devolver outros níveis. Na conferência do Canal 2, as 20 semanas sorteadas
+coincidiram com os relatórios publicados três dias depois do congelamento, o que mostra que
+os dados congelados correspondem ao que o InfoDengue exibe, mas não diz nada sobre os
+alertas como foram emitidos na época, já que os relatórios também são recalculados.
+A conferência do Canal 3 mostrou o mesmo problema do lado dos casos: os totais da API
+concordam com os da Sesa quando ambos contam notificações, mas o boletim mudou de definição
+entre 2023 (notificados) e 2024 (prováveis), e o \texttt{casprov} da API não reproduz os
+prováveis da Sesa. Um número de casos só é comparável com outro quando vem com a definição
+e a data da consulta. A troca dos boletins semanais da
 Sesa por um painel interativo, em janeiro de 2026 \cite{es2026boletins}, torna os dados mais
 atuais, mas um painel que se atualiza continuamente não guarda, por si, as versões anteriores.
 Para quem desenvolve sistemas de informação em saúde, isso se traduz em requisitos
@@ -109,8 +115,8 @@ modelo, definição de caso -- e oferecer séries datadas e citáveis.
 Só 26 dos 78 municípios são elegíveis (Etapa~1): a maioria, sobretudo os pequenos, não tem
 dados para uma matriz própria, e o agregado lhes impõe uma dinâmica comum que a Etapa~8 rejeita.
 Mesmo entre os elegíveis, o posto de Barra de São Francisco, com 42.498 habitantes, pode ir do
-2º ao 22º. Os níveis herdam a subnotificação: casos prováveis são notificações, e muitas
-infecções, assintomáticas, não chegam ao sistema \cite{stucaluc2024}; o modelo não distingue
+2º ao 22º. Os níveis herdam a subnotificação: casos prováveis são casos notificados, confirmados ou
+em investigação \cite{sesa_boletins}, e quem não procura atendimento não entra na contagem; o modelo não distingue
 menos dengue de menos notificação. A vacina aprovada em 2025 é de dose única, para pessoas de
 12 a 59 anos, com eficácia global de 74,7\% em ensaio clínico \cite{fapesp2025}, o que não é
 efetividade na população; com oferta limitada, priorizar idades e territórios exige casos,
