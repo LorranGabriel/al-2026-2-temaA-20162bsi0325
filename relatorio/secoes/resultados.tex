@@ -1,0 +1,668 @@
+% Capítulo 4 – Resultados. Incluído por \input{secoes/resultados} em main.tex.
+% Limite: 6 a 8 páginas para as oito etapas (cerca de 3/4 a 1 página por etapa).
+% Conteúdo exigido (Seção 10 do enunciado): uma seção por etapa com objetivo, procedimento,
+% resultado, verificação e interpretação.
+% Regras: toda figura e tabela citada no texto antes de aparecer; título acima, fonte abaixo;
+% matrizes com no máximo seis casas decimais; cada número rastreável a um arquivo em results/
+% (tabela de rastreabilidade do README).
+% Figuras ativas: as exigidas pelo enunciado. As demais figuras geradas estão comentadas no
+% fim de cada etapa; incluí-las só se couberem no limite de páginas.
+%
+% Rascunho de 13/12/2026, terceira versão curta. Todos os números foram transcritos dos
+% arquivos de results/ indicados nos comentários; as linhas das tabelas foram geradas por
+% script a partir dos CSV, sem digitação manual. Para caber em 8 páginas:
+%   - as tabelas de pi (Etapa 3), do espectro (Etapa 4), da permanência (Etapa 5) e dos
+%     episódios (Etapa 6), que o enunciado não exige como tabela, foram comentadas e seus
+%     números passaram ao texto; cada bloco comentado explica como reativá-lo;
+%   - objetivo e procedimento, resultado e verificação formam um só parágrafo por etapa,
+%     com rótulos em negrito, e a interpretação fica em parágrafo próprio (a classe põe
+%     12 pt entre parágrafos);
+%   - o mapa de calor usa [t], para dividir a página com texto em vez de ocupar uma página
+%     só sua.
+% As versões anteriores do capítulo ficaram fora do repositório (scratchpad da sessão).
+
+\chapter{Resultados}
+\label{cap:resultados}
+
+% A origem de cada arquivo está no Apêndice B, já citado na Introdução.
+Salvo indicação, $\hat P$ é a estimativa de máxima verossimilhança, sem suavização; as 1.008
+verificações de \arquivo{results/tabelas/verificacao_eN.csv} foram aprovadas.
+
+% =====================================================================================
+\section{Etapa 1 -- Os dados contam a história que pensamos?}
+\label{sec:e1}
+% Procedimento: auditoria por município (semanas esperadas e observadas, lacunas, duplicatas,
+%   transições válidas, semanas por nível, versões do modelo) em results/e1_auditoria.csv;
+%   escolha e elegibilidade do segundo município; gráfico dos níveis de Serra; mapa de calor
+%   município x ano da fração de semanas com nível >= 3 (escala de cinza).
+% Verificação: soma das semanas por nível = semanas observadas; nenhuma transição atravessa
+%   lacuna; hashes = manifesto; tabela das 10 semanas conferidas no InfoDengue.
+% Interpretação: origem dos níveis (regras do InfoDengue); efeito das mudanças de versão do
+%   modelo; por que "nível de alerta" é uma variável construída.
+% Arquivos: results/e1_auditoria.csv; results/tabelas/e1_*.csv, verificacao_e1.csv.
+% Números: e1_auditoria.csv, e1_fracao_nivel_ge3.csv (20 municípios com fração >= 0,5 em
+%   2023 e 20 em 2024, 15 deles nos dois anos; nenhum com fração > 0 em 2021),
+%   e1_nivel_x_indicadores.csv, e1_versoes_modelo.csv (151 versões; 2023-08-20 cobre de
+%   201501 a 202053, 2023-11-23 de 202101 a 202248, e as demais a partir de 202249),
+%   e1_canal2_conferencia.csv.
+
+\textbf{Objetivo e procedimento.} Auditar os dados congelados antes de estimar, com as
+contagens por município de \arquivo{results/e1_auditoria.csv} (as colunas pedidas no
+enunciado). \textbf{Resultado.} Os 78 municípios têm as 574 SE, sem lacunas, duplicatas ou semanas sem
+nível, e 573 transições válidas cada. Das 44.772 semanas-município, 34.669, 4.369, 458 e 5.276
+estão nos níveis 1 a 4, e 18 municípios nunca atingiram o nível 3. Serra
+(Figura~\ref{fig:e1_serra}) alterna longos períodos no verde com surtos, como o de 2019, com
+67,3\% das semanas no nível 3 ou 4. O padrão é estadual (Figura~\ref{fig:e1_mapa}): em 2021,
+nenhum município passou do nível 2; em 2023 e em 2024, 20 municípios por ano ficaram metade ou
+mais das semanas no nível 3 ou 4. \textbf{Verificação.} Somas por nível, transições sem lacunas e
+\emph{hashes} conferem (624 verificações); a Tabela~\ref{tab:e1_canal2} traz as semanas do
+Canal 2 (Seção~\ref{sec:conferencia}).
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Nível de alerta semanal de Serra, 2015--2025.}
+  \label{fig:e1_serra}
+  \includegraphics[width=0.75\textwidth]{e1_serra_niveis}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+% [t]: com [htbp], o mapa (0,72\textheight) ia para uma página só de figuras, com sobra em
+% branco; no alto da página, divide-a com o texto.
+\begin{figure}[t]
+  \centering
+  \caption{Fração das semanas com nível 3 ou 4, por município e ano.}
+  \label{fig:e1_mapa}
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{e1_mapa_calor_nivel_ge3}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+% Linhas geradas de results/tabelas/e1_canal2_conferencia.csv (em ordem de SE).
+% A coluna "Página" sai de data/conferencia/canal2_infodengue.csv, ainda não preenchido:
+% depois de preencher e rodar run_all.py, trocar cada \textbf{?} pelo nivel_pagina do CSV.
+\begin{table}[htbp]
+  \caption{Semanas conferidas no Canal 2.}
+  \label{tab:e1_canal2}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}cccc@{\hspace{2.5em}}cccc@{}}
+    \toprule
+    \multicolumn{4}{c}{Serra} & \multicolumn{4}{c}{Vitória} \\
+    \cmidrule(r{2.5em}){1-4}\cmidrule{5-8}
+    SE & Versão & Congelado & Página & SE & Versão & Congelado & Página \\
+    \midrule
+    201515 & 2023-08-20 & 2 & \textbf{?} & 201616 & 2023-08-20 & 2 & \textbf{?} \\
+    201546 & 2023-08-20 & 3 & \textbf{?} & 201642 & 2023-08-20 & 1 & \textbf{?} \\
+    201650 & 2023-08-20 & 2 & \textbf{?} & 201806 & 2023-08-20 & 2 & \textbf{?} \\
+    201848 & 2023-08-20 & 2 & \textbf{?} & 201813 & 2023-08-20 & 2 & \textbf{?} \\
+    201852 & 2023-08-20 & 3 & \textbf{?} & 202133 & 2023-11-23 & 1 & \textbf{?} \\
+    201904 & 2023-08-20 & 4 & \textbf{?} & 202151 & 2023-11-23 & 1 & \textbf{?} \\
+    202007 & 2023-08-20 & 4 & \textbf{?} & 202249 & 2023-12-17 & 2 & \textbf{?} \\
+    202151 & 2023-11-23 & 1 & \textbf{?} & 202315 & 2024-04-14 & 4 & \textbf{?} \\
+    202204 & 2023-11-23 & 2 & \textbf{?} & 202503 & 2026-02-02 & 4 & \textbf{?} \\
+    202413 & 2025-04-01 & 4 & \textbf{?} & 202528 & 2026-07-20 & 1 & \textbf{?} \\
+    \bottomrule
+  \end{tabular}
+  \fonte{\fonteinfodengue}
+  \nota{Versão do modelo e nível nos dados congelados; nível lido na página do InfoDengue.
+    \pendente{preencher a coluna Página com o registro do Canal 2}}
+\end{table}
+
+\textbf{Interpretação.} O nível é uma variável construída, saída de regras sobre receptividade
+climática, transmissão e incidência \cite{codeco2016}\conferir{regras no original}: todas as
+4.369 semanas no nível 2 têm \texttt{receptivo} igual a 1, e 4.760 das 5.276 no nível 4,
+\texttt{nivel\_inc} igual a 2. As semanas de 2015 a 2020 têm todas a versão 2023-08-20 do
+modelo, e as do fim de 2022 em diante, versões quase semanais (151 ao todo). Se essa data
+identifica a versão que calculou o nível\conferir{significado de \texttt{versao\_modelo} na
+documentação da API}, a série antiga foi recalculada e pode diferir dos alertas da época, e
+cada nova versão pode mudar níveis passados, o que justifica o congelamento.
+
+% Figuras e tabelas de apoio (não exigidas): e1_versoes_modelo.csv, e1_nivel_x_indicadores.csv.
+
+% =====================================================================================
+\section{Etapa 2 -- Como estimar a matriz e quanto confiar nela?}
+\label{sec:e2}
+% Procedimento: C = (n_ij) e P-hat para Serra, Vitória e ES; as três matrizes com
+%   erros-padrão e mapas de calor; suavização de Laplace com alpha = 0,5 e
+%   ||pi - pi^(alpha)||_1.
+% Verificação: P-hat >= 0 e P-hat 1 = 1 (tolerância 1e-12); soma de C = transições válidas.
+% Interpretação: zeros estruturais (saltos de 2 ou 3 níveis), assimetria subir x descer,
+%   diferenças Serra x Vitória x ES; quando a suavização é defensável e quando inventa
+%   transições.
+% Arquivos: e2_matrizes.csv, e2_resumo.csv, e2_sensibilidade_alpha.csv, e2_movimentos.csv,
+%   e2_fluxos_corte.csv, e2_saltos_grandes.csv, verificacao_e2.csv.
+
+\textbf{Objetivo e procedimento.} Estimar $\hat p_{ij}=n_{ij}/n_i$ (Seção~\ref{sec:definicoes})
+com erro-padrão $\sqrt{\hat p_{ij}(1-\hat p_{ij})/n_i}$ ou, se $n_{ij}=0$, limite superior exato
+de 95\%, $1-0{,}05^{1/n_i}$; repetir com a suavização de Laplace, $\alpha=0{,}5$.
+\textbf{Resultado.} Na Figura~\ref{fig:e2_P}, a diagonal domina ($\hat p_{11}$ de 0,9354 a
+0,9674 e $\hat p_{44}$ de 0,8927 a 0,9247), e o nível 3 é o menos persistente ($\hat p_{33}$ de
+0,5873 a 0,6923). O único zero comum é $4\to3$, com limite superior de 0,0301 em Serra, 0,0317
+em Vitória e 0,0006 no ES; Vitória tem também $1\to4$ nulo. A suavização muda $\pi$ em
+0,007918, 0,007245 e 0,000187 na norma 1. \textbf{Verificação.}
+$\hat P\ge0$ e $\hat P\mathbf 1=\mathbf 1$ até $1{,}1\times10^{-16}$, a soma de $C$ é igual às
+transições da Etapa~1, e C e numpy coincidem (41 verificações).
+
+% Tabela das matrizes retirada do texto para caber no limite de páginas: a Figura
+% \ref{fig:e2_P} já mostra P-hat com os erros-padrão das três matrizes. Para reativá-la,
+% descomentar e preencher a partir de results/tabelas/e2_matrizes.csv (até 6 casas decimais).
+% \begin{table}[htbp]
+%   \caption{Matrizes de transição estimadas $\hat P$ de Serra, Vitória e do ES agregado, com
+%     os erros-padrão entre parênteses.}
+%   \label{tab:e2_matrizes}
+%   \centering
+%   \begin{tabular}{@{}llcccc@{}}
+%     \toprule
+%     Matriz & De & Para 1 & Para 2 & Para 3 & Para 4 \\
+%     \midrule
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Matrizes de transição estimadas, com erros-padrão.}
+  \label{fig:e2_P}
+  \includegraphics[width=\textwidth]{e2_P_estimadas}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+\textbf{Interpretação.} Saltos de dois ou três níveis não são zeros estruturais nestes dados:
+há 14 em Serra, 7 deles de 4 para 1, e 23 em Vitória; o vermelho termina quase sempre em queda
+direta ao verde (7 de 8 saídas em Serra; 421 de 566 no ES). Do nível 3, descer é três vezes
+mais provável que subir em Vitória (0,25 contra 0,0833) e tão provável quanto em Serra
+(0,1538). A suavização é defensável para zeros amostrais, como $1\to4$ em Vitória (245
+ocorrências no ES), mas inventa $4\to3$, ausente das 566 saídas do vermelho no ES.
+
+% =====================================================================================
+\section{Etapa 3 -- Para onde a cadeia vai no longo prazo?}
+\label{sec:e3}
+% Procedimento: pi das três matrizes por (i) sistema linear com normalização, (ii) método das
+%   potências a partir de e1, e4 e da uniforme até ||pi^(k+1) - pi^(k)||_1 < 1e-12, com o
+%   número de iterações, (iii) autovetor à esquerda de lambda = 1; menor k com P-hat^k > 0
+%   x limite de Wielandt (n-1)^2 + 1; pi x frequência empírica de ocupação.
+% Verificação: três métodos concordam até 1e-10; resíduo ||pi P - pi||_1; Tabela 1 nos testes.
+% Interpretação: por que pi e a ocupação empírica não precisam coincidir (série não
+%   estacionária); iterações x |lambda_2|.
+% Arquivos: e3_estacionaria.csv, e3_potencias.csv, e3_primitividade.csv, e3_ocupacao.csv,
+%   e3_ocupacao_anual.csv, e3_simulacao_anual.csv, verificacao_e3.csv.
+% Identidade usada na interpretação (e3_ocupacao.csv): pi_menos_freq_origens ~ 1e-16 em
+%   Serra e Vitória, cujas séries começam e terminam no nível 2 (inicios_trecho =
+%   fins_trecho); no ES, até 1,4e-4, porque inícios e fins não se compensam (66 x 65 no
+%   nível 1, 12 x 13 no nível 2). Por isso o texto restringe a identidade a Serra e Vitória.
+
+\textbf{Objetivo e procedimento.} Calcular $\pi$ por sistema linear e pelo método das
+potências (partidas $e_1$, $e_4$ e uniforme; parada em $\|\pi^{(k+1)}-\pi^{(k)}\|_1<10^{-12}$),
+ambos em C, e como autovetor à esquerda de $\lambda=1$ (\texttt{numpy.linalg.eig}); verificar a
+primitividade.
+\textbf{Resultado.} Os três métodos dão $\pi=(0{,}5375;\ 0{,}2234;\ 0{,}0681;\ 0{,}1710)$ em
+Serra, $(0{,}5131;\ 0{,}2408;\ 0{,}0838;\ 0{,}1623)$ em Vitória e
+$(0{,}7741;\ 0{,}0976;\ 0{,}0103;\ 0{,}1181)$ no ES, e a fração das semanas em cada nível
+difere de $\pi$ em no máximo 0,0014. O método das potências exigiu de 201 a 205 iterações em
+Serra, de 262 a 278 em Vitória e de 203 a 216 no ES; o menor $k$ com $\hat P^k>0$ é 2 nas três
+matrizes, abaixo do limite de Wielandt, $(n-1)^2+1=10$. \textbf{Verificação.} Os métodos
+concordam até $1{,}0\times10^{-11}$, com resíduo $\|\pi\hat P-\pi\|_1\le8{,}9\times10^{-13}$, e
+reproduzem a Tabela~1 do enunciado (61 verificações).
+
+% Tabela de pi retirada do texto para caber no limite de páginas; os valores, com quatro
+% casas, estão no parágrafo acima. Linhas geradas de results/tabelas/e3_estacionaria.csv
+% (sistema linear, C) e results/tabelas/e3_ocupacao.csv (coluna freq_semanas). Para
+% reativá-la, descomentar e citá-la no parágrafo de resultado.
+% \begin{table}[htbp]
+%   \caption{Distribuição estacionária $\pi$ e, entre parênteses, fração das semanas em cada
+%     nível, 2015--2025.}
+%   \label{tab:e3_pi}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}lcccc@{}}
+%     \toprule
+%     Matriz & Nível 1 & Nível 2 & Nível 3 & Nível 4 \\
+%     \midrule
+%     Serra & 0,537522 (0,536585) & 0,223386 (0,224739) & 0,068063 (0,067944) & 0,171030 (0,170732) \\
+%     Vitória & 0,513089 (0,512195) & 0,240838 (0,242160) & 0,083770 (0,083624) & 0,162304 (0,162021) \\
+%     ES & 0,774102 (0,774346) & 0,097554 (0,097583) & 0,010252 (0,010230) & 0,118092 (0,117842) \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\textbf{Interpretação.} A proximidade com a fração das semanas não prova estacionariedade: como
+as séries de Serra e de
+Vitória começam e terminam no nível 2, $\pi$ é, por construção do estimador, exatamente a
+frequência das origens das transições, $n_i/N$. Ano a ano, a ocupação se afasta de $\pi$ (em
+2021, quase todo no verde, $\|f_{2021}-\pi\|_1$ vale 0,9250 em Serra e 0,9354 em Vitória), mas
+nenhum ano excede o quantil de 95\% de 5.000 anos simulados da cadeia (1,0369 e 1,0600): com
+memória de semanas, um ano tem pouca informação independente. O erro do método das potências
+cai como $|\lambda_2|^k$, e Vitória, com o maior $|\lambda_2|$, exige mais iterações.
+
+% Figuras de apoio (não exigidas):
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Convergência do método das potências.}
+%   \label{fig:e3_potencias}
+%   \includegraphics[width=\textwidth]{e3_convergencia_potencias}
+%   \fonte{\fonteinfodengue}
+% \end{figure}
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Frequência de ocupação por ano e distribuição estacionária.}
+%   \label{fig:e3_ocupacao}
+%   \includegraphics[width=\textwidth]{e3_ocupacao_anual}
+%   \fonte{\fonteinfodengue}
+% \end{figure}
+
+% =====================================================================================
+\section{Etapa 4 -- Por quanto tempo o presente informa o futuro?}
+\label{sec:e4}
+% Procedimento: quatro autovalores de cada matriz, |lambda_2| e meia-vida
+%   n_1/2 = ln(1/2)/ln|lambda_2|; P-hat = V Lambda V^-1; P-hat^52 por quadrados sucessivos e
+%   por V Lambda^52 V^-1, com ||.||_1 da diferença e kappa_1(V); ||e_i P-hat^n - pi||_1 em
+%   escala log com a reta C|lambda_2|^n (tipo de linha e marcador, não cor).
+% Verificação: soma dos autovalores = traço; produto = determinante (1e-10).
+% Interpretação: meia-vida como memória epidemiológica em semanas (Serra, Vitória, ES);
+%   autovalores complexos; kappa_1(V) alto.
+% Arquivos: e4_espectro.csv, e4_polinomio.csv, e4_resumo.csv, e4_P52.csv,
+%   e4_distancia_pi.csv, verificacao_e4.csv.
+% |lambda_2| de Serra = 0,8794 (módulo do par complexo), em e4_resumo.csv.
+
+\textbf{Objetivo e procedimento.} Calcular os autovalores (\texttt{numpy.linalg.eigvals},
+conferidos pelas raízes do polinômio característico de Faddeev--LeVerrier), a meia-vida
+$n_{1/2}=\ln(1/2)/\ln|\lambda_2|$ e $\hat P^{52}$ por quadrados sucessivos em C e por
+$V\Lambda^{52}V^{-1}$.
+\textbf{Resultado.} Além de $\lambda_1=1$, os autovalores são $0{,}8791\pm0{,}0229i$ e 0,6488
+em Serra; 0,9113, 0,8347 e 0,6287 em Vitória; e 0,8858, 0,7587 e 0,5740 no ES. A meia-vida é de
+5,39, 7,46 e 5,72 semanas, e a maior distância a $\pi$ (Figura~\ref{fig:e4_dist}) fica abaixo
+de 0,1 após 25, 30 e 24 semanas e abaixo de 0,01 após 44, 55 e 43. Com $\kappa_1(V)$ de 6,08,
+4,99 e 6,40, as duas rotas para $\hat P^{52}$ diferem em no máximo $2{,}0\times10^{-13}$ na
+norma 1. \textbf{Verificação.} Soma e produto dos autovalores conferem com traço e determinante
+até $3{,}1\times10^{-15}$ (59 verificações).
+
+% Tabela do espectro retirada do texto para caber no limite de páginas; os valores estão no
+% parágrafo acima. Linhas geradas de results/tabelas/e4_resumo.csv e e4_espectro.csv. Para
+% reativá-la, descomentar e citá-la no parágrafo de resultado.
+% \begin{table}[htbp]
+%   \caption{Espectro e memória das três matrizes ($\lambda_1=1$ nas três): meia-vida,
+%     horizontes $n_\varepsilon$ (menor $n$ com $\max_i\|e_i\hat P^n-\pi\|_1<\varepsilon$),
+%     $\kappa_1(V)$ e $\|\cdot\|_1$ da diferença entre os dois cálculos de $\hat P^{52}$.}
+%   \label{tab:e4_resumo}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}lcccccc@{}}
+%     \toprule
+%     Matriz & $\lambda_2$; $\lambda_3$; $\lambda_4$ & $|\lambda_2|$ & $n_{1/2}$ (semanas)
+%       & $n_{0{,}1}$ e $n_{0{,}01}$ & $\kappa_1(V)$ & Diferença \\
+%     \midrule
+%     Serra & 0,8791 $\pm$ 0,0229$i$; 0,6488 & 0,8794 & 5,39 & 25 e 44 & 6,08 & $6{,}0\times10^{-15}$ \\
+%     Vitória & 0,9113; 0,8347; 0,6287 & 0,9113 & 7,46 & 30 e 55 & 4,99 & $2{,}0\times10^{-13}$ \\
+%     ES & 0,8858; 0,7587; 0,5740 & 0,8858 & 5,72 & 24 e 43 & 6,40 & $1{,}3\times10^{-13}$ \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Distância $\|e_i\hat P^n-\pi\|_1$ em escala logarítmica e reta $C|\lambda_2|^n$.}
+  \label{fig:e4_dist}
+  \includegraphics[width=0.85\textwidth]{e4_distancia_pi}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+\textbf{Interpretação.} Como memória epidemiológica, a cada 5 a 7 semanas cai à metade o
+quanto o nível atual distingue o futuro do comportamento médio, e após cerca de um semestre o
+nível de hoje pouco informa; Vitória tem a memória mais longa. O par complexo de Serra oscila
+com período $2\pi/\arg\lambda_2\approx241$ semanas, muito maior que a escala de decaimento, e a
+oscilação é imperceptível. Um $\kappa_1(V)$ alto, típico de autovalores quase repetidos,
+tornaria $V\Lambda^nV^{-1}$ instável; aqui se perde menos de um dígito, e os quadrados
+sucessivos dispensam $V$.
+
+% =====================================================================================
+\section{Etapa 5 -- Quanto tempo se fica e quanto se demora a chegar?}
+\label{sec:e5}
+% Procedimento: permanência média 1/(1 - p_ii) x corridas observadas (sem corridas
+%   censuradas); histograma das durações no nível 4 x geométrica; M = (m_ij) por quatro
+%   sistemas 3x3, m_jj = 1/pi_j; primeira passagem empírica 1 -> 4 e 4 -> 1 x m14 e m41.
+% Verificação: Kac (1e-10); M também pela matriz fundamental Z = (I - P + 1 pi)^-1;
+%   m14 e m41 da Tabela 1.
+% Interpretação: o que o desvio das durações em relação à geométrica revela sobre a hipótese
+%   de Markov; significado prático de m14.
+% Arquivos: e5_permanencia.csv, e5_duracoes_nivel4.csv, e5_qui_quadrado_nivel4.csv, e5_M.csv,
+%   e5_kemeny.csv, e5_primeira_passagem.csv, verificacao_e5.csv.
+% Funções do scipy usadas nesta etapa: scipy.stats.chi2.sf (p-valor assintótico).
+% A constante de Kemeny (18,82, 20,01 e 15,25 semanas, e5_kemeny.csv) saiu do texto por
+%   espaço; é verificação adicional, não exigida.
+
+\textbf{Objetivo e procedimento.} Comparar $1/(1-\hat p_{ii})$ com as corridas completas (sem
+as censuradas no início e no fim da série) e as durações no nível 4 com a geométrica, por
+qui-quadrado com p de Monte Carlo; obter $M$ por quatro sistemas $3\times3$ em C
+(Proposição~\ref{prop:passagem}); e comparar os tempos de primeira passagem com 500 séries
+simuladas.
+\textbf{Resultado.} A permanência prevista vai de 2,42 semanas (nível 3 do ES) a 30,65 (nível 1
+do ES) e, no vermelho, é de 12,25 semanas em Serra, 13,29 em Vitória e 9,32 no ES; a média das
+corridas completas é igual, por identidade do estimador, salvo onde há corridas censuradas
+(nível 2 de Serra e de Vitória e níveis 1 e 2 do ES), com diferença de até 3,07 semanas.
+O que informa é a forma (Figura~\ref{fig:e5_dur}): no ES, só 2,6\% das corridas no nível 3 e
+4,1\% no nível 4 duram uma semana, contra 41,3\% e 10,7\% na geométrica, rejeitada no nível 4 ($X^2=173{,}86$,
+27 graus de liberdade, p de Monte Carlo 0,002); Serra e Vitória têm só 8 e 7 corridas no nível
+4. Em Serra, $m_{14}=60{,}83$ e $m_{41}=14{,}18$ semanas, e os tempos empíricos (65,37 e 11,12)
+ficam dentro das faixas simuladas, como em Vitória; no ES, o tempo $1\to4$ (106,71) fica fora
+da faixa de 57,01 a 70,98. \textbf{Verificação.} A fórmula de Kac vale até
+$2{,}8\times10^{-14}$, $M$ pela matriz fundamental $Z=(I-\hat P+\mathbf 1\pi)^{-1}$ concorda
+até $2{,}0\times10^{-13}$, e a Tabela~1 do enunciado é reproduzida (56 verificações).
+
+% Tabela da permanência retirada do texto para caber no limite de páginas; os valores estão
+% no parágrafo acima. Linhas geradas de results/tabelas/e5_permanencia.csv. Média observada
+% só das corridas completas; diferenças em relação a 1/(1 - p_ii) vêm das corridas
+% censuradas. Para reativá-la, descomentar, citá-la no parágrafo de resultado e reduzir a
+% largura (estava 75 pt além da margem com \small).
+% \begin{table}[htbp]
+%   \caption{Permanência média prevista, $1/(1-\hat p_{ii})$, média observada das corridas
+%     completas e número de corridas completas; durações em semanas.}
+%   \label{tab:e5_permanencia}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}ccccccccccc@{}}
+%     \toprule
+%     & \multicolumn{3}{c}{Serra} & \multicolumn{3}{c}{Vitória} & \multicolumn{3}{c}{ES} \\
+%     \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+%     Nível & Prevista & Observada & Corridas & Prevista & Observada & Corridas & Prevista
+%       & Observada & Corridas \\
+%     \midrule
+%     1 & 18,12 & 18,12 & 17 & 15,47 & 15,47 & 19 & 30,65 & 27,58 & 1.063 \\
+%     2 & 6,74 & 6,50 & 18 & 6,57 & 6,05 & 20 & 4,37 & 4,28 & 985 \\
+%     3 & 3,25 & 3,25 & 12 & 3,00 & 3,00 & 16 & 2,42 & 2,42 & 189 \\
+%     4 & 12,25 & 12,25 & 8 & 13,29 & 13,29 & 7 & 9,32 & 9,32 & 566 \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Durações das corridas no nível 4 e distribuição geométrica do modelo.}
+  \label{fig:e5_dur}
+  \includegraphics[width=0.8\textwidth]{e5_duracoes_nivel4}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+\textbf{Interpretação.} Sob a hipótese de Markov, as durações seriam geométricas, com moda em
+uma semana; a falta de corridas curtas no ES indica que a saída depende do tempo já passado no
+nível, como fariam regras que exigem semanas consecutivas, e nesse ponto a hipótese falha. Em
+Serra, $m_{14}\approx61$ semanas diz que, partindo do verde, o primeiro vermelho leva em média
+mais de um ano, com desvio-padrão de 54 semanas (Etapa~6): é uma escala para planejar a
+prevenção entre epidemias, não uma data prevista.
+
+% =====================================================================================
+\section{Etapa 6 -- Quando o amarelo acende, o vermelho virá?}
+\label{sec:e6}
+% Procedimento: (a) nível 4 absorvente: N, t e desvio-padrão do tempo até o primeiro
+%   vermelho; (b) transientes {2, 3}, absorventes {1, 4}: B = NR; (c) episódios 1 -> 2 até a
+%   primeira visita a 1 ou 4, proporção terminada em 4 x B, IC binomial 95% e número de
+%   episódios; (d) N pela inversa x soma parcial de Q^k para K crescente.
+% Verificação: B1 = 1; t, variâncias e B da Tabela 1 nos testes.
+% Interpretação: coerência entre B e a proporção empírica; uso por um gestor municipal e por
+%   que não substitui a análise dos casos.
+% Arquivos: e6_tempo_vermelho.csv, e6_N.csv, e6_B.csv, e6_episodios.csv,
+%   e6_episodios_resumo.csv, e6_episodios_por_ano.csv, e6_neumann.csv, e6_resumo.csv,
+%   verificacao_e6.csv.
+% Funções do scipy usadas nesta etapa: scipy.stats.binomtest (IC exato), conferido por
+%   scipy.stats.beta (quantis).
+% Episódios (e6_episodios_resumo.csv): "episodios" conta só os completos (terminados em 1 ou
+%   em 4); os censurados (1, 1 e 12) ficam fora da proporção.
+
+\textbf{Objetivo e procedimento.} (a) Com o nível 4 absorvente, calcular $t=N\mathbf 1$ e sua
+variância (Corolário~\ref{cor:absorvente}); (b) com absorventes $\{1,4\}$, $B=NR$; (c) seguir
+nos dados os episódios iniciados em $1\to2$ até a primeira visita a 1 ou a 4, com intervalo
+exato de Clopper--Pearson e, como episódios de uma mesma onda não são independentes, por
+\emph{bootstrap} de anos; (d) comparar $N$ com $S_K=\sum_{k=0}^{K}Q^k$.
+\textbf{Resultado.} Do verde, o tempo médio até o primeiro vermelho é de 60,83 semanas em
+Serra (desvio-padrão de 54,45), 74,01 em Vitória e 73,94 no ES; do laranja, de 28,82, 53,75 e
+39,49. Terminaram no vermelho 4 de 12 episódios completos em Serra (0,3333, contra
+$b_{24}=0{,}3607$), 4 de 11 em Vitória (0,3636, contra 0,2979) e 208 de 783 no ES (0,2656,
+contra 0,2927), com 1, 1 e 12 censurados; os intervalos exatos vão de 0,0992 a 0,6511, de
+0,1093 a 0,6921 e de 0,2350 a 0,2981, e os por \emph{bootstrap} de anos, de 0,133 a 0,600, de
+0,100 a 0,637 e de 0,156 a 0,385. \textbf{Verificação.} $B\mathbf 1=\mathbf 1$ até
+$2{,}2\times10^{-16}$; $t$, variâncias e $B$ concordam entre C, numpy e séries até
+$6{,}4\times10^{-14}$; o erro de $S_K$ respeita a cota $\|Q^{K+1}\|_\infty\|N\|_\infty$ e, como
+$\rho(Q)\approx0{,}98$, só fica abaixo de $10^{-6}$ com 969 a 1.292 termos (69 verificações).
+
+% Tabela dos episódios retirada do texto para caber no limite de páginas; os valores estão
+% no parágrafo acima. Linhas geradas de results/tabelas/e6_episodios_resumo.csv. Para
+% reativá-la, descomentar e trocar os números do parágrafo de resultado pela citação da
+% tabela.
+% \begin{table}[htbp]
+%   \caption{Chegada ao vermelho antes do verde: $b_{24}$ e episódios observados (censurados
+%     entre parênteses), com intervalos de 95\% exato e por \emph{bootstrap} de anos.}
+%   \label{tab:e6_episodios}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}lcccccc@{}}
+%     \toprule
+%     Matriz & $b_{24}$ & Episódios & Terminados em 4 & Proporção & IC exato & IC \emph{bootstrap} \\
+%     \midrule
+%     Serra & 0,3607 & 12 (1) & 4 & 0,3333 & [0,0992; 0,6511] & [0,133; 0,600] \\
+%     Vitória & 0,2979 & 11 (1) & 4 & 0,3636 & [0,1093; 0,6921] & [0,100; 0,637] \\
+%     ES & 0,2927 & 783 (12) & 208 & 0,2656 & [0,2350; 0,2981] & [0,156; 0,385] \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\textbf{Interpretação.} $b_{24}$ cai dentro dos dois intervalos nos três casos, e o teste
+binomial exato não rejeita a igualdade (p de 1,0, 0,742 e 0,099); com 11 e 12 episódios, porém,
+os intervalos municipais pouco discriminam, e a comparação é de consistência interna, pois
+$b_{24}$ e os episódios vêm dos mesmos dados. Para um gestor, um em cada três amarelos chega ao
+vermelho antes de voltar ao verde: razão para intensificar a vigilância a cada amarelo, sem
+tratá-lo como emergência. O número descreve o indicador, não a gravidade nem a localização dos
+casos.
+
+% Figuras de apoio (não exigidas):
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Proporção de episódios terminados no nível 4 por ano.}
+%   \label{fig:e6_episodios}
+%   \includegraphics[width=0.6\textwidth]{e6_episodios}
+%   \fonte{\fonteinfodengue}
+% \end{figure}
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Erro da soma parcial da série de Neumann em função de $K$.}
+%   \label{fig:e6_neumann}
+%   \includegraphics[width=\textwidth]{e6_neumann}
+%   \fonte{\fonteinfodengue}
+% \end{figure}
+
+% =====================================================================================
+\section{Etapa 7 -- A matriz prevê bem o que não viu?}
+\label{sec:e7}
+% Procedimento: P-hat_treino com transições de 2015 a 2022; previsões em 2023–2025 para
+%   h em {1, 4, 8}, p = e_{X_t} P-hat_treino^h; Brier multicategoria \cite{brier1950} e
+%   logarítmica com piso 1e-6; referências: persistência e climatologia (pi_treino); tabela
+%   horizonte x método (Serra e Vitória); gráfico de 2024 de Pr(nível 4) com h = 4.
+% Verificação: cada previsão soma 1; nenhuma informação do teste na estimação.
+% Interpretação: em que horizontes a cadeia supera as referências e onde falha (epidemia de
+%   2024); desempenho em h = 8 x meia-vida da Etapa 4.
+% Arquivos: e7_P_treino.csv, e7_pontuacoes.csv, e7_pontuacoes_por_ano.csv, e7_diferencas.csv,
+%   e7_previsoes.csv, e7_resumo.csv, verificacao_e7.csv.
+% Se citar o bootstrap de blocos circulares (Politis e Romano), consultar o original e
+% acrescentar a entrada ao .bib.
+% Números fora da tabela: 22 de 24 comparações em e7_diferencas.csv; probabilidades de 2024
+%   em e7_previsoes.csv; meias-vidas do treino (4,88 e 5,91) e |lambda_2|^8 (0,32 e 0,39)
+%   em e7_resumo.csv; pior ano-alvo em e7_pontuacoes_por_ano.csv.
+
+\textbf{Objetivo e procedimento.} Estimar $\hat P_{\text{treino}}$ com as 416 transições de
+2015--2022 e prever $e_{X_t}\hat P_{\text{treino}}^h$ para $t$ em 2023--2025 e $h\in\{1,4,8\}$;
+comparar com persistência e climatologia pelas pontuações de Brier multicategoria
+\cite{brier1950} e logarítmica (piso de $10^{-6}$), com intervalos de 95\% por \emph{bootstrap}
+de blocos circulares de 13 semanas.
+\textbf{Resultado.} A cadeia tem a menor pontuação em todas as linhas da
+Tabela~\ref{tab:e7_pontuacoes}, e 22 das 24 comparações têm intervalo inteiramente a seu favor;
+as exceções são o Brier contra a persistência em Serra com $h=1$ e contra a climatologia em
+Vitória com $h=8$. Na Figura~\ref{fig:e7_prev}, as quatro primeiras semanas vermelhas de 2024
+receberam probabilidade de vermelho de 0,4091 em Serra e de 0,0598 a 0,1388 em Vitória, e as
+quatro seguintes ao fim do vermelho, 0,6550 e 0,6460. \textbf{Verificação.} As previsões somam
+1 até $4{,}4\times10^{-16}$, e trocar os níveis do teste por $5-\text{nível}$ não altera
+$\hat P_{\text{treino}}$: o teste não entra na estimação (61 verificações).
+
+% Linhas geradas de results/tabelas/e7_pontuacoes.csv; menor pontuação de cada linha em
+% negrito.
+\begin{table}[htbp]
+  \caption{Pontuações por horizonte e método, 2023--2025 (menor em negrito).}
+  \label{tab:e7_pontuacoes}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Brier} & \multicolumn{3}{c}{Logarítmica} \\
+    \cmidrule(lr){3-5}\cmidrule(l){6-8}
+    Município & $h$ & Cadeia & Persist. & Climat. & Cadeia & Persist. & Climat. \\
+    \midrule
+    Serra & 1 & \textbf{0,1672} & 0,1795 & 0,6795 & \textbf{0,4380} & 1,2399 & 1,3082 \\
+     & 4 & \textbf{0,3823} & 0,5359 & 0,6674 & \textbf{0,7330} & 3,7022 & 1,2742 \\
+     & 8 & \textbf{0,5262} & 0,8859 & 0,6562 & \textbf{0,9901} & 6,1196 & 1,2575 \\
+    Vitória & 1 & \textbf{0,1925} & 0,2179 & 0,7665 & \textbf{0,4300} & 1,5055 & 1,4794 \\
+     & 4 & \textbf{0,4559} & 0,6405 & 0,7577 & \textbf{0,8722} & 4,4246 & 1,4604 \\
+     & 8 & \textbf{0,6269} & 1,0201 & 0,7457 & \textbf{1,1486} & 7,0468 & 1,4360 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{\fonteinfodengue}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Probabilidade prevista do nível 4 com $h=4$ e nível observado em 2024.}
+  \label{fig:e7_prev}
+  \includegraphics[width=0.8\textwidth]{e7_previsao_2024}
+  \fonte{\fonteinfodengue}
+\end{figure}
+
+\textbf{Interpretação.} Com $h=1$, a cadeia quase coincide com a persistência (diferença de
+Brier de 0,0123 em Serra), porque $\hat p_{ii}$ é alto; com $h=8$, aproxima-se da
+climatologia, pois 8 semanas são 1,6 e 1,4 meias-vidas do treino (4,88 e 5,91 semanas). A
+falha está nas viradas: 2024 foi o pior ano-alvo com $h=8$ (Brier de 0,5796 em Serra e 0,6902
+em Vitória), porque a matriz só conhece o nível atual, sem clima, casos ou estação do ano.
+
+% =====================================================================================
+\section{Etapa 8 -- A dinâmica é a mesma em toda parte e em todo tempo?}
+\label{sec:e8}
+% Procedimento: (a) P-hat_A (SE 1–26) e P-hat_B (SE 27 em diante) do ES; G² com
+%   gl = sum_i (c_i - 1) x quantil 0,95 da qui-quadrado \cite{anderson1957}; A = P_A^26 P_B^26,
+%   estacionária x pi. (b) 2ª ordem para Serra como cadeia de 16 estados; BIC = -2l + k ln n;
+%   estacionária de 16 estados e marginal. (c) pi_4, |lambda_2| e m14 dos municípios
+%   elegíveis; gráfico pi_4 x população do Censo 2022 \cite{ibge_censo2022} com Serra e
+%   Vitória; tabela dos dez maiores pi_4 com o número de transições.
+% Verificação: linhas estocásticas e estrutura (i,j) -> (j,k) na cadeia de 16 estados; gl
+%   justificados por escrito; G² conferido por scipy.stats.
+% Interpretação: a hipótese homogênea de 1ª ordem se sustenta? Regras do InfoDengue com
+%   semanas consecutivas criam memória; instabilidade em municípios pequenos e riscos de
+%   ranquear.
+% Arquivos: e8_sazonal_matrizes.csv, e8_homogeneidade.csv, e8_matriz_anual.csv,
+%   e8_distribuicoes.csv, e8_perfil_sazonal.csv, e8_ordem.csv, e8_ordem_resumo.csv,
+%   e8_P16.csv, e8_pi16.csv, e8_marginais.csv, e8_municipios.csv, e8_top10_pi4.csv,
+%   verificacao_e8.csv.
+% Funções do scipy usadas nesta etapa: scipy.stats.chi2 (quantil e p-valor),
+%   scipy.stats.chi2_contingency (segundo caminho de G²) e scipy.special.xlogy.
+
+\textbf{Objetivo e procedimento.} (a) Testar a homogeneidade entre $\hat P_A$ (transições do ES
+iniciadas nas SE 1--26) e $\hat P_B$ (demais) por $G^2$ \cite{anderson1957}, com
+$\text{gl}=\sum_i(c_i-1)=11$: tratadas como estruturais as entradas nulas da matriz agregada,
+$c=(4,4,4,3)$, a hipótese nula tem 11 probabilidades livres, e a alternativa, 22; calcular
+$A=\hat P_A^{26}\hat P_B^{26}$. (b) Comparar pelo BIC as ordens 1 e 2 de Serra (a 2ª como
+cadeia de 16 estados), nas mesmas 572 triplas ($k=11$ e 41). (c) Calcular $\pi_4$,
+$|\lambda_2|$ e $m_{14}$ dos 26 municípios elegíveis, com \emph{bootstrap} paramétrico de 500
+séries. \textbf{Resultado.} A homogeneidade é rejeitada: $G^2=180{,}11$, contra o quantil 0,95
+de 19,68 ($p=9{,}7\times10^{-33}$). A estacionária de $A$ (início da SE~1) difere de $\pi$ em
+0,1621 na norma 1 e dá 0,0455 ao vermelho, que tem 0,1750 no início da SE~27; a média das 52
+semanas difere de $\pi$ em só 0,0279. Em Serra, o BIC prefere a 1ª ordem (496,04 contra
+648,00), e a razão de verossimilhança não a rejeita ($p=0{,}137$); no ES, o BIC prefere a 2ª
+(23.011,49 contra 23.420,37). A marginal da estacionária de 16 estados
+difere de $\pi$ em no máximo 0,0014. Entre os elegíveis (Figura~\ref{fig:e8_pi4} e
+Tabela~\ref{tab:e8_top10}), $\pi_4$ vai de 0,0436 (Santa Leopoldina) a 0,4101 (Linhares) e
+$m_{14}$, de 28,8 a 182,7 semanas; Vitória ocupa o 11º posto. \textbf{Verificação.} As
+linhas da cadeia de 16 estados são estocásticas e só têm entradas positivas em
+$(i,j)\to(j,k)$; $G^2$ foi conferido por \texttt{scipy.stats.chi2\_contingency} até
+$1{,}9\times10^{-14}$, com os mesmos graus de liberdade (37 verificações).
+
+% Tabela dos testes retirada do texto para caber no limite de páginas: os números estão no
+% parágrafo acima (e8_homogeneidade.csv e e8_ordem.csv, convenção "suporte_agregado"; as
+% outras duas convenções de k estão no CSV). Para reativá-la, descomentar.
+% \begin{table}[htbp]
+%   \caption{Teste de homogeneidade sazonal e comparação das ordens 1 e 2 pelo BIC e pela
+%     razão de verossimilhança.}
+%   \label{tab:e8_testes}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}L{4.9cm}L{2.9cm}L{1.9cm}L{2.2cm}L{2.6cm}@{}}
+%     \toprule
+%     Teste & Estatística & gl ou $k$ & Referência & Decisão \\
+%     \midrule
+%     Homogeneidade, ES (SE 1--26 $\times$ SE 27--53) & $G^2=180{,}11$ & gl $=11$
+%       & $\chi^2_{11;\,0{,}95}=19{,}68$ & rejeita ($p=9{,}7\times10^{-33}$) \\
+%     Ordem, Serra (572 triplas), BIC & 496,04 $\times$ 648,00 & $k=11\times41$ & menor BIC
+%       & ordem 1 \\
+%     Ordem, Serra, razão de verossimilhança & $G^2=38{,}52$ & gl $=30$ & $p=0{,}137$
+%       & não rejeita a ordem 1 \\
+%     Ordem, ES (44.616 triplas), BIC & 23.420,37 $\times$ 23.011,49 & $k=11\times41$
+%       & menor BIC & ordem 2 \\
+%     Ordem, ES, razão de verossimilhança & $G^2=730{,}06$ & gl $=30$
+%       & $p=2{,}6\times10^{-134}$ & rejeita a ordem 1 \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{\fonteinfodengue}
+% \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{$\pi_4$ dos municípios elegíveis e população do Censo 2022.}
+  \label{fig:e8_pi4}
+  \includegraphics[width=0.58\textwidth]{e8_pi4_populacao}
+  \fonte{Elaborada pelos autores a partir de dados do InfoDengue e do IBGE.}
+\end{figure}
+
+% Linhas geradas de results/tabelas/e8_top10_pi4.csv (intervalos do bootstrap paramétrico).
+% Cabeçalhos em duas linhas para caber na largura do texto (a primeira versão passava 83 pt
+% da margem).
+\begin{table}[htbp]
+  \caption{Os dez maiores $\pi_4$ e seus números de transições (573 válidas em todos).}
+  \label{tab:e8_top10}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}clrccc@{}}
+    \toprule
+    Posto & Município & População
+      & \begin{tabular}[b]{@{}c@{}}Transições\\do nível 4\end{tabular}
+      & $\pi_4$ [IC 95\%]
+      & \begin{tabular}[b]{@{}c@{}}IC 95\%\\do posto\end{tabular} \\
+    \midrule
+    1 & Linhares & 166.786 & 235 & 0,4101 [0,2583; 0,5962] & [1; 5] \\
+    2 & São Mateus & 123.752 & 168 & 0,2870 [0,1314; 0,4621] & [1; 15] \\
+    3 & Viana & 73.423 & 144 & 0,2475 [0,1121; 0,4228] & [1; 18] \\
+    4 & Colatina & 120.033 & 125 & 0,2204 [0,1090; 0,3674] & [2; 19] \\
+    5 & Cariacica & 353.491 & 121 & 0,2094 [0,0927; 0,3489] & [2; 20] \\
+    6 & Vila Velha & 467.722 & 117 & 0,2042 [0,0897; 0,3473] & [2; 21] \\
+    7 & Aracruz & 94.765 & 113 & 0,1972 [0,1021; 0,3073] & [3; 18] \\
+    8 & Barra de São Francisco & 42.498 & 111 & 0,1937 [0,0728; 0,3216] & [2; 22,1] \\
+    9 & Cachoeiro de Itapemirim & 185.786 & 104 & 0,1804 [0,0654; 0,3346] & [2; 23] \\
+    10 & Serra & 520.653 & 98 & 0,1710 [0,0543; 0,3121] & [3; 24] \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Elaborada pelos autores a partir de dados do InfoDengue e do IBGE.}
+\end{table}
+
+\textbf{Interpretação.} A hipótese homogênea de 1ª ordem não se sustenta por inteiro: a
+sazonalidade é forte, e a matriz única só descreve a média anual. A ordem é ambígua: Serra não
+mostra memória além de uma semana, mas o ES prefere a 2ª ordem, o que pode vir das regras do
+InfoDengue que exigem semanas consecutivas para mudar de nível
+\cite{codeco2016}\conferir{regra no original} ou da mistura de municípios com dinâmicas
+diferentes. Ranquear é arriscado: o posto de Serra pode ir do 3º ao 24º, e em Santa
+Leopoldina (13.106 habitantes, 25 transições a partir do nível 4), 73 das 500 réplicas nem
+permitem estimar a matriz.
+
+% Figura de apoio (não exigida):
+% \begin{figure}[htbp]
+%   \centering
+%   \caption{Fração das semanas-município no nível 4 por semana epidemiológica do ano.}
+%   \label{fig:e8_sazonalidade}
+%   \includegraphics[width=0.8\textwidth]{e8_sazonalidade}
+%   \fonte{\fonteinfodengue}
+% \end{figure}

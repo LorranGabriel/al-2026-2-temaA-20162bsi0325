@@ -1,0 +1,118 @@
+% Capítulo 5 – Discussão. Incluído por \input{secoes/discussao} em main.tex.
+% Limite: 1,5 a 2 páginas.
+% Conteúdo exigido (Seção 9 do enunciado): os quatro pontos abaixo, cada um com pelo menos um
+% resultado numérico próprio, conectando três níveis: o que foi demonstrado, o que foi
+% calculado com os dados e o que as fontes permitem afirmar sobre a sociedade.
+% Fontes: pelo menos cinco substantivas, com o gênero de cada uma identificado no texto ou na
+% Tabela 5.1: uma institucional (Ministério da Saúde, Sesa, Anvisa), uma científica sobre o
+% InfoDengue ou a dengue, uma sobre a vacina ou a política de vacinação, uma de Álgebra Linear
+% ou cadeias de Markov e uma jornalística datada. Toda fonte citada deve ter sido consultada no
+% original e constar de referencias.bib.
+% Rascunho de 13/12/2026, versão curta. As cinco fontes são da lista do enunciado; cada
+% afirmação atribuída a elas precisa ser conferida no original antes da entrega (Seção 10,
+% item 5, do enunciado). Os números próprios retomam o Capítulo 4.
+
+\chapter{Discussão}
+\label{cap:discussao}
+
+A discussão liga o que foi demonstrado (Capítulo~\ref{cap:fundamentacao}), o que foi calculado
+(Capítulo~\ref{cap:resultados}) e o que as fontes permitem afirmar; a Tabela~\ref{tab:fontes}
+identifica as cinco fontes substantivas e o gênero de cada uma \conferir{cada fonte da tabela,
+lida no original}.
+
+\begin{table}[htbp]
+  \caption{Fontes substantivas usadas na discussão e gênero de cada uma.}
+  \label{tab:fontes}
+  \centering
+  \small
+  \begin{tabular}{@{}L{4.2cm}L{5.6cm}L{5.2cm}@{}}
+    \toprule
+    Gênero exigido & Fonte & Uso na discussão \\
+    \midrule
+    Institucional & \citeonline{es2026boletins}, comunicado oficial do governo estadual
+      & Fim dos boletins semanais da Sesa (Seção~\ref{sec:dados_publicos}) \\
+    Científica (InfoDengue ou dengue) & \citeonline{codeco2016}, artigo científico
+      (\emph{preprint}) & Regras dos níveis de alerta (Seção~\ref{sec:modelo_de_modelo}) \\
+    Vacina ou política de vacinação & \citeonline{fapesp2025}, revista de divulgação
+      científica & Dose, faixa etária e eficácia da vacina (Seção~\ref{sec:desigualdade}) \\
+    Álgebra Linear ou cadeias de Markov & \citeonline{kemeny1960}, livro
+      & Cadeias absorventes e matriz fundamental (Seção~\ref{sec:decisao}) \\
+    Jornalística datada & \citeonline{stucaluc2024}, notícia de 2024
+      & Epidemia de 2024 e subnotificação (Seções~\ref{sec:decisao} e~\ref{sec:desigualdade}) \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Elaborada pelos autores.}
+\end{table}
+% Candidatas da lista do enunciado (chaves em referencias.bib), a consultar antes de citar:
+%   institucional: es2026boletins, sesa_boletins;  científica: codeco2016;
+%   vacina: fapesp2025, tnh12025;  Álgebra Linear/Markov: kemeny1960, grinstead1997,
+%   levin2017, anton2012, strang2023, anderson1957;  jornalística datada: stucaluc2024, tnh12025.
+
+\section{Modelo de um modelo}
+\label{sec:modelo_de_modelo}
+% Seção 9, ponto 1: os níveis são saídas de regras com clima, número de reprodução e
+% incidência \cite{codeco2016}. Discutir como regras com persistência e mudanças de versão
+% afetam a hipótese de Markov e a comparação entre anos.
+% Resultados próprios usados: corridas de uma semana no nível 3 (E5), BIC da ordem (E8),
+% versões do modelo (E1), previsão (E7).
+
+Os níveis são saídas de regras que combinam clima, número de reprodução e incidência
+\cite{codeco2016}, e a cadeia herda essa construção. Sob a hipótese de Markov, a permanência é
+geométrica, mas no ES só 2,6\% das corridas no nível 3 duram uma semana, contra 41,3\%
+esperados (Etapa~5), e o BIC prefere a 2ª ordem (Etapa~8): regras que exigem semanas
+consecutivas criam memória. As versões também pesam: as semanas de 2015 a 2020 têm todas a
+versão 2023-08-20, e as de 2023 em diante, versões quase semanais (Etapa~1); comparar 2019 com
+2024 é comparar saídas de versões diferentes, e uma nova versão pode mudar a matriz sem que a
+epidemia mude. Ainda assim, o modelo é útil sem ser verdadeiro: em Serra a 1ª ordem não é
+rejeitada, e a cadeia previu melhor que as duas referências (Etapa~7).
+
+\section{Decisão sob incerteza}
+\label{sec:decisao}
+% Seção 9, ponto 2: usar B (Etapa 6) e as pontuações da Etapa 7 para discutir o equilíbrio
+% entre falso alarme e atraso de resposta. O que um gestor ganha ao conhecer a probabilidade
+% de escalada?
+
+A matriz fundamental das cadeias absorventes \cite{kemeny1960} traduz a matriz de transição em
+números para decidir. Em Serra, $b_{24}=0{,}3607$ (Seção~\ref{sec:e6}): se cada amarelo
+disparasse a resposta máxima, cerca de dois em cada três disparos seriam falsos alarmes em
+relação ao vermelho; esperar o vermelho custa antecedência. A Etapa~7 (Seção~\ref{sec:e7})
+mostra o limite dessa antecedência: as primeiras semanas vermelhas de 2024 foram previstas,
+quatro semanas antes, com probabilidade de 0,4091 em Serra, embora a cadeia tenha superado as
+referências em 22 de 24 comparações. O gestor ganha uma escala calibrada -- um em cada três
+amarelos chega ao vermelho; em média, 61 semanas separam o verde do primeiro vermelho -- para
+graduar a resposta conforme o custo de cada erro. O limiar, porém, é uma decisão de gestão: em
+um ano como 2024, com cerca de 6,6 milhões de casos prováveis no país \cite{stucaluc2024}, o
+custo do atraso é alto, mas não é medido pela matriz.
+
+\section{Dados públicos e reprodutibilidade}
+\label{sec:dados_publicos}
+% Seção 9, ponto 3: a partir do congelamento dos dados, da conferência entre canais e da
+% mudança de boletins para painel \cite{es2026boletins}, discutir o papel profissional de quem
+% desenvolve sistemas de informação em saúde: versões, metadados, transparência.
+
+Os dados trazem 151 versões do modelo (Etapa~1): sem o congelamento, com \emph{hash} SHA-256
+conferido a cada execução, os números deste relatório não seriam reproduzíveis, porque a mesma
+consulta, em outra data, pode devolver outros níveis. \pendente{o que as conferências dos
+  Canais 2 e 3 revelaram sobre revisões e definições de caso} A troca dos boletins semanais da
+Sesa por um painel interativo, em janeiro de 2026 \cite{es2026boletins}, torna os dados mais
+atuais, mas um painel que se atualiza continuamente não guarda, por si, as versões anteriores.
+Para quem desenvolve sistemas de informação em saúde, isso se traduz em requisitos
+profissionais: versionar dados e modelos, publicar metadados -- data de extração, versão do
+modelo, definição de caso -- e oferecer séries datadas e citáveis.
+
+\section{Desigualdade e limites}
+\label{sec:desigualdade}
+% Seção 9, ponto 4: municípios pequenos, subnotificação, restrições de oferta e de faixa
+% etária da vacina \cite{fapesp2025}, e o que os dados não mostram.
+% Resultados próprios usados: elegibilidade (E1) e IC do posto por bootstrap (E8 c).
+
+Só 26 dos 78 municípios são elegíveis (Etapa~1): a maioria, sobretudo os pequenos, não tem
+dados para uma matriz própria, e o agregado lhes impõe uma dinâmica comum que a Etapa~8 rejeita.
+Mesmo entre os elegíveis, o posto de Barra de São Francisco, com 42.498 habitantes, pode ir do
+2º ao 22º. Os níveis herdam a subnotificação: casos prováveis são notificações, e muitas
+infecções, assintomáticas, não chegam ao sistema \cite{stucaluc2024}; o modelo não distingue
+menos dengue de menos notificação. A vacina aprovada em 2025 é de dose única, para pessoas de
+12 a 59 anos, com eficácia global de 74,7\% em ensaio clínico \cite{fapesp2025}, o que não é
+efetividade na população; com oferta limitada, priorizar idades e territórios exige casos,
+internações e óbitos, que a matriz não tem. Ela mostra onde o alerta vermelho é frequente, não
+onde a doença é mais grave nem quem é mais vulnerável.

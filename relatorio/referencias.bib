@@ -1,0 +1,231 @@
+%%% Referências do relatório (ABNT NBR 6023, estilo abntex2cite alfabético).
+%%%
+%%% Origem dos dados: lista "Referências e leituras de apoio" do enunciado ([1] a [18]).
+%%% As URLs são os links embutidos no próprio PDF do enunciado; nenhuma foi acrescentada.
+%%% As duas entradas do IBGE usam a URL e a data registradas em data/MANIFEST.txt.
+%%%
+%%% Regras (Seção 10 do enunciado):
+%%%   - só cite o que foi consultado no original; cada entrada citada aparece na lista;
+%%%   - "Acesso em" deve ser a data da SUA consulta (a data de 10 nov. 2026 do enunciado é
+%%%     a do professor); por isso Urlaccessdate está com \pendente, exceto no IBGE;
+%%%   - entradas não citadas no texto não aparecem no PDF (não é preciso apagá-las).
+%%% Gênero de cada fonte (exigido na Discussão): ver o campo "genero" nos comentários.
+
+%%% ---------------------------------------------------------------- Jornalísticas
+% [1] gênero: jornalística datada (notícia; valores parciais na data da publicação).
+@Misc{stucaluc2024,
+  Author        = {Stucaluc, C.},
+  Title         = {Brasil encerra 2024 com recorde de 6 mil mortes por dengue},
+  Howpublished  = {SBT News},
+  Month         = {31 dez.},
+  Year          = {2024},
+  Url           = {https://sbtnews.sbt.com.br/noticia/saude/brasil-encerra-2024-com-recorde-de-6-mil-mortes-por-dengue},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [2] gênero: revista de divulgação científica (aprovação, faixa etária e eficácia da vacina).
+@Misc{fapesp2025,
+  Author        = {{REVISTA PESQUISA FAPESP}},
+  Title         = {Anvisa aprova vacina do {B}utantan contra a dengue},
+  Month         = {nov.},
+  Year          = {2025},
+  Url           = {https://revistapesquisa.fapesp.br/anvisa-aprova-vacina-do-butantan-contra-a-dengue/},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [3] gênero: jornalística datada (registro no DOU e planos de oferta pelo SUS).
+@Misc{tnh12025,
+  Author        = {{TNH1}},
+  Title         = {Anvisa publica registro da vacina contra a dengue do {B}utantan},
+  Month         = {8 dez.},
+  Year          = {2025},
+  Url           = {https://www.tnh1.com.br/noticia/nid/anvisa-publica-registro-da-vacina-contra-a-dengue-do-butantan/},
+  Urlaccessdate = {\pendente{data}}
+}
+
+%%% ---------------------------------------------------------------- Institucionais
+% [4] gênero: institucional (comunicado oficial; indica o painel de monitoramento).
+@Misc{es2026boletins,
+  Author        = {{ESPÍRITO SANTO (Estado)}},
+  Title         = {Saúde encerra publicações dos boletins epidemiológicos das arboviroses
+                   nesta quinta-feira (08)},
+  Month         = {8 jan.},
+  Year          = {2026},
+  Url           = {https://www.es.gov.br/Noticia/saude-encerra-publicacoes-dos-boletins-epidemiologicos-das-arboviroses-nesta-quinta-feira-08},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [5] gênero: institucional (repositório de boletins epidemiológicos; Canal 3).
+%     Sem data no enunciado. Para as entradas sem data (esta e as do InfoDengue), conferir
+%     na ABNT NBR 6023 como registrar documento sem data e preencher o campo Year.
+%     Citação no texto: o rótulo repete o autor inteiro, "(ESPÍRITO SANTO (Estado).
+%     Secretaria da Saúde, ...)"; ajustar se preferir outra forma admitida pela norma.
+@Misc{sesa_boletins,
+  Author        = {{ESPÍRITO SANTO (Estado). Secretaria da Saúde}},
+  Title         = {Arboviroses -- boletins},
+  Year          = {\pendente{ano}},
+  Url           = {https://mosquito.saude.es.gov.br/boletins},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% IBGE, API de localidades (municípios do ES). Consulta registrada em data/MANIFEST.txt.
+% Ano de publicação não informado na resposta da API: \pendente.
+@Misc{ibge_localidades,
+  Author        = {{INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA}},
+  Title         = {{API} de localidades: municípios do {E}spírito {S}anto},
+  Year          = {\pendente{ano}},
+  Url           = {https://servicodados.ibge.gov.br/api/v1/localidades/estados/32/municipios},
+  Urlaccessdate = {12 dez. 2026}
+}
+
+% IBGE, Censo Demográfico 2022, tabela 4709, variável 93 ("População residente", em
+% "Pessoas", conforme a resposta congelada). Consulta registrada em data/MANIFEST.txt.
+@Misc{ibge_censo2022,
+  Author        = {{INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA}},
+  Title         = {Censo Demográfico 2022: tabela 4709, população residente
+                   dos municípios do {E}spírito {S}anto},
+  Howpublished  = {API de agregados do IBGE},
+  Year          = {\pendente{ano}},
+  Url           = {https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[N3[32]]},
+  Urlaccessdate = {12 dez. 2026}
+}
+
+%%% ---------------------------------------------------------------- InfoDengue
+% [6] gênero: científica (preprint) sobre o InfoDengue; regras dos níveis de alerta.
+%     O enunciado informa só o primeiro autor ("et al."); conferir os autores no original.
+@Article{codeco2016,
+  Author        = {Codeço, C. T. and others},
+  Title         = {{InfoDengue}: a nowcasting system for the surveillance of dengue fever
+                   transmission},
+  Journal       = {bioRxiv},
+  Year          = {2016},
+  Url           = {https://doi.org/10.1101/046193},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [7] gênero: documentação técnica (Canal 1). Os dados foram baixados da API alertcity
+%     em 12 dez. 2026 (data/MANIFEST.txt); a data abaixo é a da consulta a esta página.
+@Misc{infodengue_api,
+  Author        = {{INFODENGUE}},
+  Title         = {{API}},
+  Year          = {\pendente{ano}},
+  Url           = {https://info.dengue.mat.br/services/api},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [8] gênero: documentação técnica (formato das consultas alertcity; Canal 1).
+%     Tutorial em Python citado no enunciado: https://info.dengue.mat.br/tutorial_api_python/
+@Misc{infodengue_apidoc,
+  Author        = {{INFODENGUE}},
+  Title         = {{API} -- documentação},
+  Year          = {\pendente{ano}},
+  Url           = {https://info.dengue.mat.br/services/api/doc},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [9] gênero: painel de dados (relatórios municipais; Canal 2).
+@Misc{infodengue_relatorios,
+  Author        = {{INFODENGUE}},
+  Title         = {Relatórios de cidades -- {E}spírito {S}anto},
+  Year          = {\pendente{ano}},
+  Url           = {https://info.dengue.mat.br/report/ES/city},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [10] gênero: painel de dados (página de Serra; Canal 2). Para Vitória, acrescentar a
+%      entrada equivalente somente depois de consultar a página do município.
+@Misc{infodengue_serra,
+  Author        = {{INFODENGUE}},
+  Title         = {Alerta de dengue -- {S}erra ({ES})},
+  Year          = {\pendente{ano}},
+  Url           = {https://info.dengue.mat.br/alerta/3205002/dengue},
+  Urlaccessdate = {\pendente{data}}
+}
+
+%%% ---------------------------------------------------------------- Matemática e estatística
+% [11] gênero: científica (artigo).
+@Article{anderson1957,
+  Author        = {Anderson, T. W. and Goodman, L. A.},
+  Title         = {Statistical inference about {M}arkov chains},
+  Journal       = {The Annals of Mathematical Statistics},
+  Volume        = {28},
+  Number        = {1},
+  Pages         = {89--110},
+  Year          = {1957},
+  Url           = {https://doi.org/10.1214/aoms/1177707039},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [12] gênero: livro (Álgebra Linear / cadeias de Markov).
+@Book{kemeny1960,
+  Author        = {Kemeny, J. G. and Snell, J. L.},
+  Title         = {Finite {M}arkov chains},
+  Publisher     = {Van Nostrand},
+  Address       = {Princeton},
+  Year          = {1960}
+}
+
+% [13] gênero: livro aberto (capítulo 11: cadeias de Markov). O enunciado indica
+%      "2. ed. rev."; conferir a edição no exemplar consultado.
+@Book{grinstead1997,
+  Author        = {Grinstead, C. M. and Snell, J. L.},
+  Title         = {Introduction to probability},
+  Edition       = {2},
+  Publisher     = {American Mathematical Society},
+  Address       = {Providence},
+  Year          = {1997},
+  Url           = {https://math.dartmouth.edu/~prob/prob/prob.pdf},
+  Urlaccessdate = {\pendente{data}}
+}
+
+% [14] gênero: livro (convergência e papel do espectro).
+@Book{levin2017,
+  Author        = {Levin, D. A. and Peres, Y. and Wilmer, E. L.},
+  Title         = {Markov chains and mixing times},
+  Edition       = {2},
+  Publisher     = {American Mathematical Society},
+  Address       = {Providence},
+  Year          = {2017}
+}
+
+% [15] gênero: científica (artigo; pontuação de Brier, Etapa 7).
+@Article{brier1950,
+  Author        = {Brier, G. W.},
+  Title         = {Verification of forecasts expressed in terms of probability},
+  Journal       = {Monthly Weather Review},
+  Volume        = {78},
+  Number        = {1},
+  Pages         = {1--3},
+  Year          = {1950}
+}
+
+% [16] gênero: livro-texto de Álgebra Linear.
+@Book{anton2012,
+  Author        = {Anton, H. and Rorres, C.},
+  Title         = {Álgebra linear com aplicações},
+  Edition       = {10},
+  Publisher     = {Bookman},
+  Address       = {Porto Alegre},
+  Year          = {2012}
+}
+
+% [17] gênero: livro-texto de Álgebra Linear.
+@Book{strang2023,
+  Author        = {Strang, G.},
+  Title         = {Introduction to linear algebra},
+  Edition       = {6},
+  Publisher     = {Wellesley-Cambridge Press},
+  Address       = {Wellesley},
+  Year          = {2023}
+}
+
+%%% ---------------------------------------------------------------- Template
+% [18] gênero: template LaTeX (normas do Ifes, 8. ed., 2017).
+@Misc{andrade2021,
+  Author        = {Andrade, J. O.},
+  Title         = {Trabalhos acadêmicos do {I}fes (classe ifes8), v20210901},
+  Howpublished  = {Overleaf},
+  Year          = {2021},
+  Url           = {https://www.overleaf.com/latex/templates/trabalhos-academicos-do-ifes-v20210901/chfmxkwfmmdf},
+  Urlaccessdate = {\pendente{data}}
+}

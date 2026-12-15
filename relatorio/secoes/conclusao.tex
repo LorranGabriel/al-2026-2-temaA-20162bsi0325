@@ -1,0 +1,33 @@
+% Capítulo 6 – Conclusão. Incluído por \input{secoes/conclusao} em main.tex.
+% Limite: 0,5 a 1 página.
+% Conteúdo exigido (Seção 10 do enunciado): resposta à pergunta do trabalho, limitações e
+% trabalhos futuros. Nenhum resultado novo aparece aqui; cada número retoma o Capítulo 4.
+
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+% Rascunho (13/12/2026). Cada número retoma o Capítulo 4 (nenhum resultado novo).
+A pergunta do trabalho (Seção~\ref{sec:contexto}) tem resposta em duas partes. Uma matriz de
+transição $4\times4$ descreve bem a persistência e a escala de tempo dos alertas: com 573
+transições por município, ela reproduz a ocupação média de cada nível, dá meias-vidas de 5,4 a
+7,5 semanas, tempos médios de 61 a 74 semanas do verde ao primeiro vermelho e uma probabilidade
+de escalada do amarelo ao vermelho (0,36 em Serra) coerente com os episódios observados; fora
+da amostra, superou a persistência e a climatologia em 22 de 24 comparações. Ela não descreve,
+porém, a forma das durações, a sazonalidade (homogeneidade rejeitada, com $G^2=180{,}11$ e 11
+graus de liberdade), as viradas de uma epidemia como a de 2024 nem diferenças confiáveis entre
+municípios pequenos. Para orientar decisões, a matriz permite afirmar probabilidades e tempos
+médios do indicador em horizontes de poucas semanas; não permite prever quando começará uma
+epidemia, ranquear municípios com segurança nem afirmar algo sobre casos, gravidade ou causas.
+
+\textbf{Limitações.} O estado é um indicador construído, produzido por versões do modelo que
+mudam ao longo do tempo; o período de 11 anos tem poucas epidemias, o que limita os episódios
+por município (12 em Serra e 11 em Vitória); o agregado estadual supõe uma dinâmica comum aos
+78 municípios, que a Etapa~8 rejeita; o \emph{bootstrap} paramétrico supõe que $\hat P$ é a
+cadeia verdadeira e tende a subestimar a incerteza; e as 24 comparações da Etapa~7 não têm
+correção para testes múltiplos.
+
+\textbf{Trabalhos futuros.} Os resultados sugerem cadeias não homogêneas, com uma matriz por
+estação, como $\hat P_A$ e $\hat P_B$; um espaço de estados ampliado com o tempo de permanência
+no nível, para representar a regra de semanas consecutivas; modelos hierárquicos que
+compartilhem informação entre municípios pequenos; e covariáveis de clima e de casos para
+antecipar as viradas, avaliadas com a mesma validação fora da amostra.

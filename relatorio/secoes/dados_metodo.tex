@@ -1,0 +1,130 @@
+% Capítulo 3 – Dados e método. Incluído por \input{secoes/dados_metodo} em main.tex.
+% Limite: 2 a 3 páginas (meta: 2, para o total caber em 20 páginas textuais).
+% Conteúdo exigido (Seção 10 do enunciado): canais de aquisição, conferência, congelamento,
+% tratamento, municípios, ferramentas, ambiente. O plano (item 12) acrescenta a justificativa
+% da arquitetura C + Python.
+% Fonte de cada fato: README.md (seções "Aquisição e congelamento dos dados", "Municípios
+% analisados", "Arquitetura", "Requisitos" e "Decisões documentadas"), data/MANIFEST.txt e
+% results/logs/.
+% Rascunho de 13/12/2026, segunda versão curta: as seções do esqueleto foram agrupadas em
+% quatro, a tabela de arquitetura virou prosa e a tabela dos canais foi comentada (o texto da
+% Seção 3.1 diz o papel de cada canal), para o capítulo caber em 2 páginas mesmo depois de
+% escritos os resultados dos Canais 2 e 3. As versões anteriores ficaram fora do repositório
+% (scratchpad da sessão).
+
+\chapter{Dados e método}
+\label{cap:dados_metodo}
+
+\section{Canais de aquisição}
+\label{sec:canais}
+
+Os dados vêm de três canais. O Canal 1, fonte dos dados analisados, é a interface de
+programação de aplicações (API) do InfoDengue \cite{infodengue_api,infodengue_apidoc},
+consultada pela rota \texttt{alertcity} (doença \texttt{dengue}, formato CSV, SE~1 de 2015 a
+SE~53 de 2025), uma vez por município; usam-se a SE (formato AAAASS), o nível
+(\texttt{nivel}), a versão do modelo (\texttt{versao\_modelo}) e, só na conferência com o
+Canal 3, os casos. Os outros dois canais servem só para conferência: os relatórios municipais
+do InfoDengue (Canal 2) \cite{infodengue_relatorios,infodengue_serra}, em 10 semanas sorteadas
+por município, e os boletins da Sesa (Canal 3) \cite{sesa_boletins}, na ordem de grandeza do
+total anual de casos de Serra. A lista dos 78 municípios e a população do Censo 2022 vêm das
+APIs do Instituto Brasileiro de Geografia e Estatística (IBGE)
+\cite{ibge_localidades,ibge_censo2022}.
+
+% Tabela dos canais retirada do texto para caber no limite de páginas: o parágrafo acima diz
+% a fonte e o papel de cada canal. Para reativá-la, descomentar e citá-la no parágrafo.
+% \begin{table}[htbp]
+%   \caption{Canais de dados e papel de cada um no trabalho.}
+%   \label{tab:canais}
+%   \centering
+%   \small
+%   \begin{tabular}{@{}L{1.2cm}L{5.6cm}L{8.2cm}@{}}
+%     \toprule
+%     Canal & Fonte & Uso no trabalho \\
+%     \midrule
+%     1 & API do InfoDengue \cite{infodengue_api,infodengue_apidoc}
+%       & Dados analisados: nível de alerta semanal dos 78 municípios, de 2015 a 2025 \\
+%     2 & Relatórios municipais do InfoDengue \cite{infodengue_relatorios,infodengue_serra}
+%       & Conferência visual de 10 semanas sorteadas por município \\
+%     3 & Boletins da Sesa-ES \cite{sesa_boletins}
+%       & Conferência da ordem de grandeza do total anual de Serra \\
+%     \bottomrule
+%   \end{tabular}
+%   \fonte{Elaborada pelos autores.}
+% \end{table}
+
+\section{Conferência e congelamento}
+\label{sec:conferencia}
+\label{sec:congelamento}
+
+% Fatos: sorteio com default_rng(2026), 10 semanas por município, conferência às cegas
+% (decisão A12 do README); resultado em results/tabelas/e1_canal2_conferencia.csv e
+% e1_canal3_conferencia.csv. Situação em 13/12/2026: registros de data/conferencia/ ainda não
+% preenchidos.
+No Canal 2, 10 semanas de Serra e 10 de Vitória foram sorteadas sem reposição, com um único
+gerador \texttt{default\_rng(2026)}. O registro omite o nível congelado, para que a cor seja
+lida às cegas na página de cada município, e a semana confere quando a cor corresponde ao
+nível congelado (Tabela~\ref{tab:e1_canal2}). \pendente{resultado do Canal 2: quantas das 20
+  semanas conferem e explicação de cada divergência (revisões retroativas, versão do modelo)}
+No Canal 3, o total anual de casos de Serra na API, somado por ano epidemiológico, é comparado
+com o do boletim de fechamento da Sesa quanto à ordem de grandeza e à definição de caso
+(notificado, provável ou confirmado). \pendente{resultado do Canal 3: ano, total e definição
+  do boletim e razão API/boletim (\arquivo{results/tabelas/e1_canal3_conferencia.csv})}
+
+% Fatos: 12/12/2026, 10:02:58 a 10:05:04 UTC; 80 arquivos (9,2 MB); data/MANIFEST.txt;
+% data/DOWNLOAD_LOG.txt; validação no download (colunas exigidas, SE no período, um único
+% município); run_all.py confere os hashes e bloqueia a rede.
+Como os dados do InfoDengue são revisados retroativamente, o programa de \emph{download} foi
+executado uma única vez, em 12/12/2026, das 10:02:58 às 10:05:04 (UTC), e gravou 80 arquivos
+(9,2~MB) byte a byte como recebidos, depois de validar cada resposta. O manifesto
+\arquivo{data/MANIFEST.txt} registra data, URL, número de linhas, tamanho e \emph{hash}
+SHA-256 de cada arquivo, e \texttt{run\_all.py} confere os 80 \emph{hashes} e bloqueia o
+acesso à rede a cada execução: todos os resultados vêm da cópia congelada.
+
+\section{Tratamento e municípios}
+\label{sec:tratamento}
+\label{sec:municipios}
+
+O espaço de estados é $\{1,2,3,4\}$. Cada SE recebe como ordinal sua posição no calendário
+epidemiológico de 2015 a 2025 (574 semanas, com SE~53 em 2020 e em 2025), e uma \emph{transição
+válida} liga duas semanas de ordinais consecutivos com nível registrado, de modo que nenhuma
+transição atravessa lacuna. Duplicatas idênticas reduzem-se a uma linha; divergentes, à de
+versão do modelo mais recente. A matriz de contagens do ES agregado é a soma das 78 matrizes
+municipais, o que supõe uma dinâmica comum, hipótese examinada na Etapa~8.
+
+% Rascunho da justificativa: o README diz apenas "Capital linda e maravilhosa"; alinhar os
+% dois textos com a justificativa do autor (critérios do enunciado: porte, região de saúde,
+% histórico de epidemias, interesse da equipe).
+Serra (código IBGE 3205002), sede do campus, é o município comum a todas as equipes. O
+município escolhido é Vitória (3205309), capital do estado e vizinha de Serra na Região
+Metropolitana da Grande Vitória, o que permite comparar dois municípios populosos e contíguos
+(520.653 e 322.869 habitantes no Censo 2022) com históricos próprios de epidemias
+(Figura~\ref{fig:e1_mapa}). Vitória é elegível -- pelo menos 5 semanas em cada nível e 400
+transições válidas --, com 294, 139, 48 e 93 semanas nos níveis 1 a 4 e 573 transições
+(\arquivo{results/tabelas/e1_escolha_municipio.csv}); pelo mesmo critério, 26 dos 78 municípios
+são elegíveis, e 51 dos 52 restantes têm menos de 5 semanas no nível 3
+(\arquivo{results/e1_auditoria.csv}).
+
+\section{Ferramentas, arquitetura e ambiente}
+\label{sec:ferramentas}
+
+% A tabela de camadas do esqueleto (tab:arquitetura) foi trocada por este parágrafo para
+% caber no limite; o mesmo conteúdo está na seção "Arquitetura" do README.
+Os algoritmos do Capítulo~\ref{cap:fundamentacao} estão em C11, só com a biblioteca
+matemática padrão (\texttt{src/c/markov.c}, compilado em \texttt{build/libmarkov.so} e chamado
+de Python por \texttt{ctypes}), para que cada operação seja explícita e tenha o custo em flops
+contado (Tabela~\ref{tab:flops}). Cada grandeza central é recalculada por um segundo caminho
+independente em numpy e scipy (\texttt{src/markov.py}), com tolerâncias declaradas, em geral
+$10^{-10}$; o espectro, sem implementação em C, é conferido pelas raízes do polinômio
+característico (Faddeev--LeVerrier). Ficam em Python a leitura dos dados, os testes
+estatísticos, as simulações, as figuras e a orquestração (\texttt{src/etapa1.py} a
+\texttt{src/etapa8.py} e \texttt{run\_all.py}).
+
+% Fatos: README, seção "Requisitos" (ambiente de referência e segunda estação);
+% results/logs/run_all_tempo.txt foi gravado na segunda estação (glibc 2.31), 11,64 s.
+O ambiente de referência é o Ubuntu 26.04.1 LTS, com gcc 15.2.0, Python 3.14.4, numpy 2.5.5,
+scipy 1.18.1, pandas 3.1.2 e matplotlib 3.11.2 (versões fixadas em \texttt{requirements.txt}).
+A suíte tem 207 testes em pytest e 175 verificações em C, executadas também com
+AddressSanitizer, UndefinedBehaviorSanitizer e Valgrind, sem erros, e passou também numa
+segunda estação (Ubuntu 20.04.6 LTS, gcc 9.4.0), onde \texttt{run\_all.py} regenerou todas as
+tabelas e figuras em 11,6~s (\arquivo{results/logs/run_all_tempo.txt}). As simulações usam o
+gerador \texttt{numpy.random.default\_rng(2026)}.

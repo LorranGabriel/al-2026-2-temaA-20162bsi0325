@@ -1,0 +1,102 @@
+% Capítulo 1 – Introdução. Incluído por \input{secoes/introducao} em main.tex.
+% Limite: 1,5 a 2 páginas.
+% Conteúdo exigido (Seção 10 do enunciado): contexto, problema, pergunta do trabalho,
+% objetivo geral, objetivos específicos, link do repositório e tag.
+% Termos técnicos definidos na primeira ocorrência (nível de alerta, cadeia de Markov,
+% matriz de transição).
+
+\chapter{Introdução}
+\label{cap:introducao}
+
+\section{Contexto e problema}
+\label{sec:contexto}
+
+% Fontes sugeridas pelo enunciado para o contexto (consultar cada uma no original):
+%   epidemia de 2024 e recorde de óbitos .......... \cite{stucaluc2024}  (jornalística datada)
+%   vacina do Butantan aprovada em 2025 ........... \cite{fapesp2025,tnh12025}
+%   InfoDengue e níveis de alerta 1 a 4 ........... \cite{codeco2016,infodengue_apidoc}
+%   fim dos boletins semanais da Sesa (jan. 2026) . \cite{es2026boletins}
+% Lembrar que referências de 2024 e 2025 documentam seus períodos, não a situação de 2026.
+
+% Rascunho (13/12/2026). Os números de contexto vêm das Seções 1 e 2 do enunciado, que os
+% atribui às fontes [1]–[4] e [6]; cada um precisa ser lido no original antes da entrega.
+A dengue é um problema de saúde pública atual no Brasil, com forte componente sazonal e
+territorial. Em 2024, o país viveu a maior epidemia de sua história: até 31 de dezembro
+daquele ano, o painel de monitoramento do Ministério da Saúde registrava cerca de 6,6 milhões
+de casos prováveis e 6.004 óbitos confirmados, com outros 946 em investigação; o recorde
+anterior de óbitos, de 2023, era de 1.179 \cite{stucaluc2024}. Em 26 de novembro de 2025, a
+Agência Nacional de Vigilância Sanitária (Anvisa) aprovou a vacina Butantan-DV, de dose única,
+para pessoas de 12 a 59 anos, com eficácia global de 74,7\% contra dengue sintomática nos
+ensaios clínicos \cite{fapesp2025}; o registro foi publicado no Diário Oficial da União em 8
+de dezembro de 2025, com oferta exclusiva pelo Sistema Único de Saúde (SUS) a partir de 2026
+\cite{tnh12025}\conferir{números e datas deste parágrafo nas três fontes}. Esses números medem
+coisas diferentes -- notificações não descartadas, óbitos confirmados até uma data e eficácia
+em ensaio clínico -- e não são comparáveis entre si.
+
+A vigilância epidemiológica não trabalha apenas com contagens de casos. O InfoDengue,
+desenvolvido por pesquisadores da Fundação Oswaldo Cruz (Fiocruz) e da Fundação Getulio
+Vargas (FGV), publica semanalmente, para cada município brasileiro, um \emph{nível de alerta}
+de 1 a 4, associado às cores verde, amarelo, laranja e vermelho
+\cite{codeco2016,infodengue_apidoc}. O nível é a saída de um modelo: resulta de regras que
+combinam clima, número de reprodução e incidência, e essas regras e as versões do modelo podem
+mudar ao longo dos anos \cite{codeco2016}\conferir{descrição das regras e das versões}. No
+Espírito Santo (ES), a Secretaria de Estado da Saúde (Sesa) encerrou, em 8 de janeiro de 2026,
+a publicação semanal de boletins de arboviroses em PDF, substituídos por um painel interativo
+\cite{es2026boletins}.
+
+A cada semana epidemiológica (SE), cada município ocupa um dos quatro níveis, e a sequência
+semanal de níveis pode ser estudada como uma \emph{cadeia de Markov}: um processo em que a
+probabilidade do estado da semana seguinte depende apenas do estado atual. Uma cadeia de
+quatro estados é descrita por uma \emph{matriz de transição} $P$, de ordem 4, cuja entrada
+$p_{ij}$ é a probabilidade de passar do nível $i$ ao nível $j$ em uma semana. Essa matriz
+condensa milhares de semanas em dezesseis números: suas potências fazem previsões, seus
+autovalores medem a memória do processo, o autovetor associado ao autovalor 1 descreve o longo
+prazo e a inversa $(I-Q)^{-1}$ conta tempos médios até o alerta vermelho. Cada leitura depende
+de hipóteses -- homogeneidade no tempo, ausência de memória além de uma semana e
+comparabilidade entre municípios --, que são testadas com os próprios dados. Como o nível é um
+indicador construído, e não uma medida direta da doença, o trabalho modela o comportamento de
+um indicador: não estima casos, não prevê óbitos e não estabelece causas.
+
+A pergunta que orienta o trabalho é:
+\begin{quote}
+  \itshape Quanto da dinâmica semanal dos alertas de dengue pode ser descrito por uma
+  matriz de transição, e o que essa matriz permite -- e não permite -- afirmar para
+  orientar decisões de saúde pública no Espírito Santo?
+\end{quote}
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+\textbf{Objetivo geral.} Descrever, por cadeias de Markov de quatro estados, a dinâmica semanal
+dos níveis de alerta de dengue dos municípios do ES de 2015 a 2025, testar com os próprios
+dados as hipóteses desse modelo e delimitar o que ele permite afirmar para a vigilância.
+
+\textbf{Objetivos específicos.} Os objetivos específicos correspondem às oito etapas do
+trabalho, apresentadas no Capítulo~\ref{cap:resultados}:
+\begin{enumerate}[nosep]
+  \item auditar, conferir e congelar os níveis semanais dos 78 municípios;
+  \item estimar as matrizes de transição de Serra, de Vitória e do ES agregado, com sua
+    incerteza;
+  \item calcular a distribuição estacionária por três métodos e verificar a primitividade;
+  \item medir pelo espectro por quanto tempo o nível atual informa o futuro;
+  \item calcular permanências e tempos médios de primeira passagem e compará-los com os dados;
+  \item calcular a probabilidade de escalada do amarelo ao vermelho e conferi-la nos episódios
+    observados;
+  \item avaliar previsões fora da amostra contra duas referências;
+  \item testar a homogeneidade sazonal e a ordem da cadeia e comparar os municípios elegíveis.
+\end{enumerate}
+
+\section{Reprodutibilidade e organização do texto}
+\label{sec:organizacao}
+
+O código-fonte, os dados congelados, os testes e todos os resultados citados neste relatório
+estão no repositório público
+\url{https://github.com/LorranGabriel/al-2026-2-temaA-20162bsi0325}. A versão descrita
+corresponde à \emph{tag} \texttt{entrega-final}; os comandos que regeneram cada tabela e
+figura estão no Apêndice~\ref{ap:comandos}.
+
+O Capítulo~\ref{cap:fundamentacao} reúne as definições, as proposições demonstradas e os
+métodos numéricos; o Capítulo~\ref{cap:dados_metodo} descreve a aquisição, a conferência e o
+tratamento dos dados; o Capítulo~\ref{cap:resultados} apresenta as oito etapas; o
+Capítulo~\ref{cap:discussao} discute os resultados à luz das fontes; e o
+Capítulo~\ref{cap:conclusao} responde à pergunta do trabalho.

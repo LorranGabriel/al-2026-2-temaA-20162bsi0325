@@ -1,0 +1,103 @@
+% Apêndice B – Tabela comando -> artefato gerado (Seção 10 do enunciado).
+% Incluído por \input{secoes/apendice_b} em main.tex.
+% Fontes: Makefile, run_all.py, src/download.py, src/etapa1.py, README.md e o conteúdo de
+% results/ gerado por run_all.py. Atualizar se algum script passar a gerar outros arquivos.
+
+\chapter{Comandos e artefatos gerados}
+\label{ap:comandos}
+
+Os comandos da Tabela~\ref{tab:comandos} são executados na raiz do repositório, na versão
+marcada pela \emph{tag} \texttt{entrega-final}, com o ambiente virtual ativado (exceto o
+último, executado na pasta \arquivo{relatorio/}). Nas linhas das etapas, as tabelas ficam em
+\arquivo{results/tabelas/} e as figuras em \arquivo{results/figuras/}, cada uma em PDF e em PNG.
+
+{\footnotesize
+\begin{longtable}{@{}L{5.6cm}L{9.8cm}@{}}
+  \caption{Comandos e artefatos gerados.}
+  \label{tab:comandos} \\
+  \toprule
+  Comando & Artefatos gerados \\
+  \midrule
+  \endfirsthead
+  \multicolumn{2}{@{}l}{\textit{Continuação da Tabela~\ref{tab:comandos}}} \\
+  \toprule
+  Comando & Artefatos gerados \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  \texttt{git clone} \arquivo{https://github.com/LorranGabriel/al-2026-2-temaA-20162bsi0325.git};
+  \texttt{git checkout entrega-final}
+    & Cópia do repositório na versão entregue. \\
+  \texttt{python3 -m venv .venv}; \texttt{source .venv/bin/activate};
+  \texttt{pip install -r requirements.txt}
+    & Ambiente virtual \arquivo{.venv/} com as versões fixadas em \arquivo{requirements.txt}. \\
+  \texttt{make} (ou \texttt{make lib})
+    & \arquivo{build/libmarkov.so}: núcleo numérico em C. \\
+  \texttt{make test-c}
+    & \arquivo{build/test_markov}; resultado dos testes do núcleo em C no terminal. \\
+  \texttt{make asan}
+    & \arquivo{build/test_markov_asan}; \arquivo{results/logs/asan_test_c.txt} (testes com
+      AddressSanitizer e UBSan). \\
+  \texttt{make valgrind}
+    & \arquivo{results/logs/valgrind_test_c.txt} (se o valgrind estiver instalado). \\
+  \texttt{pytest}
+    & Resultado dos testes no terminal; compila \arquivo{build/libmarkov.so} se ela não
+      existir. \\
+  \texttt{python src/download.py}
+    & \arquivo{data/raw/ibge/municipios_es.json}, \arquivo{data/raw/ibge/censo2022_populacao_es.json},
+      \arquivo{data/raw/infodengue/dengue_<geocode>_2015_2025.csv} (78 arquivos),
+      \arquivo{data/MANIFEST.txt}, \arquivo{data/DOWNLOAD_LOG.txt},
+      \arquivo{data/AUDITORIA_DOWNLOAD.tsv}, \arquivo{data/DUPLICATAS_DOWNLOAD.tsv}. Executado uma
+      única vez, em 12/12/2026; recusa nova execução enquanto \arquivo{data/MANIFEST.txt}
+      existir. \\
+  \texttt{python -m src.etapa1 -{}-criar-modelos-conferencia}
+    & Modelos de registro \arquivo{data/conferencia/canal2_infodengue.csv} e
+      \arquivo{data/conferencia/canal3_sesa.csv} (nunca sobrescreve um registro existente). \\
+  \texttt{python run\_all.py}
+    & Confere os SHA-256 de \arquivo{data/MANIFEST.txt}, bloqueia o acesso à rede, executa as
+      Etapas 1 a 8 (linhas abaixo) e grava \arquivo{results/logs/run_all_tempo.txt}. \\
+  \quad Etapa 1 (\arquivo{src/etapa1.py})
+    & \arquivo{results/e1_auditoria.csv}; tabelas \arquivo{e1_canal2_conferencia},
+      \arquivo{e1_canal2_sorteio}, \arquivo{e1_canal3_conferencia}, \arquivo{e1_canal3_serra_anual},
+      \arquivo{e1_duplicatas_descartadas}, \arquivo{e1_escolha_municipio},
+      \arquivo{e1_fracao_nivel_ge3}, \arquivo{e1_nivel_x_indicadores}, \arquivo{e1_versoes_modelo},
+      \arquivo{verificacao_e1}; figuras \arquivo{e1_serra_niveis} e
+      \arquivo{e1_mapa_calor_nivel_ge3}. \\
+  \quad Etapa 2 (\arquivo{src/etapa2.py})
+    & Tabelas \arquivo{e2_matrizes}, \arquivo{e2_resumo}, \arquivo{e2_sensibilidade_alpha},
+      \arquivo{e2_movimentos}, \arquivo{e2_fluxos_corte}, \arquivo{e2_saltos_grandes},
+      \arquivo{verificacao_e2}; figura \arquivo{e2_P_estimadas}. \\
+  \quad Etapa 3 (\arquivo{src/etapa3.py})
+    & Tabelas \arquivo{e3_estacionaria}, \arquivo{e3_potencias}, \arquivo{e3_convergencia_potencias},
+      \arquivo{e3_primitividade}, \arquivo{e3_ocupacao}, \arquivo{e3_ocupacao_anual},
+      \arquivo{e3_simulacao_anual}, \arquivo{verificacao_e3}; figuras
+      \arquivo{e3_convergencia_potencias} e \arquivo{e3_ocupacao_anual}. \\
+  \quad Etapa 4 (\arquivo{src/etapa4.py})
+    & Tabelas \arquivo{e4_espectro}, \arquivo{e4_polinomio}, \arquivo{e4_resumo}, \arquivo{e4_P52},
+      \arquivo{e4_distancia_pi}, \arquivo{verificacao_e4}; figura \arquivo{e4_distancia_pi}. \\
+  \quad Etapa 5 (\arquivo{src/etapa5.py})
+    & Tabelas \arquivo{e5_permanencia}, \arquivo{e5_duracoes_nivel4},
+      \arquivo{e5_qui_quadrado_nivel4}, \arquivo{e5_M}, \arquivo{e5_kemeny},
+      \arquivo{e5_primeira_passagem}, \arquivo{verificacao_e5}; figura
+      \arquivo{e5_duracoes_nivel4}. \\
+  \quad Etapa 6 (\arquivo{src/etapa6.py})
+    & Tabelas \arquivo{e6_tempo_vermelho}, \arquivo{e6_N}, \arquivo{e6_B}, \arquivo{e6_episodios},
+      \arquivo{e6_episodios_resumo}, \arquivo{e6_episodios_por_ano}, \arquivo{e6_neumann},
+      \arquivo{e6_resumo}, \arquivo{verificacao_e6}; figuras \arquivo{e6_episodios} e
+      \arquivo{e6_neumann}. \\
+  \quad Etapa 7 (\arquivo{src/etapa7.py})
+    & Tabelas \arquivo{e7_P_treino}, \arquivo{e7_pontuacoes}, \arquivo{e7_pontuacoes_por_ano},
+      \arquivo{e7_diferencas}, \arquivo{e7_previsoes}, \arquivo{e7_resumo}, \arquivo{verificacao_e7};
+      figura \arquivo{e7_previsao_2024}. \\
+  \quad Etapa 8 (\arquivo{src/etapa8.py})
+    & Tabelas \arquivo{e8_sazonal_matrizes}, \arquivo{e8_homogeneidade}, \arquivo{e8_matriz_anual},
+      \arquivo{e8_distribuicoes}, \arquivo{e8_perfil_sazonal}, \arquivo{e8_ordem},
+      \arquivo{e8_ordem_resumo}, \arquivo{e8_P16}, \arquivo{e8_pi16}, \arquivo{e8_marginais},
+      \arquivo{e8_municipios}, \arquivo{e8_top10_pi4}, \arquivo{verificacao_e8}; figuras
+      \arquivo{e8_pi4_populacao} e \arquivo{e8_sazonalidade}. \\
+  \texttt{latexmk -pdf main.tex} (em \arquivo{relatorio/})
+    & \arquivo{relatorio/main.pdf}: este relatório. \\
+\end{longtable}
+}
+\fonte{Elaborada pelos autores.}

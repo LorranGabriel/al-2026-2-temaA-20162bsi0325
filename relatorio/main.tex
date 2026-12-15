@@ -1,0 +1,214 @@
+%%% Relatório do Trabalho Prático – Tema A – Álgebra Linear – 2026/2 – Ifes Campus Serra.
+%%% Documento principal. Classe ifes8 (template "Trabalhos Acadêmicos do Ifes", v20210901),
+%%% copiada sem alterações de Trabalhos_Acadêmicos_do_Ifes_v20210901/ifes8.cls, junto com
+%%% configlistings.tex.
+%%%
+%%% Compilação (nesta pasta):  latexmk -pdf main.tex   ->  main.pdf
+%%% As figuras são lidas diretamente de ../results/figuras/ (geradas por python run_all.py).
+%%%
+%%% Marcadores visíveis no PDF, que não podem restar na entrega:
+%%%   \pendente{...}   texto ainda a escrever;
+%%%   \resultado{...}  número a transcrever do arquivo de results/ indicado;
+%%%   \conferir{...}   afirmação ou indicação bibliográfica a conferir no original.
+%%% Conferência antes da entrega:  grep -rn '\\pendente\|\\resultado\|\\conferir' main.tex secoes/
+%%%
+%%% Limites de páginas (Seção 10 do enunciado; 15 a 20 páginas textuais no total):
+%%%   Introdução 1,5–2 | Fundamentação 4–5 | Dados e método 2–3 | Resultados 6–8 |
+%%%   Discussão 1,5–2 | Conclusão 0,5–1.
+
+%%% URLs podem quebrar linha também em hífens (ex.: endereço do repositório).
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[times,english,brazil,oneside,section=TITLE]{ifes8}
+
+\usepackage[utf8]{inputenc}
+\usepackage[alf,abnt-full-initials=yes]{abntex2cite} % opção exigida pelas normas do Ifes
+\usepackage{microtype}
+\usepackage{graphicx} % a classe não carrega; no exemplo do template vinha pelo tikz
+\usepackage{amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\input{configlistings}
+
+\selectlanguage{brazil}
+
+%%% Ajustes do template (iguais aos do exemplo ifes8-tcc-ex.tex).
+\captionstyle{\raggedright}
+\normalcaption
+\lstset{frame=single}
+
+%%% Folga extra só para parágrafos que, sem ela, sairiam com linha além da margem
+%%% (caminhos de arquivo longos); não altera parágrafos que já cabem.
+\setlength{\emergencystretch}{2em}
+
+%%% Espaço abaixo do \bottomrule (booktabs): sem ele, a linha "Fonte:" do \fonte da classe
+%%% encosta no filete inferior das tabelas.
+\setlength{\belowbottomsep}{3pt}
+
+%%% Coluna de largura fixa com texto alinhado à esquerda (tabelas com texto).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+%%% Figuras geradas por run_all.py (PDF vetorial; o PNG de mesmo nome é a alternativa).
+\graphicspath{{../results/figuras/}}
+
+%%% Ambientes do Capítulo 2 (numeração das proposições igual à da Seção 6 do enunciado).
+\newtheorem{proposicao}{Proposição}
+\newtheorem{lema}{Lema}
+\newtheorem{corolario}{Corolário}
+\renewcommand{\proofname}{Demonstração}
+
+%%% Marcadores de pendência.
+\newcommand{\conferir}[1]{\textbf{[CONFERIR NO ORIGINAL: #1]}}
+\newcommand{\pendente}[1]{\textbf{[A ESCREVER: #1]}}
+%%% Caminho de arquivo em fonte monoespaçada, com quebra de linha em / e _, sem os sinais
+%%% < > que o abntex2cite põe nas URLs. O argumento não pode conter espaços.
+\DeclareUrlCommand\arquivo{\def\UrlLeft{}\def\UrlRight{}\urlstyle{tt}}
+\newcommand{\resultado}[1]{\textbf{[VALOR: \arquivo{#1}]}}
+
+%%% Linha de fonte das figuras e tabelas com dados (texto exigido na Seção 10 do enunciado).
+\newcommand{\fonteinfodengue}{Elaborada pelos autores a partir de dados do InfoDengue.}
+
+%%% Dados da obra.
+\titulo{Vigilância em estados: cadeias de Markov e a dinâmica dos alertas de dengue
+  no Espírito Santo}
+
+\autor{Lorran Gabriel Araujo}
+
+\orientador[Professor:]{Fidelis Zanetti de Castro}
+
+\instituicao{Instituto Federal do Espírito Santo}
+
+\curso{Bacharelado em Sistemas de Informação}
+
+\data{2026}
+
+\local{Serra}
+
+\preambulo{Relatório do Trabalho Prático -- Tema A apresentado à disciplina de Álgebra
+  Linear do curso de Bacharelado em Sistemas de Informação do Instituto Federal do
+  Espírito Santo, Campus Serra, como requisito parcial de avaliação no semestre 2026/2.}
+
+\tipotrabalho{Relatório de Trabalho Prático}
+
+\begin{document}
+
+%%% ====================================================================
+%%% Elementos pré-textuais (não contam no limite de páginas).
+%%% Exigidos: capa, folha de rosto, resumo com palavras-chave, abstract, listas de
+%%% figuras e de tabelas, sumário. Ficha catalográfica, folha de aprovação,
+%%% dedicatória e epígrafe do exemplo do template não se aplicam a este relatório.
+
+\imprimircapa
+\addtocounter{page}{-1}
+
+\imprimirfolhaderosto*
+
+%%% Resumo em português.
+%%% Parágrafo único (ABNT NBR 6028). Cada número retoma o Capítulo 4.
+\begin{resumo}
+  O sistema InfoDengue publica semanalmente, para cada município brasileiro, um nível de
+  alerta de dengue de 1 (verde) a 4 (vermelho). Este trabalho investiga quanto da dinâmica
+  semanal desses níveis pode ser descrito por uma matriz de transição de Markov e o que essa
+  matriz permite, e não permite, afirmar para orientar decisões de saúde pública no Espírito
+  Santo. Foram usados os níveis de 2015 a 2025 dos 78 municípios capixabas, baixados uma única
+  vez da interface de programação do InfoDengue e congelados com \emph{hash} SHA-256: 574
+  semanas por município, sem lacunas. Estimação por máxima verossimilhança, distribuição
+  estacionária, espectro, tempos médios de primeira passagem, cadeias absorventes e previsão
+  por potências da matriz foram implementados em C e conferidos por um segundo caminho em
+  numpy e scipy. Em Serra, sede do campus, a cadeia passa 17,1\% do tempo no vermelho no longo
+  prazo, tem meia-vida de 5,4 semanas e leva em média 60,8 semanas do verde ao primeiro
+  vermelho; a probabilidade de, a partir do amarelo, chegar ao vermelho antes de voltar ao
+  verde é 0,361, compatível com a proporção observada em 12 episódios (0,333). Fora da amostra
+  (2023--2025), a cadeia superou a persistência e a climatologia em 22 de 24 comparações, mas
+  falhou nas viradas da epidemia de 2024. A homogeneidade sazonal foi rejeitada no agregado
+  estadual ($G^2=180{,}11$, com 11 graus de liberdade); quanto à ordem, o critério BIC preferiu
+  a 1ª ordem em Serra e a 2ª no agregado. Conclui-se que a matriz descreve a persistência e a
+  escala de tempo dos alertas e dá probabilidades úteis para poucas semanas à frente, mas não
+  representa a sazonalidade, a memória das regras do InfoDengue nem diferenças confiáveis
+  entre municípios pequenos; e que ela modela um indicador, não os casos.
+
+  Palavras-chave: Cadeias de Markov. Matriz de transição. Dengue. Vigilância epidemiológica.
+  Álgebra linear.
+\end{resumo}
+
+%%% Resumo em inglês (tradução do resumo acima).
+\begin{resumo}[Abstract]
+  \begin{otherlanguage}{english}
+    The InfoDengue system publishes, every week and for each Brazilian municipality, a dengue
+    alert level from 1 (green) to 4 (red). This work investigates how much of the weekly
+    dynamics of these levels can be described by a Markov transition matrix, and what this
+    matrix does, and does not, allow one to state in order to guide public health decisions in
+    the state of Espírito Santo, Brazil. The levels from 2015 to 2025 of the 78 municipalities
+    of the state were downloaded once from the InfoDengue application programming interface
+    and frozen with SHA-256 hashes: 574 weeks per municipality, with no gaps. Maximum
+    likelihood estimation, stationary distribution, spectrum, mean first passage times,
+    absorbing chains and forecasting by matrix powers were implemented in C and checked by a
+    second path in numpy and scipy. In Serra, where the campus is located, the chain spends
+    17.1\% of the time in red in the long run, has a half-life of 5.4 weeks and takes on
+    average 60.8 weeks to go from green to the first red; the probability of reaching red
+    before returning to green, starting from yellow, is 0.361, consistent with the proportion
+    observed in 12 episodes (0.333). Out of sample (2023--2025), the chain outperformed
+    persistence and climatology in 22 of 24 comparisons, but failed at the turning points of
+    the 2024 epidemic. Seasonal homogeneity was rejected for the state aggregate
+    ($G^2=180.11$, with 11 degrees of freedom); as for the order, the BIC preferred first
+    order in Serra and second order in the aggregate. The matrix describes the persistence and
+    the time scale of the alerts and gives useful probabilities a few weeks ahead, but it does
+    not represent seasonality, the memory of the InfoDengue rules or reliable differences among
+    small municipalities; and it models an indicator, not cases.
+
+    Keywords: Markov chains. Transition matrix. Dengue. Epidemiological surveillance. Linear
+    algebra.
+  \end{otherlanguage}
+\end{resumo}
+
+%%% Lista de figuras.
+\renewcommand{\listfigurename}{Lista de figuras}
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+%%% Lista de tabelas.
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+%%% Sumário.
+\imprimirsumario
+\cleardoublepage
+
+%%% ====================================================================
+%%% Elementos textuais (15 a 20 páginas, da Introdução à Conclusão).
+\textual
+
+%%% Espaçamento entre títulos e texto (igual ao do exemplo do template).
+\setlength{\afterchapskip}{0\baselineskip}
+
+\input{secoes/introducao}
+\input{secoes/fundamentacao}
+\input{secoes/dados_metodo}
+\input{secoes/resultados}
+\input{secoes/discussao}
+\input{secoes/conclusao}
+
+%%% ====================================================================
+%%% Elementos pós-textuais (não contam no limite de páginas).
+\postextual
+
+%%% Referências (ABNT NBR 6023; citações conforme ABNT NBR 10520).
+%%% Só as entradas citadas no texto aparecem na lista.
+\bibliography{referencias}
+
+%%% Apêndices.
+\apendices
+%%% Impede que seções e subseções dos apêndices apareçam no sumário.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+
+\partapendices*
+
+\input{secoes/apendice_a}
+\input{secoes/apendice_b}
+%%% Apêndice C (contribuição de cada integrante) é exigido apenas em duplas;
+%%% este trabalho é individual.
+
+\end{document}

@@ -231,7 +231,7 @@ Preenchida a cada etapa implementada.
 | E8 (c): π₄, \|λ₂\|, m₁₄, IC de π₄ e do posto (bootstrap) dos municípios elegíveis; dez maiores π₄ | `results/tabelas/e8_municipios.csv`, `results/tabelas/e8_top10_pi4.csv` | `src/etapa8.py` |
 | E8 (c): π₄ × população do Censo 2022, Serra e Vitória destacados | `results/figuras/e8_pi4_populacao.pdf` | `src/etapa8.py` |
 | E8: verificações obrigatórias (16 estados, gl, G² por scipy) e Tabela 1 | `results/tabelas/verificacao_e8.csv` | `src/etapa8.py` |
-| Cap. 2: Proposições 1–5, Lemas 1–3, Corolários 1–2, tabela de flops e tabela de métodos das bibliotecas | `relatorio/secoes/fundamentacao.tex` | redação (item 11 do plano); conferência numérica em `tests/test_fundamentacao.py` |
+| Cap. 2: Proposições 1–5, Lemas 1–3, Corolários 1–2, tabela de flops e métodos das bibliotecas | `relatorio/secoes/fundamentacao.tex` | redação (item 11 do plano); conferência numérica em `tests/test_fundamentacao.py` |
 
 ## Decisões documentadas
 
@@ -284,7 +284,7 @@ Preenchida a cada etapa implementada.
 | A45 | Proposição 3: o enunciado escreve c_k λ_k^t v_kᵀ sem dizer o que são v_k e c_k. | v_kᵀ é a k-ésima linha de V⁻¹ (autovetor à esquerda) e c_k = π(0)u_k, com u_k a k-ésima coluna de V. Prova-se que o termo k = 1 é π pela biortogonalidade. Conferido em `tests/test_fundamentacao.py`, inclusive com autovalores complexos. |
 | A46 | Fontes do Capítulo 2 (enunciado, Seção 10, item 5). | Só referências da lista do enunciado ([11]–[17]), citadas no nível do livro. Nenhum capítulo, teorema ou página foi indicado sem consulta: há 8 marcadores `\conferir{}`, visíveis no PDF, a resolver ou remover antes da entrega (checklist do item 14). As afirmações sobre numpy e scipy foram verificadas nas docstrings e no código-fonte das versões instaladas, e nos símbolos LAPACK do módulo compilado do numpy (`dgesv`, `dgetrf`, `dgeev`; sem `dgetri`). |
 | A47 | Custo dos algoritmos em C. | Flop = +, −, × ou ÷ em ponto flutuante (comparações, valores absolutos e trocas de linhas não contam). As contagens são exatas para os laços de `markov.c`, conferidas por transcrição dos laços (n <= 29) em teste, e o nº de produtos de `mk_matpow` foi conferido no próprio C para k <= 4096. `mk_first_passage` custa ≈ (2/3)n⁴; é aceitável para n = 4 e fica registrado que o caminho por Z é O(n³). |
-| A48 | Extensão do Capítulo 2 (enunciado: 4–5 páginas). | O rascunho tem ≈ 1.700 palavras de texto, 11 equações destacadas e 2 tabelas. A estimativa, ainda não medida, passa de 5 páginas. Medir na primeira compilação (item 12). Corte proposto: levar as linhas de scipy e do gerador da tabela de bibliotecas para o Capítulo 3 (ferramentas), mantendo no Capítulo 2 os métodos de álgebra linear. |
+| A48 | Extensão do Capítulo 2 (enunciado: 4–5 páginas). | Medida em 13/12/2026, compilando com a classe `ifes8` (TeX Live 2019) e um `.bib` de teste. A 1ª versão tinha 9 páginas, com subtítulos `\paragraph` numerados como "2.1.0.0.1" e textos sobrepostos na tabela de bibliotecas. Na versão revisada: as cinco demonstrações, os lemas e os corolários foram mantidos, com redação enxuta; `\paragraph` foi trocado por rótulos em negrito; a tabela de flops ficou com 6 rotinas; a tabela de bibliotecas virou prosa (solve, inv, det, eig/eigvals, roots, matrix_power); e as funções estatísticas da scipy e o gerador saíram do Capítulo 2, para serem descritos nos resultados das Etapas 5, 6 e 8. Resultado: 5 páginas sem os 8 `\conferir` e ≈ 5,3 com eles; os `\conferir` precisam ser resolvidos para chegar a 5. |
 
 ## Uso de inteligência artificial
 
